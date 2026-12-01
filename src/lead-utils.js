@@ -6,6 +6,17 @@ export const INV_OPTIONS = new Set([
   'under USD 2,000', 'USD 2,000 to 5,000', 'USD 5,000 to 20,000', 'over USD 20,000',
 ]);
 
+// Lead magnets descargables (worker.ar/recursos/<slug>/). Es la lista blanca del campo `recurso` de /api/lead
+// y la fuente del nombre que se muestra en las paginas y en la nota del contacto.
+export const RECURSOS = {
+  'auditoria-meta-ads': 'Planilla de auditoría de Meta Ads',
+  'checklist-flujos-email': 'Checklist de flujos automáticos para ecommerce',
+  'plan-fecha-comercial': 'Plantilla de plan para fechas comerciales',
+};
+
+// Nombre del recurso o '' si el slug no esta en la lista (hasOwn evita claves heredadas como "constructor").
+export const recursoNombre = (slug) => (typeof slug === 'string' && Object.hasOwn(RECURSOS, slug) ? RECURSOS[slug] : '');
+
 // Recorta, saca caracteres de control (evita inyectar lineas en la nota) y limita el largo.
 export const clip = (v, n = 200) => String(v || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
 

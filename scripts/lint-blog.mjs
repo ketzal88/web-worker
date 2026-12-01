@@ -62,10 +62,19 @@ for (const file of walk(PUBLIC, '.html')) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
   const html = fs.readFileSync(file, 'utf8');
   // JS inline de las paginas del blog: solo compila (no ejecuta) para detectar errores de sintaxis
-  if (/^public\/(en\/)?blog\//.test(rel)) {
+  if (/^public\/((en\/)?blog|recursos|herramientas)\//.test(rel)) {
     for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
       try { new vm.Script(m[1]); } catch (e) { err(rel, `JS inline con error de sintaxis: ${e.message}`); }
     }
+  }
+  // Recursos y /herramientas/: el texto visible no puede tener em dash, frases prohibidas ni signos de porcentaje (metricas inventadas)
+  if (/^public\/(recursos|herramientas)\//.test(rel)) {
+    if (!html.includes('<meta charset="utf-8">')) err(rel, 'falta <meta charset="utf-8">');
+    const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+    if (text.includes('—')) err(rel, 'tiene em dash (usa coma, punto o parentesis)');
+    if (text.includes('%')) err(rel, 'tiene un signo de porcentaje (no se publican porcentajes sin fuente)');
+    const n = norm(text);
+    for (const phrase of FORBIDDEN) if (n.includes(phrase)) err(rel, `frase prohibida "${phrase}"`);
   }
   const found = jsonLdBlocks(html);
   for (const [i, raw] of found.entries()) {

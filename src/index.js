@@ -1,4 +1,4 @@
-import { INV_OPTIONS, clip, EMAIL_RE, normalizePhone, phoneOk } from './lead-utils.js';
+import { INV_OPTIONS, clip, EMAIL_RE, normalizePhone, phoneOk, recursoNombre } from './lead-utils.js';
 
 // Idioma de la home: cookie elegida > workermkt.com (EN) > bots (sin redirect) > Accept-Language.
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse|headless/i;
@@ -70,6 +70,49 @@ async function ghlPost(env, path, body, label) {
   return false;
 }
 
+// Descarga de un recurso (worker.ar/recursos/<slug>/): nombre + mail (+ sitio opcional). Tags 'web-recurso' y
+// 'recurso-<slug>'; nunca 'web-mail', 'web-whatsapp' ni 'web-diagnostico' (disparan workflows). Si el contacto
+// ya existe no se pisan datos ni se agregan tags: solo una nota.
+async function leadRecurso(b, env) {
+  const nombreRecurso = recursoNombre(b.recurso);
+  if (!nombreRecurso) return json({ ok: false, error: 'recurso' }, 400);
+  const slug = b.recurso;
+  const nombre = clip(b.nombre, 80), email = clip(b.email, 120).toLowerCase(), web = clip(b.web);
+  if (!nombre) return json({ ok: false, error: 'nombre' }, 400);
+  if (!EMAIL_RE.test(email)) return json({ ok: false, error: 'mail' }, 400);
+  if (!env.GHL_TOKEN) return json({ ok: false, error: 'config' }, 500);
+  const customFields = [];
+  if (web) customFields.push({ id: CF.sitio_web, field_value: web });
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (b[k]) customFields.push({ id: CF[k], field_value: clip(b[k], 150) });
+  const contact = { locationId: LOCATION, firstName: nombre, email, source: 'worker.ar (recurso)', country: 'AR' };
+  if (web) contact.website = web;
+  if (customFields.length) contact.customFields = customFields;
+  let id, existing = false;
+  try {
+    const r = await ghl(env, '/contacts/search/duplicate?' + new URLSearchParams({ locationId: LOCATION, email }));
+    if (r.ok) { const dup = await r.json().catch(() => ({})); id = dup.contact && dup.contact.id; }
+    else if (r.status !== 404) { console.error('ghl duplicate fallo', r.status); return json({ ok: false, error: 'crm' }, 502); }
+  } catch { console.error('ghl duplicate fallo', 'error'); return json({ ok: false, error: 'crm' }, 502); }
+  if (id) existing = true;
+  if (!id) {
+    let up, upJ = {};
+    try { up = await ghl(env, '/contacts/', { method: 'POST', body: JSON.stringify(contact) }); upJ = await up.json().catch(() => ({})); }
+    catch { console.error('ghl create fallo', 'error'); return json({ ok: false, error: 'crm' }, 502); }
+    id = upJ.contact && upJ.contact.id;
+    if (!id && upJ.meta && upJ.meta.contactId) { id = upJ.meta.contactId; existing = true; }
+    if (!id) { console.error('ghl create fallo', up.status); return json({ ok: false, error: 'crm' }, 502); }
+  }
+  let tagsOk = true, noteOk;
+  if (existing) {
+    const note = ['Descargó ' + nombreRecurso, 'Datos sin verificar, el contacto ya existía.', b.page ? 'Página: ' + clip(b.page) : ''].filter(Boolean).join('\n');
+    noteOk = await ghlPost(env, '/contacts/' + id + '/notes', { body: note }, 'nota');
+  } else {
+    const note = ['Descargó ' + nombreRecurso, web ? 'Web: ' + web : '', b.page ? 'Página: ' + clip(b.page) : '', b.ref ? 'Referrer: ' + clip(b.ref) : ''].filter(Boolean).join('\n');
+    [tagsOk, noteOk] = await Promise.all([ghlPost(env, '/contacts/' + id + '/tags', { tags: ['web-recurso', 'recurso-' + slug] }, 'tags'), ghlPost(env, '/contacts/' + id + '/notes', { body: note }, 'nota')]);
+  }
+  return json(tagsOk && noteOk ? { ok: true } : { ok: true, partial: true });
+}
+
 async function lead(req, env) {
   if (req.method !== 'POST') return json({ ok: false }, 405);
   const origin = req.headers.get('Origin') || '';
@@ -84,6 +127,8 @@ async function lead(req, env) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return json({ ok: false, error: 'json' }, 400);
   // Honeypot: el campo esta oculto en el form; si viene con algo es un bot. Se responde ok sin tocar GHL.
   if (b.hp) return json({ ok: true });
+  // Lead magnet descargable: flujo aparte (sin telefono ni WhatsApp). El diagnostico de abajo no cambia.
+  if (b.recurso !== undefined && b.recurso !== null && b.recurso !== '') return leadRecurso(b, env);
   const via = b.via === 'mail' ? 'mail' : 'wa';
   const lang = b.lang === 'en' ? 'en' : 'es';
   const web = clip(b.web), inv = clip(b.inv, 60), email = clip(b.email, 120).toLowerCase();

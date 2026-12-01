@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { INV_OPTIONS } from '../src/lead-utils.js';
+import { RECURSOS_PAGES, HERRAMIENTAS } from './recursos-data.mjs';
 import {
   ROOT, PUBLIC, HOSTS, LANGS, PILLARS, PILLAR_KEYS, TOOLS, escapeHtml, loadAll, isDraft, frontmatterErrors, toArticle,
 } from './lib.mjs';
@@ -30,7 +31,7 @@ for (const l of LANGS) for (const o of INV[l]) if (!INV_OPTIONS.has(o)) throw ne
 const S = {
   es: {
     locale: 'es_AR', htmlLang: 'es', inLang: 'es-AR', home: 'Worker', blog: 'Blog', skip: 'Saltar al contenido', logoAlt: 'Worker',
-    navs: [['Servicios', '/#servicios'], ['Casos', '/#casos'], ['Agencia y Brain', '/#formas'], ['Blog', '/blog/'], ['Preguntas', '/#faq']],
+    navs: [['Servicios', '/#servicios'], ['Casos', '/#casos'], ['Agencia y Brain', '/#formas'], ['Blog', '/blog/'], ['Herramientas', '/herramientas/'], ['Preguntas', '/#faq']],
     navCta: 'Pedir diagnóstico →', toc: 'En este artículo', tldr: 'En corto', faq: 'Preguntas frecuentes',
     pub: 'Publicado el', upd: 'Actualizado el', min: 'min de lectura', related: 'Seguí leyendo',
     toolsH: 'Herramientas de Worker Brain', toolsP: 'Usalas para hacer los números de tu cuenta.',
@@ -184,7 +185,7 @@ function ogImage(lang, a) {
   return abs(lang, '/og-default.png');
 }
 
-function layout({ lang, title, description, canonical, alternates = [], robots, ogType = 'website', image, article, jsonld = [], body, bodyClass = '', alts }) {
+function layout({ lang, title, description, canonical, alternates = [], robots, ogType = 'website', image, article, jsonld = [], body, bodyClass = '', alts, headExtra = '', navCurrent = '/blog/' }) {
   const t = S[lang];
   const metaArticle = article
     ? `<meta property="article:published_time" content="${article.date}"><meta property="article:modified_time" content="${article.dateModified}"><meta property="article:section" content="${escapeHtml(PILLARS[article.pillar][lang].name)}">`
@@ -209,11 +210,12 @@ ${metaArticle}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <style>${css}</style>
+${headExtra}
 ${jsonld.map(jsonScript).join('\n')}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#contenido">${t.skip}</a>
-${header(lang, article ? '#diagnostico' : '/#diagnostico')}
+${header(lang, article ? '#diagnostico' : '/#diagnostico', navCurrent)}
 ${body}
 ${footer(lang, alts)}
 </body>
@@ -221,9 +223,9 @@ ${footer(lang, alts)}
 `;
 }
 
-function header(lang, ctaHref) {
+function header(lang, ctaHref, navCurrent = '/blog/') {
   const t = S[lang];
-  const nav = t.navs.map(([label, href]) => `<a href="${href}"${href === '/blog/' ? ' aria-current="true"' : ''}>${label}</a>`).join('');
+  const nav = t.navs.map(([label, href]) => `<a href="${href}"${href === navCurrent ? ' aria-current="true"' : ''}>${label}</a>`).join('');
   return `<header class="hd"><div class="wrap"><a class="logo" href="/" aria-label="${t.logoAlt}">Worker<i>.</i></a><nav class="nav" aria-label="${lang === 'es' ? 'Principal' : 'Main'}">${nav}</nav><a class="btn" href="${ctaHref}">${t.navCta}</a></div></header>`;
 }
 
@@ -232,7 +234,7 @@ function footer(lang, alts) {
   const other = lang === 'es' ? 'en' : 'es';
   const langLink = alts && alts[other] ? `<a href="${alts[other]}" hreflang="${other}" lang="${other}">${t.otherLang}</a>` : '';
   const social = SOCIAL.map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join('');
-  return `<footer class="ft"><div class="wrap"><span>Worker</span><nav aria-label="${lang === 'es' ? 'Pie de página' : 'Footer'}"><a href="/">${lang === 'es' ? 'Inicio' : 'Home'}</a><a href="/blog/">Blog</a>${social}<a href="mailto:escalar@worker.ar">escalar@worker.ar</a>${langLink}</nav></div></footer>`;
+  return `<footer class="ft"><div class="wrap"><span>Worker</span><nav aria-label="${lang === 'es' ? 'Pie de página' : 'Footer'}"><a href="/">${lang === 'es' ? 'Inicio' : 'Home'}</a><a href="/blog/">Blog</a>${lang === 'es' ? '<a href="/herramientas/">Herramientas</a>' : ''}${social}<a href="mailto:escalar@worker.ar">escalar@worker.ar</a>${langLink}</nav></div></footer>`;
 }
 
 function crumbs(lang, trail) {
@@ -447,6 +449,158 @@ ${crumbs(lang, trail)}
   };
 }
 
+// ---------- recursos descargables y /herramientas/ (solo ES) ----------
+
+const RECURSOS_LASTMOD = '2026-12-01';
+const RT = {
+  home: 'Worker', tools: 'Herramientas', unlockH: 'Desbloqueá el resto',
+  fNom: 'Tu nombre', fMail: 'Tu mail', fWeb: 'Tu sitio web (opcional)', fWebPh: 'tumarca.com', fBtn: 'Desbloquear y descargar',
+  priv: 'Usamos tus datos solo para este recurso y para responderte si nos escribís.',
+  nNom: 'tu nombre', nMail: 'tu mail', miss1: 'Brain · Me falta ', miss2: ' para desbloquear el recurso.', and: ' y ',
+  fail: 'Brain · No pude enviarlo. Escribinos a escalar@worker.ar.',
+  usoH: 'Cómo usarla', print: 'Descargar / imprimir PDF', unlocked: 'Listo, ya está todo desbloqueado. Imprimilo o guardalo en PDF con el botón.',
+  endK: 'Diagnóstico gratis', endBtn: 'Pedir diagnóstico gratis', printSrc: 'Recurso gratis de Worker',
+};
+
+function fillTable(tb, key) {
+  const head = tb.cols.map((c) => `<th scope="col">${escapeHtml(c)}</th>`).join('');
+  const rows = tb.rows.map((r) => {
+    if (typeof r === 'string') return `<tr><th scope="row">${escapeHtml(r)}</th><td><input type="text" aria-label="${escapeHtml(r)}"></td></tr>`;
+    const cells = tb.cols.map((c, i) => {
+      if (i === 0) return `<th scope="row">${escapeHtml(r[0])}</th>`;
+      if (i < r.length) return `<td>${escapeHtml(r[i])}</td>`;
+      const lab = `${r[0]}: ${c}`;
+      return c === 'Listo'
+        ? `<td class="ck1"><input type="checkbox" aria-label="${escapeHtml(lab)}"></td>`
+        : `<td><input type="text" aria-label="${escapeHtml(lab)}"></td>`;
+    }).join('');
+    return `<tr>${cells}</tr>`;
+  }).join('');
+  return `<div class="tbl fill" data-t="${key}"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function blockHtml(b) {
+  const out = [`<section class="blk" id="${b.id}" aria-labelledby="${b.id}-h"><h2 id="${b.id}-h">${escapeHtml(b.h)}</h2>`];
+  if (b.intro) out.push(`<p class="bi">${escapeHtml(b.intro)}</p>`);
+  if (b.link) out.push(`<p class="blink"><a href="${b.link.href}">${escapeHtml(b.link.label)} →</a></p>`);
+  if (b.specs) out.push(`<dl class="spec">${b.specs.map(([l, x]) => `<div><dt>${escapeHtml(l)}</dt><dd>${escapeHtml(x)}</dd></div>`).join('')}</dl>`);
+  if (b.items) {
+    out.push(`<ul class="chk">${b.items.map((it) => `<li><label class="ck"><input type="checkbox"><span>${escapeHtml(it.t)}</span></label>${it.rows ? `<dl class="rows">${it.rows.map(([l, x]) => `<div><dt>${escapeHtml(l)}</dt><dd>${escapeHtml(x)}</dd></div>`).join('')}</dl>` : ''}</li>`).join('')}</ul>`);
+  }
+  if (b.table) out.push(`${b.table.h ? `<h3>${escapeHtml(b.table.h)}</h3>` : ''}${fillTable(b.table, b.id)}`);
+  out.push('</section>');
+  return out.join('\n');
+}
+
+function recursoPage(r) {
+  const lang = 'es', p = `/recursos/${r.slug}/`, canonical = abs(lang, p);
+  const trail = [[RT.home, '/'], [RT.tools, '/herramientas/'], [r.name, p]];
+  const [first, ...rest] = r.blocks;
+  const cfg = { slug: r.slug, page: 'recursos/' + r.slug, nNom: RT.nNom, nMail: RT.nMail, miss1: RT.miss1, miss2: RT.miss2, and: RT.and, fail: RT.fail };
+  const headExtra = `<script>try{if(localStorage.getItem('wk_recurso_${r.slug}')!=='1')document.documentElement.classList.add('gate-on')}catch(e){document.documentElement.classList.add('gate-on')}</script>`;
+  const js = String.raw`(function(){var C=${JSON.stringify(cfg).replace(/</g, '\\u003c')},K='wk_recurso_'+C.slug,root=document.documentElement,f=document.getElementById('gF');
+var acts=document.getElementById('acts'),pr=document.getElementById('prn'),st=document.getElementById('gS');
+if(!root.classList.contains('gate-on')&&acts)acts.hidden=false;
+if(pr)pr.addEventListener('click',function(){window.print()});
+if(!f)return;
+var g=function(i){return document.getElementById(i)},nom=g('gN'),mail=g('gM'),web=g('gW'),err=g('gE'),btn=g('gB'),busy=false;
+[nom,mail].forEach(function(x){x.addEventListener('input',function(){x.removeAttribute('aria-invalid');err.hidden=true})});
+f.addEventListener('submit',function(e){
+e.preventDefault();if(busy)return;
+var miss=[];[nom,mail].forEach(function(x){x.removeAttribute('aria-invalid')});
+if(!nom.value.trim())miss.push([nom,C.nNom]);
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()))miss.push([mail,C.nMail]);
+if(miss.length){miss.forEach(function(m){m[0].setAttribute('aria-invalid','true')});var n=miss.map(function(m){return m[1]});err.textContent=C.miss1+(n.length>1?n.slice(0,-1).join(', ')+C.and+n[n.length-1]:n[0])+C.miss2;err.hidden=false;miss[0][0].focus();return}
+err.hidden=true;
+var q=new URLSearchParams(location.search),b={recurso:C.slug,nombre:nom.value.trim(),email:mail.value.trim(),web:web.value.trim(),lang:'es',page:C.page,ref:'recurso',hp:f.elements.hp.value||''};
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))b[k]=q.get(k)});
+var done=function(){
+try{localStorage.setItem(K,'1')}catch(_){}
+try{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'lead_recurso',recurso:C.slug});window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('event','generate_lead',{send_to:'G-9FWZKLT40S',recurso:C.slug});if(window.fbq)fbq('track','Lead',{content_name:'recurso',recurso:C.slug})}catch(_){}
+root.classList.remove('gate-on');if(acts)acts.hidden=false;if(st){st.hidden=false;st.focus()}};
+busy=true;btn.disabled=true;
+fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){err.textContent=C.fail;err.hidden=false}).finally(function(){busy=false;btn.disabled=false});
+});})();`;
+
+  const intro = `<section class="intro" aria-label="Introducción">${r.intro.map((x) => `<p>${escapeHtml(x)}</p>`).join('')}
+<h2>${RT.usoH}</h2><ol>${r.uso.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ol>
+${r.nota ? `<p class="note">${escapeHtml(r.nota)}</p>` : ''}
+${r.introTable ? `<h3>${escapeHtml(r.introTable.h)}</h3>${fillTable(r.introTable, 'intro')}` : ''}</section>`;
+
+  const gate = `<section class="gate-box" id="acceso" aria-labelledby="gateH"><h2 id="gateH">${RT.unlockH}</h2>
+<p>Dejá tu mail y se abren las ${rest.length} secciones que faltan, con el botón para imprimir o guardar el PDF.</p>
+<form id="gF" novalidate>
+<input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<label class="gf"><span>${RT.fNom}</span><input type="text" id="gN" autocomplete="name"></label>
+<label class="gf"><span>${RT.fMail}</span><input type="email" id="gM" autocomplete="email" inputmode="email"></label>
+<label class="gf"><span>${RT.fWeb}</span><input type="text" id="gW" placeholder="${RT.fWebPh}" autocomplete="url"></label>
+<button type="submit" class="btn y" id="gB">${RT.fBtn}</button>
+<p class="err" id="gE" role="alert" hidden></p>
+<small class="priv">${RT.priv}</small>
+</form></section>`;
+  const acts = `<div class="acts" id="acts" hidden><button type="button" class="btn" id="prn">${RT.print}</button><p class="unl" id="gS" role="status" tabindex="-1" hidden>${RT.unlocked}</p></div>`;
+
+  const body = `<main id="contenido"><article>
+<div class="wrap">
+${crumbs(lang, trail)}
+<header class="hero"><span class="pill">${escapeHtml(r.pill)}</span><h1>${escapeHtml(r.name)}</h1><p class="lead">${escapeHtml(r.lead)}</p></header>
+<div class="doc">
+${intro}
+${blockHtml(first)}
+${gate}
+${acts}
+<div class="gated" id="resto">
+${rest.map(blockHtml).join('\n')}
+</div>
+<p class="print-src">${RT.printSrc}: ${abs(lang, p)}</p>
+</div></div>
+</article>
+<section class="cta end" aria-labelledby="endH"><div class="wrap"><span class="k">${RT.endK}</span><h2 id="endH">${escapeHtml(r.cierre.h)}</h2><p>${escapeHtml(r.cierre.p)}</p><a class="btn y" href="/#diagnostico">${RT.endBtn}</a></div></section>
+<script>${js}</script>
+</main>`;
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage', name: r.name, description: r.description, url: canonical, inLanguage: S.es.inLang,
+      isAccessibleForFree: false,
+      hasPart: [{ '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.gated' }],
+      isPartOf: { '@type': 'WebSite', name: 'Worker', url: HOSTS.es + '/' },
+      publisher: { '@type': 'Organization', name: 'Worker', url: HOSTS.es + '/', logo: { '@type': 'ImageObject', url: HOSTS.es + '/logo.svg' } },
+    },
+    breadcrumbLd(lang, trail),
+  ];
+  return layout({ lang, title: `${r.name} | Worker`, description: r.description, canonical, image: ogImage(lang), jsonld: ld, body, headExtra, navCurrent: '/herramientas/' });
+}
+
+function herramientasPage() {
+  const lang = 'es', H = HERRAMIENTAS, p = '/herramientas/', canonical = abs(lang, p);
+  const trail = [[RT.home, '/'], [RT.tools, p]];
+  const toolCards = H.tools.map((x) => {
+    const t = TOOLS.find((y) => y.slug === x.slug);
+    if (!t) throw new Error('Herramienta sin definicion en lib.mjs TOOLS: ' + x.slug);
+    return { url: t.url, name: x.name, text: x.text, k: 'Calculadora' };
+  });
+  const recCards = RECURSOS_PAGES.map((r) => ({ url: `/recursos/${r.slug}/`, name: r.name, text: H.recursos[r.slug], k: r.pill }));
+  const cardLi = (c) => `<li><a class="cd" href="${c.url}"><span class="k">${escapeHtml(c.k)}</span><span class="t">${escapeHtml(c.name)}</span><span class="d">${escapeHtml(c.text)}</span></a></li>`;
+  const body = `<main id="contenido"><div class="wrap">
+${crumbs(lang, trail)}
+<header class="hero"><h1>${escapeHtml(H.h1)}</h1><p class="lead">${escapeHtml(H.lead)}</p></header>
+<div class="idx">
+<h2>${escapeHtml(H.toolsH)}</h2><p class="sp">${escapeHtml(H.toolsP)}</p>
+<ul class="grid">${toolCards.map(cardLi).join('')}</ul>
+<h2>${escapeHtml(H.recursosH)}</h2><p class="sp">${escapeHtml(H.recursosP)}</p>
+<ul class="grid">${recCards.map(cardLi).join('')}</ul>
+</div></div>
+<section class="band"><div class="wrap"><p>${S.es.band}</p><a class="btn" href="/#diagnostico">${S.es.bandBtn}</a></div></section>
+</main>`;
+  const all = [...toolCards, ...recCards];
+  const ld = [{
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: H.h1, description: H.description, url: canonical, inLanguage: S.es.inLang,
+    isPartOf: { '@type': 'WebSite', name: 'Worker', url: HOSTS.es + '/' },
+    mainEntity: { '@type': 'ItemList', itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: c.url.startsWith('http') ? c.url : abs(lang, c.url) })) },
+  }, breadcrumbLd(lang, trail)];
+  return layout({ lang, title: `${H.title} | Worker`, description: H.description, canonical, image: ogImage(lang), jsonld: ld, body, navCurrent: '/herramientas/' });
+}
+
 // ---------- sitemaps ----------
 
 function sitemap(lang) {
@@ -475,6 +629,10 @@ function sitemap(lang) {
       }
       urls.push({ loc: abs(lang, urlPath(a)), lastmod: a.dateModified, alt: alts });
     }
+  }
+  if (lang === 'es') {
+    urls.push({ loc: abs(lang, '/herramientas/'), lastmod: RECURSOS_LASTMOD, alt: '' });
+    for (const r of RECURSOS_PAGES) urls.push({ loc: abs(lang, `/recursos/${r.slug}/`), lastmod: RECURSOS_LASTMOD, alt: '' });
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`
     + urls.map((u) => `<url><loc>${xml(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}${u.alt}</url>`).join('\n') + '\n</urlset>\n';
@@ -541,6 +699,11 @@ const written = [];
 const emit = (file, content) => { write(file, content); written.push(path.relative(ROOT, file).replace(/\\/g, '/')); };
 
 emit(path.join(PUBLIC, 'og-default.png'), ogPng());
+
+fs.rmSync(path.join(PUBLIC, 'recursos'), { recursive: true, force: true });
+fs.rmSync(path.join(PUBLIC, 'herramientas'), { recursive: true, force: true });
+for (const r of RECURSOS_PAGES) emit(path.join(PUBLIC, 'recursos', r.slug, 'index.html'), recursoPage(r));
+emit(path.join(PUBLIC, 'herramientas', 'index.html'), herramientasPage());
 
 for (const lang of LANGS) {
   const dir = outDir(lang);

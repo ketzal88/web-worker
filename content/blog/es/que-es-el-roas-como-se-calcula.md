@@ -8,6 +8,7 @@ date: 2026-11-25
 dateModified: 2026-11-25
 author: Gabriel Uccello
 draft: false
+translation: roas-calculator-breakeven-roas
 tldr:
   - "El ROAS (Return on Ad Spend) es el valor de las ventas que generan tus anuncios dividido por lo que gastaste en ellos. Gastar $100.000 y vender $400.000 da un ROAS de 4, o 400%."
   - "No existe un buen ROAS universal. El número que importa es tu ROAS de equilibrio: 1 dividido tu margen de contribución."

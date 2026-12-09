@@ -1,15 +1,44 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>BipodEXT Rich Media</title>
 <style>body{margin:0;padding:32px 16px;background:#e9e6e0;font-family:Helvetica,Arial,sans-serif;color:#222}
-.wrap{max-width:1100px;margin:0 auto}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 28px;font-size:14px;color:#555;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 20px;font-size:14px;color:#555;line-height:1.5}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tabs button{font:600 13px Helvetica,Arial,sans-serif;padding:9px 14px;border:1px solid #bdb7ab;background:#f7f4ef;color:#222;border-radius:3px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#e1251b;border-color:#e1251b;color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-bottom:32px}
 .cell span{display:block;font-size:12px;color:#666;margin-bottom:6px;font-weight:600}iframe{border:0;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15);max-width:100%}
-.cell .act{margin-top:8px;font-size:12px;display:flex;gap:12px;align-items:center}button{font-size:12px;cursor:pointer;padding:4px 10px}
+.cell .act{margin-top:8px;font-size:12px;display:flex;gap:12px;align-items:center}.act button{font-size:12px;cursor:pointer;padding:4px 10px}
 a{color:#b3261e}footer{font-size:12px;color:#888;margin-top:16px}
 @media(max-width:760px){.wide{overflow-x:auto}}</style></head><body><div class="wrap">
 <h1>BipodEXT · Interactive rich media for programmatic</h1>
-<p>Four IAB sizes built on your bipod calculator. Drag the bipod to see how point of impact shifts down range. "Replay" restarts the intro animation. Each size is a single HTML5 file, ready for DV360, The Trade Desk or any DSP that takes a clickTag.</p>
-<div class="row"><div class="cell wide"><span>728x90</span><iframe id="f1" src="728x90/index.html" width="728" height="90"></iframe><div class="act"><button onclick="f1.src=f1.src">Replay</button><a href="bipodext-728x90.zip" download>Download .zip</a></div></div>
-<div class="cell"><span>320x50</span><iframe id="f2" src="320x50/index.html" width="320" height="50"></iframe><div class="act"><button onclick="f2.src=f2.src">Replay</button><a href="bipodext-320x50.zip" download>Download .zip</a></div></div></div>
-<div class="row"><div class="cell"><span>300x250</span><iframe id="f3" src="300x250/index.html" width="300" height="250"></iframe><div class="act"><button onclick="f3.src=f3.src">Replay</button><a href="bipodext-300x250.zip" download>Download .zip</a></div></div>
-<div class="cell"><span>300x600</span><iframe id="f4" src="300x600/index.html" width="300" height="600"></iframe><div class="act"><button onclick="f4.src=f4.src">Replay</button><a href="bipodext-300x600.zip" download>Download .zip</a></div></div></div>
-<footer>Made by Worker · worker.ar</footer></div></body></html>
+<p>Four versions in four IAB sizes, built on your bipod calculator. Drag the bipod to see how point of impact shifts down range (finger on mobile, mouse on desktop). "Replay" restarts the intro animation. Each size is a single HTML5 file with the font embedded, ready for DV360, The Trade Desk or any DSP that takes a clickTag.</p>
+<div class="tabs" id="tabs">
+<button data-v="v1" aria-pressed="true">V1 · Settle your crosshairs</button>
+<button data-v="v2" aria-pressed="false">V2 · Shrink your miss</button>
+<button data-v="v3" aria-pressed="false">V3 · Where does 1 mm land?</button>
+<button data-v="v4" aria-pressed="false">V4 · More reach. Less shift.</button>
+</div>
+<div class="row"><div class="cell wide"><span>728x90</span><iframe id="f728x90" width="728" height="90"></iframe><div class="act"><button data-r="728x90">Replay</button><a data-z="728x90" download>Download .zip</a></div></div>
+<div class="cell"><span>320x50</span><iframe id="f320x50" width="320" height="50"></iframe><div class="act"><button data-r="320x50">Replay</button><a data-z="320x50" download>Download .zip</a></div></div></div>
+<div class="row"><div class="cell"><span>300x250</span><iframe id="f300x250" width="300" height="250"></iframe><div class="act"><button data-r="300x250">Replay</button><a data-z="300x250" download>Download .zip</a></div></div>
+<div class="cell"><span>300x600</span><iframe id="f300x600" width="300" height="600"></iframe><div class="act"><button data-r="300x600">Replay</button><a data-z="300x600" download>Download .zip</a></div></div></div>
+<footer>Made by Worker · worker.ar</footer></div>
+<script>
+(function(){
+  var DIRS={v1:'v1-settle-crosshairs',v2:'v2-shrink-your-miss',v3:'v3-where-does-1mm-land',v4:'v4-more-reach-less-shift'};
+  var SIZES=['728x90','320x50','300x250','300x600'], cur='v1';
+  function show(v){
+    cur=v;
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false');});
+    SIZES.forEach(function(s){
+      document.getElementById('f'+s).src=DIRS[v]+'/'+s+'/index.html';
+      document.querySelector('[data-z="'+s+'"]').href='bipodext-'+v+'-'+s+'.zip';
+    });
+    try{history.replaceState(null,'','#'+v)}catch(_){ }
+  }
+  document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.getAttribute('data-v'));});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-r]'),function(b){
+    b.addEventListener('click',function(){var f=document.getElementById('f'+b.getAttribute('data-r'));f.src=f.src;});
+  });
+  var h=(location.hash||'').slice(1);show(DIRS[h]?h:'v1');
+})();
+</script></body></html>

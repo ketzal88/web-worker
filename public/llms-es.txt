@@ -31,5 +31,6 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 
 ## Artículos
 
+- [Meta Ads: guía para tiendas online en 2027](https://worker.ar/blog/meta-ads/meta-ads-guia-tiendas-online.md): Cómo arrancar y ordenar Meta Ads para una tienda online: medición, estructura de campañas, presupuesto, creatividades y cuándo escalar.
 - [Administrador de anuncios de Meta: qué mirar todos los días (y qué no tocar)](https://worker.ar/blog/meta-ads/administrador-de-anuncios-de-meta.md): Qué revisar cada día en el Administrador de anuncios de Meta (gasto, resultados, entrega, frecuencia) y qué cambios conviene no tocar.
 - [Qué es el ROAS, cómo se calcula y cuál es un buen ROAS para tu tienda](https://worker.ar/blog/metricas/que-es-el-roas-como-se-calcula.md): El ROAS es lo que facturás por cada peso de publicidad. Fórmula, ejemplo con números y cómo calcular el ROAS de equilibrio para saber si ganás plata.

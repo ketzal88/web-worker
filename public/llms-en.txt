@@ -24,4 +24,5 @@ We work with ecommerce brands that already sell and want to grow, and with B2B c
 
 ## Articles
 
+- [Meta Andromeda explained for ecommerce advertisers](https://workermkt.com/blog/meta-ads/meta-andromeda-explained.md): What Meta Andromeda is, where it sits in ad delivery, what Meta has confirmed, and what ecommerce advertisers should test in their own accounts.
 - [ROAS calculator: how to find your breakeven ROAS](https://workermkt.com/blog/metricas/roas-calculator-breakeven-roas.md): ROAS formula, a worked example and the breakeven ROAS calculation (1 ÷ contribution margin) so you know the number your ads must beat to make money.

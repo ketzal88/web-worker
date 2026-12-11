@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Sales Command Center · Oferta y plan</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1c1c;--mute:#5d5d5d;--line:#dcd9d2;--acc:#1f4fd8;--accbg:#e8eefc;--warn:#fff4d6;--warnline:#e6c872}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#f0eee9;--mute:#a8a59e;--line:#34322e;--acc:#7da2ff;--accbg:#1c2740;--warn:#2d2610;--warnline:#6b5a22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 8px}
+header p{color:var(--mute);margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+nav a{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+nav a:hover{border-color:var(--acc);color:var(--acc)}
+section{margin:0 0 40px}
+h2{font-size:22px;margin:0 0 14px}
+h3{font-size:17px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 14px}
+.big{font-size:18px;line-height:1.45}
+.row{display:grid;grid-template-columns:132px 1fr;gap:6px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.row ul{margin:0;padding-left:18px}.row li{margin:0 0 6px}
+.kill{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accbg);color:var(--acc);margin-left:4px}
+.pend{background:var(--warn);border:1px solid var(--warnline);border-radius:6px;padding:1px 6px;font-size:.92em}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hi td{background:var(--accbg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:var(--mute)}
+.msg{white-space:pre-wrap;font-size:15px;border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:8px 0 16px}
+ol.q{padding-left:20px}ol.q li{margin:0 0 10px}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI Sales Command Center</h1>
+  <p>Oferta, plan de redes y ads, y lectura de los anuncios de Meta. Preparado por Worker para Mario, 11 de diciembre de 2026.</p>
+  <nav>
+    <a href="#oferta">Oferta</a>
+    <a href="#redes">Redes y ads</a>
+    <a href="#ads">Resultados Meta</a>
+    <a href="#mensajes">Mensajes</a>
+    <a href="#decisiones">Qué necesitamos de vos</a>
+  </nav>
+</header>
+
+<section id="oferta">
+  <h2>1. La oferta</h2>
+  <div class="card big">
+    Una lista priorizada de oportunidades en riesgo, cuentas dormidas para reactivar y clientes con potencial de venta cruzada, salida de <b>tu CRM</b>, en <span class="pend">14 días</span>. Sin migrar el CRM, sin cargar datos a mano y sin que tu equipo aprenda otra herramienta.
+  </div>
+
+  <div class="card">
+    <div class="row"><b>Para quién</b><div>Directores comerciales y VPs de ventas con un CRM lleno de datos y poco tiempo para convertirlos en acciones.</div></div>
+    <div class="row"><b>Qué incluye</b><div>
+      <ul>
+        <li><b>Diagnóstico sobre tus datos reales.</b> <span class="kill">Responde a: "mi CRM está sucio, no va a servir".</span></li>
+        <li><b>Conexión a tu CRM actual, sin reemplazarlo.</b> <span class="kill">Responde a: "no vamos a cambiar de sistema".</span></li>
+        <li><b>AI Copilot en lenguaje natural con entregables descargables.</b> <span class="kill">Responde a: "no tengo analistas para armar reportes".</span></li>
+        <li><b>Agentes especializados trabajando cada semana</b>: riesgo, reactivación, venta cruzada y objetivos. <span class="kill">Responde a: "los dashboards nadie los abre".</span></li>
+        <li><b>Listas de contactos listas para usar.</b> <span class="kill">Responde a: "tengo el insight, pero no la acción".</span></li>
+      </ul></div></div>
+    <div class="row"><b>Prueba</b><div>Demo con los datos del propio prospecto, no con datos de ejemplo. Como respaldo de la empresa se cita lo que ya está publicado en volkom.ai/case-studies: 960 horas por mes eliminadas en cobranzas de 6 bancos, 240 en estados de pedido y más de 80 en carga de datos entre sistemas. Son casos de automatización: se presentan como "lo que ya operamos", nunca como promesa del Command Center.</div></div>
+    <div class="row"><b>Formato</b><div>Lo configuramos nosotros. Escalera de dos pasos: <b>Opportunity Scan</b> (un pipeline o un equipo, primer reporte en <span class="pend">3 días</span>) y <b>Command Center completo</b> (todos los agentes, Copilot, reportes y listas sobre todo el CRM).</div></div>
+    <div class="row"><b>Precio</b><div><span class="pend">Lo define Mario</span>, junto con si el Scan es pago o sin costo y si el Command Center va sin permanencia mínima.</div></div>
+    <div class="row"><b>Primer hito</b><div>Día <span class="pend">3</span>: CRM conectado y primer reporte de oportunidades en riesgo. Día <span class="pend">14</span>: listas descargables y Copilot funcionando sobre los datos del cliente.</div></div>
+  </div>
+  <p class="note">Lo marcado en amarillo son propuestas nuestras que falta que confirmes. Quedaron afuera a propósito: la garantía de resultado, los precios de anclaje y los cupos limitados, porque no hay una base real para sostenerlos.</p>
+</section>
+
+<section id="redes">
+  <h2>2. Cómo lo encaramos en redes y ads</h2>
+
+  <h3>Público y cuenta</h3>
+  <p>Este producto le habla a dirección comercial, no al público de IT y operaciones de la campaña actual. Va con pauta, campaña y UTM propios, para no mezclar las lecturas con el piloto de automatización.</p>
+
+  <h3>Orgánico (LinkedIn de Mario y página de Volkom, adaptado a Instagram)</h3>
+  <div class="card">
+    <ul>
+      <li><b>Pieza ancla:</b> el audio v2 como video, con el gancho "Your CRM is full of data. Is your sales team getting enough value from it?" y cierre "comment SALES".</li>
+      <li><b>Pieza de demo:</b> grabación de pantalla del Copilot recibiendo el pedido ("un Excel con nombre, empresa y email de los interesados en X el último trimestre") y entregando el archivo descargable. Es lo más concreto del producto y lo único que se ve funcionando.</li>
+      <li><b>Piezas por ángulo:</b> un carrusel por capacidad (oportunidades en riesgo, cuentas dormidas, venta cruzada).</li>
+      <li><b>Ritmo propuesto:</b> 2 piezas por semana durante 4 semanas, hasta tener lectura. Quien comenta "sales" recibe tu mensaje directo (sección 4). Es contacto voluntario, no correo frío.</li>
+    </ul>
+  </div>
+
+  <h3>Ads (Meta, con LinkedIn como segundo canal)</h3>
+  <div class="card">
+    <ul>
+      <li><b>3 ángulos por 2 formatos:</b> video vertical 9:16 y estático. Mismos ángulos que el orgánico: riesgo, reactivación y Copilot con descarga.</li>
+      <li><b>Destino:</b> una página propia del Command Center con agenda. Hoy volkom.ai/call es del funnel de automatización, y conviene no usarla para este producto sin cambiarle el mensaje.</li>
+      <li><b>Medición:</b> reunión agendada por anuncio, con el mismo evento del piloto, y UTM por pieza. Lectura a los 14 días y por reuniones, no por clics.</li>
+      <li><b>Presupuesto:</b> <span class="pend">sin definir</span>. No cargamos plata nueva sin tu OK; primero se prueba con lo ya asignado al piloto.</li>
+      <li><b>Textos:</b> el deck completo de copies (5 textos principales, 5 títulos y 5 descripciones para Meta) lo armamos cuando confirmes precio y plazos, porque van dentro del copy.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ads">
+  <h2>3. Resultados de los ads de Meta (piloto)</h2>
+  <p class="note">Del 27/11 al 11/12/2026, cuenta publicitaria de Volkom, en USD. Fuente: Marketing API de Meta. La muestra es chica (15 días y menos de 6.000 impresiones), por eso sirve para orientar y no para decidir.</p>
+
+  <div class="stats">
+    <div class="stat"><b>USD 268,39</b><span>gastados</span></div>
+    <div class="stat"><b>5.917</b><span>impresiones</span></div>
+    <div class="stat"><b>146</b><span>clics</span></div>
+    <div class="stat"><b>2</b><span>reuniones registradas en el Brain</span></div>
+  </div>
+  <p>Sobre las reuniones: Meta recién recibe las reservas desde el 03/12, cuando la agenda pasó a Google. Por eso el conteo del período anterior puede estar subestimado, y con 2 reuniones el costo ronda USD 130 por reunión. Falta validar en "Probar eventos" que lleguen todos los eventos nuevos.</p>
+
+  <h3>Por plataforma y ubicación</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Ubicación</th><th class="n">Gasto</th><th class="n">Impr.</th><th class="n">Clics</th><th class="n">Costo por clic</th><th class="n">Costo por vista de landing</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td>Instagram Reels</td><td class="n">50,75</td><td class="n">1.231</td><td class="n">40</td><td class="n">1,27</td><td class="n">1,64</td></tr>
+      <tr><td>Instagram Stories</td><td class="n">17,22</td><td class="n">2.081</td><td class="n">6</td><td class="n">2,87</td><td class="n">3,44</td></tr>
+      <tr><td>Instagram Feed</td><td class="n">14,20</td><td class="n">373</td><td class="n">2</td><td class="n">7,10</td><td class="n">4,73</td></tr>
+      <tr><td>Facebook Reels</td><td class="n">88,84</td><td class="n">1.048</td><td class="n">39</td><td class="n">2,28</td><td class="n">2,54</td></tr>
+      <tr><td>Facebook Feed</td><td class="n">59,25</td><td class="n">1.037</td><td class="n">25</td><td class="n">2,37</td><td class="n">3,49</td></tr>
+      <tr><td>Facebook Stories</td><td class="n">37,80</td><td class="n">140</td><td class="n">13</td><td class="n">2,91</td><td class="n">3,78</td></tr>
+    </tbody>
+  </table></div>
+  <p>Instagram suma USD 82,17 (31% del gasto) y 48 clics. Facebook suma USD 185,89 y 77 clics. <b>Instagram Reels es la ubicación que mejor rinde</b>: el costo por clic más bajo de toda la cuenta. Stories recibe la mitad de las impresiones de Instagram y casi no genera clics (6 sobre 2.081). El Feed de Instagram es el más caro, aunque con 373 impresiones la señal es débil.</p>
+
+  <h3>Por anuncio</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Anuncio</th><th class="n">Gasto</th><th class="n">Impr.</th><th class="n">CTR</th><th class="n">Vistas de landing</th><th class="n">Costo por vista</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td>05 One-process, copies v4</td><td class="n">61,22</td><td class="n">826</td><td class="n">4,36%</td><td class="n">29</td><td class="n">2,11</td></tr>
+      <tr class="hi"><td>02 AI-pilots</td><td class="n">33,10</td><td class="n">433</td><td class="n">4,16%</td><td class="n">19</td><td class="n">1,74</td></tr>
+      <tr><td>OwnCardStatements</td><td class="n">51,42</td><td class="n">335</td><td class="n">5,37%</td><td class="n">14</td><td class="n">3,67</td></tr>
+      <tr><td>05 One-process</td><td class="n">20,55</td><td class="n">267</td><td class="n">3,75%</td><td class="n">8</td><td class="n">2,57</td></tr>
+      <tr><td>01 Retyping-data</td><td class="n">16,83</td><td class="n">2.196</td><td class="n">0,27%</td><td class="n">7</td><td class="n">2,40</td></tr>
+      <tr><td>DataBetweenSystems</td><td class="n">27,85</td><td class="n">1.069</td><td class="n">0,47%</td><td class="n">3</td><td class="n">9,28</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Se muestran los anuncios con más de 250 impresiones. Los otros 8 (copies v1 a v3 de One-process, Hours-saved, 960h-collections, Mesh, SupplierPortal y WhoRunsThis) tienen menos de 130 impresiones cada uno y no alcanzan para juzgarlos. Hours-saved tiene el CTR más alto (5,88%), con USD 3,43 de gasto.</p>
+
+  <h3>Qué proponemos hacer</h3>
+  <ol class="q">
+    <li><b>Apagar "01 Retyping-data" y "DataBetweenSystems".</b> Gastan en impresiones que no se convierten en visitas.</li>
+    <li><b>Para el Command Center, producir primero video vertical pensado para Reels.</b> Stories y Feed de Instagram quedan para después.</li>
+    <li><b>Validar que Meta reciba las reuniones agendadas</b> antes de seguir pautando el piloto. Sin ese dato no se puede decir qué anuncio trae llamadas.</li>
+  </ol>
+</section>
+
+<section id="mensajes">
+  <h2>4. Mensajes para quien comenta "sales"</h2>
+  <p>Los manda Mario desde su perfil, como respuesta a quien comenta. Dos versiones, según el idioma de quien escribe.</p>
+
+  <h3>Inglés</h3>
+  <div class="msg">Hi [Name], thanks for commenting.
+
+Quick version of what we do: we connect to the CRM you already have (no migration) and turn it into a weekly list of deals at risk, dormant accounts worth reactivating and cross-sell opportunities. Your team can also ask the Copilot for what they need in plain language, for example "an Excel with name, company and email of everyone interested in [product] last quarter", and download it.
+
+We're not new to this: Volkom already runs automation agents in production for large companies, including one that eliminated 960 hours a month of manual collections work (volkom.ai/case-studies).
+
+The first step is small: we run it on one pipeline with your own data and send you the first report in [3] days. If it's not useful, you've lost one conversation.
+
+Want me to set up a 20-minute call this week?</div>
+
+  <h3>Castellano</h3>
+  <div class="msg">Hola [Nombre], gracias por comentar.
+
+En corto: nos conectamos al CRM que ya tenés (sin migrar nada) y lo convertimos en una lista semanal de oportunidades en riesgo, cuentas dormidas para reactivar y posibilidades de venta cruzada. Además, tu equipo le pide lo que necesita al Copilot en lenguaje natural, por ejemplo "un Excel con nombre, empresa y mail de todos los interesados en [producto] el último trimestre", y lo descarga.
+
+No venimos de cero: Volkom ya opera agentes de automatización en producción para empresas grandes, y uno de ellos eliminó 960 horas por mes de trabajo manual de cobranzas (volkom.ai/case-studies).
+
+El primer paso es chico: lo corremos sobre un pipeline con tus datos y te mandamos el primer reporte en [3] días. Si no te sirve, perdiste una conversación.
+
+¿Coordinamos 20 minutos esta semana?</div>
+</section>
+
+<section id="decisiones">
+  <h2>5. Qué necesitamos de vos</h2>
+  <div class="card">
+    <ol class="q">
+      <li><b>Precio</b>, y si el Opportunity Scan es pago o sin costo.</li>
+      <li><b>Plazos reales:</b> día del primer reporte y día de las listas. Hoy van como 3 y 14, son propuestas nuestras.</li>
+      <li><b>Qué CRMs conecta hoy</b> (HubSpot, Salesforce, otros) y dónde se alojan los datos. Un director comercial pregunta esto antes de dar acceso.</li>
+      <li><b>Permanencia:</b> ¿mensual sin mínimo, sí o no?</li>
+      <li><b>Un caso con número para este producto</b>, aunque sea anónimo ("un retailer de Latinoamérica"). Mientras tanto usamos los casos de automatización ya publicados. Confirmar también que 960 horas por mes es la cifra vigente y que "20+ agentes en producción" sigue siendo cierto.</li>
+      <li><b>Público de este producto:</b> geografía y tamaño de empresa. El piloto excluye costa oeste y las campañas actuales apuntan a California, Oregon y Washington.</li>
+      <li><b>La voz de los audios:</b> ¿la grabó una persona? Tu regla es no usar doblaje con IA, y necesitamos saberlo antes de producir los videos.</li>
+      <li><b>Presupuesto</b> para la pauta del Command Center.</li>
+    </ol>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

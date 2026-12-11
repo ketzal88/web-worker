@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es">
+<head><script>if(!/[?&]directo=1/.test(location.search)){window.open=function(u){try{parent.postMessage({barceloCTA:String(u)},"*")}catch(e){}return null}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=300, initial-scale=1">
+<meta name="ad.size" content="width=300,height=250">
+<title>Barceló | Test vocacional 300x250</title>
+<script>
+/* Destino del anuncio. Google Ads y DV360 reemplazan esta variable al subir el
+   ZIP. Para probar en local o en otra plataforma, se cambia solo esta linea. */
+var clickTag = "https://worker.ar/demos/barcelo-test/test/";
+</script>
+<style>
+:root{--w:300px;--h:250px;--fs:12px}
+/*
+ * Estilos del anuncio. Todo en em: el tamaño base (--fs) lo fija cada formato
+ * en build.mjs, asi un mismo CSS sirve para 300x250 y para 1080x1920.
+ * Solo se animan transform y opacity.
+ * Sin fuentes externas: las de Barceló no se pueden cargar en un anuncio
+ * sin pedidos de red, asi que se usa la fuente del sistema.
+ */
+:root {
+  --azul: #0a71b6;
+  --navy: #0f4c98;
+  --fondo: #0b3a75;
+  --cian: #8fd0f5;
+  --rojo: #d23636;
+  --texto: #313131;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: var(--fondo);
+}
+
+#ad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  color: #fff;
+  font:
+    600 var(--fs) / 1.2 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(10, 113, 182, 0.7), transparent 62%),
+    radial-gradient(90% 50% at 0% 100%, rgba(143, 208, 245, 0.16), transparent 60%),
+    var(--fondo);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Cabecera: logo (blanco, sobre azul) y progreso */
+.head {
+  display: flex;
+  background: var(--navy);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.5em 1em;
+}
+
+.logo {
+  display: block;
+  height: 2.2em;
+  width: auto;
+}
+
+.marca {
+  flex: 1;
+  margin-left: -0.4em;
+  font-size: 1.15em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.prog {
+  display: flex;
+  gap: 0.35em;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.prog.on {
+  opacity: 1;
+}
+
+.prog i {
+  position: relative;
+  display: block;
+  width: 1.7em;
+  height: 0.38em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.prog i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cian);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease;
+}
+
+.prog i.done::after {
+  transform: scaleX(1);
+}
+
+/* Pantallas */
+.stage {
+  position: relative;
+  flex: 1;
+}
+
+.scr {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8em;
+  padding: 0.6em 1.1em 1.1em;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(8%);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0s 0.25s;
+}
+
+.scr.gone {
+  transform: translateX(-8%);
+}
+
+.scr.on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+/* Entrada escalonada de los bloques de cada pantalla */
+.scr.on .in {
+  animation: up 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.kicker {
+  color: var(--cian);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.h {
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.h em {
+  color: var(--cian);
+  font-style: normal;
+}
+
+.q {
+  font-size: 1.3em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Tres iconos de las areas (solo en formatos altos) */
+.trio {
+  display: flex;
+  gap: 0.6em;
+}
+
+.trio span {
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cian);
+}
+
+.ico {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Botones */
+.cta {
+  align-self: flex-start;
+  padding: 0.85em 1.6em;
+  border-radius: 99em;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: 800;
+  transition: transform 0.15s;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  transform: scale(1.04);
+}
+
+.cta:active {
+  transform: scale(0.97);
+}
+
+.chips {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.8em 1em;
+  border-radius: 0.9em;
+  background: #fff;
+  color: var(--texto);
+  font-size: 1.05em;
+  font-weight: 700;
+  text-align: left;
+  transition:
+    transform 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.opt .ico {
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0.35em;
+  border-radius: 0.6em;
+  background: rgba(10, 113, 182, 0.12);
+  color: var(--azul);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.opt:hover,
+.opt:focus-visible {
+  transform: scale(1.025);
+  background: var(--azul);
+  color: #fff;
+}
+
+.opt:hover .ico,
+.opt:focus-visible .ico {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.opt.picked {
+  transform: scale(0.97);
+  background: var(--cian);
+  color: var(--fondo);
+}
+
+.opt.picked .ico {
+  background: rgba(11, 58, 117, 0.15);
+  color: var(--fondo);
+}
+
+.again {
+  align-self: flex-start;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.82em;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+}
+
+.badge .ico {
+  width: 1.9em;
+  height: 1.9em;
+}
+
+/* Invitacion: tras unos segundos sin interaccion, lo que hay que tocar se mueve */
+.nudge .scr.on .pri {
+  animation: nudge 0.9s ease-in-out 2;
+}
+
+.nudge .scr.on .pri:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.nudge .scr.on .pri:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: scale(1.05);
+  }
+  65% {
+    transform: scale(0.99);
+  }
+}
+
+/* ---- 300x250: opciones en fila, todo mas compacto ---- */
+.s300x250 .head {
+  padding: 0.4em 0.9em;
+}
+
+.s300x250 .logo {
+  height: 1.9em;
+}
+
+.s300x250 .scr {
+  gap: 0.6em;
+  padding: 0.3em 0.9em 0.8em;
+}
+
+.s300x250 .trio {
+  display: none;
+}
+
+.s300x250 .h {
+  font-size: 1.55em;
+}
+
+.s300x250 .q {
+  font-size: 1.2em;
+}
+
+.s300x250 .opts {
+  flex-direction: row;
+  gap: 0.5em;
+}
+
+.s300x250 .opt {
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5em;
+  min-width: 0;
+  padding: 0.7em 0.3em;
+  font-size: 0.95em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.s300x250 .badge,
+.s300x250 .again {
+  display: none;
+}
+
+/* ---- 1080x1920: zonas seguras de Stories (arriba y abajo se tapan con la UI) ---- */
+.s1080x1920 .head {
+  padding-top: 4.6em;
+}
+
+.s1080x1920 .stage {
+  margin-bottom: 5.8em;
+}
+
+.s1080x1920 .scr {
+  gap: 1.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="ad" class="s300x250">
+  <header class="head">
+    <img class="logo" alt="" width="208" height="208" src="data:image/png;base64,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"><span class="marca">Barceló</span>
+    <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+  </header>
+  <main class="stage" id="stage">
+    <section class="scr on" id="inicio">
+      <div class="trio in" style="--i:0" aria-hidden="true">
+        <span><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></span>
+        <span><svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/></svg></span>
+        <span><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+      </div>
+      <p class="kicker in" style="--i:1">Test vocacional</p>
+      <h1 class="h in" style="--i:2">¿Qué carrera de la salud <em>va con vos</em>?</h1>
+      <p class="sub in" style="--i:3">3 preguntas, un toque cada una.</p>
+      <div class="in" style="--i:4"><button type="button" class="cta pri" id="empezar">Empezar</button></div>
+      <p class="chips in" style="--i:5">10 carreras de la salud</p>
+    </section>
+  </main>
+</div>
+<script>
+/*
+ * Logica del anuncio: gancho, 3 preguntas de un toque y resultado con CTA.
+ * Sin dependencias ni pedidos de red. La URL de destino es `clickTag`, que se
+ * define aparte en el <head> (var clickTag = "...").
+ *
+ * El orden de las opciones es siempre el mismo en las 3 preguntas:
+ * 0 = Cuidar a las personas, 1 = Ciencia y diagnostico, 2 = Tecnica y datos de salud. El codigo `pre`
+ * que se manda al test son los 3 indices elegidos (ej. "021"). Si se cambia el
+ * orden o el texto de una pregunta, hay que cambiar tambien src/lib/pre.ts.
+ */
+(function () {
+  "use strict";
+
+  var ICONOS = [
+    // Cuidar a las personas: corazon
+    '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+    // Ciencia y diagnostico: matraz
+    '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9"/>',
+    // Tecnica y datos de salud: pulso
+    '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+  ];
+
+  var AREAS = [
+    {
+      nombre: "Cuidar a las personas",
+      carreras: "Psicología, Enfermería, Kinesiología o Nutrición",
+    },
+    {
+      nombre: "Ciencia y diagnóstico",
+      carreras: "Medicina o Análisis Clínicos",
+    },
+    {
+      nombre: "Técnica y datos de salud",
+      carreras: "Instrumentación Quirúrgica o Sistemas de Información Médica",
+    },
+  ];
+
+  var PREGUNTAS = [
+    {
+      t: "¿Qué se te da mejor?",
+      o: ["Escuchar y contener", "Entender el cuerpo", "Trabajar con precisión"],
+    },
+    {
+      t: "En un equipo, ¿qué hacés?",
+      o: ["Acompaño a las personas", "Investigo y analizo", "Preparo y armo"],
+    },
+    {
+      t: "¿Qué te engancha más?",
+      o: ["Charlar con la gente", "Analizar muestras", "Ordenar datos"],
+    },
+  ];
+
+  var UTM = "utm_source=display&utm_medium=rich_media&utm_campaign=test_vocacional";
+  var ESPERA_MS = 6000;
+
+  var ad = document.getElementById("ad");
+  var stage = document.getElementById("stage");
+  var prog = document.getElementById("prog");
+  var segmentos = prog.getElementsByTagName("i");
+
+  var respuestas = [];
+  var actual = null;
+  var ocupado = false;
+  var timer = 0;
+  var pantallaResultado = null;
+  var pantallas;
+
+  function icono(i) {
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[i] + "</svg>";
+  }
+
+  function pantalla(html) {
+    var s = document.createElement("section");
+    s.className = "scr";
+    s.innerHTML = html;
+    stage.appendChild(s);
+    return s;
+  }
+
+  function mostrar(s) {
+    if (actual) {
+      actual.className = "scr gone";
+    }
+    s.className = "scr on";
+    actual = s;
+    armarInvitacion();
+  }
+
+  function destino() {
+    var url = String(window.clickTag || "");
+    var sep = url.indexOf("?") === -1 ? "?" : "&";
+    return url + sep + "pre=" + respuestas.join("") + "&" + UTM;
+  }
+
+  function area() {
+    // gana la mas elegida; si las 3 son distintas, la primera que elegiste
+    var cuenta = [0, 0, 0];
+    var i;
+    for (i = 0; i < respuestas.length; i++) cuenta[respuestas[i]]++;
+    var mejor = respuestas[0];
+    for (i = 1; i < respuestas.length; i++) {
+      if (cuenta[respuestas[i]] > cuenta[mejor]) mejor = respuestas[i];
+    }
+    return mejor;
+  }
+
+  function pantallaPregunta(n) {
+    var q = PREGUNTAS[n];
+    var botones = "";
+    for (var i = 0; i < 3; i++) {
+      botones +=
+        '<button type="button" class="opt pri" data-i="' + i + '">' +
+        icono(i) + "<span>" + q.o[i] + "</span></button>";
+    }
+    var s = pantalla(
+      '<p class="kicker in" style="--i:0">Pregunta ' + (n + 1) + " de 3</p>" +
+      '<h2 class="q in" style="--i:1">' + q.t + "</h2>" +
+      '<div class="opts in" style="--i:2">' + botones + "</div>"
+    );
+    s.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".opt") : null;
+      if (!b || ocupado) return;
+      elegir(n, Number(b.getAttribute("data-i")), b);
+    });
+    return s;
+  }
+
+  function elegir(n, i, boton) {
+    ocupado = true;
+    respuestas[n] = i;
+    boton.className += " picked";
+    segmentos[n].className = "done";
+    setTimeout(function () {
+      ocupado = false;
+      // pantallas[0] es el gancho: la pregunta n vive en pantallas[n + 1]
+      mostrar(n < 2 ? pantallas[n + 2] : resultado());
+    }, 260);
+  }
+
+  function resultado() {
+    var a = area();
+    var d = AREAS[a];
+    var s = pantalla(
+      '<div class="badge in" style="--i:0">' + icono(a) + "</div>" +
+      '<p class="kicker in" style="--i:1">Tu perfil apunta a</p>' +
+      '<h2 class="h in" style="--i:2"><em>' + d.nombre + "</em></h2>" +
+      '<p class="sub in" style="--i:3">' + d.carreras + "</p>" +
+      '<div class="in" style="--i:4"><button type="button" class="cta pri" id="ir">Hacé el test completo</button></div>' +
+      '<p class="chips in" style="--i:5">10 carreras de la salud</p>' +
+      '<button type="button" class="again in" style="--i:6" id="otra">Volver a empezar</button>'
+    );
+    s.querySelector("#ir").addEventListener("click", function () {
+      window.open(destino(), "_blank");
+    });
+    s.querySelector("#otra").addEventListener("click", reiniciar);
+    pantallaResultado = s;
+    return s;
+  }
+
+  function reiniciar() {
+    respuestas = [];
+    for (var i = 0; i < segmentos.length; i++) segmentos[i].className = "";
+    prog.className = "prog";
+    // las preguntas se rearman para sacar el estado "picked"
+    for (var n = 1; n <= 3; n++) {
+      stage.removeChild(pantallas[n]);
+      pantallas[n] = pantallaPregunta(n - 1);
+    }
+    var vieja = pantallaResultado;
+    pantallaResultado = null;
+    mostrar(pantallas[0]);
+    // se saca despues de la transicion de salida
+    setTimeout(function () {
+      if (vieja && vieja.parentNode) stage.removeChild(vieja);
+    }, 400);
+  }
+
+  // Invitacion: si pasan ESPERA_MS sin tocar nada, lo principal se mueve un poco.
+  function armarInvitacion() {
+    clearTimeout(timer);
+    ad.className = ad.className.replace(" nudge", "");
+    timer = setTimeout(function () {
+      ad.className += " nudge";
+      timer = setTimeout(armarInvitacion, 2600);
+    }, ESPERA_MS);
+  }
+
+  pantallas = [document.getElementById("inicio")];
+  pantallas[1] = pantallaPregunta(0);
+  pantallas[2] = pantallaPregunta(1);
+  pantallas[3] = pantallaPregunta(2);
+
+  document.getElementById("empezar").addEventListener("click", function () {
+    prog.className = "prog on";
+    mostrar(pantallas[1]);
+  });
+
+  ["pointerdown", "pointermove", "touchstart", "keydown"].forEach(function (ev) {
+    ad.addEventListener(ev, armarInvitacion, { passive: true });
+  });
+
+  actual = pantallas[0];
+  actual.className = "scr on";
+  armarInvitacion();
+})();
+
+</script>
+</body>
+</html>

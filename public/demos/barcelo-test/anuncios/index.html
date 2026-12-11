@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anuncio interactivo | Barceló</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { padding: 28px 16px 48px; background: #eef3f8; color: #0b2a4f; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .in { max-width: 72rem; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 8px; text-wrap: balance; }
+  .nota { color: #55606e; max-width: 68ch; margin-bottom: 20px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  button, .acciones a { font: inherit; font-size: 14px; padding: 6px 14px; border: 1px solid #0b2a4f; border-radius: 8px; background: #fff; color: #0b2a4f; cursor: pointer; text-decoration: none; }
+  button:focus-visible, .acciones a:focus-visible { outline: 2px solid #0a71b6; outline-offset: 2px; }
+  .fila { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px; }
+  figure { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
+  figcaption { font-weight: 600; font-size: 14px; }
+  figcaption small { font-weight: 400; color: #55606e; margin-left: 6px; }
+  .marco { position: relative; overflow: hidden; background: #0f4c98; box-shadow: 0 2px 12px rgba(11, 42, 79, .25); max-width: 100%; }
+  .marco iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="in">
+  <h1>Anuncio interactivo: tres preguntas que llevan al test</h1>
+  <p class="nota">Son los cuatro formatos del anuncio de Barceló. Respondé las tres preguntas en cualquiera y tocá “Hacé el test completo”: se abre el test en una pestaña nueva, con esas respuestas ya cargadas. El de 1080x1920 se ve al 30 %.</p>
+  <div class="acciones">
+    <button type="button" id="recargar">Reiniciar los cuatro</button>
+    <a href="../test/">Ver el test vocacional</a>
+  </div>
+  <div class="fila">
+    <figure><figcaption>300x250</figcaption>
+      <div class="marco" style="width:300px;height:250px"><iframe title="Anuncio 300x250" src="../test/anuncio/300x250/index.html?directo=1" width="300" height="250"></iframe></div></figure>
+    <figure><figcaption>300x600</figcaption>
+      <div class="marco" style="width:300px;height:600px"><iframe title="Anuncio 300x600" src="../test/anuncio/300x600/index.html?directo=1" width="300" height="600"></iframe></div></figure>
+    <figure><figcaption>320x480</figcaption>
+      <div class="marco" style="width:320px;height:480px"><iframe title="Anuncio 320x480" src="../test/anuncio/320x480/index.html?directo=1" width="320" height="480"></iframe></div></figure>
+    <figure><figcaption>1080x1920 <small>Stories, al 30 %</small></figcaption>
+      <div class="marco" style="width:324px;height:576px"><iframe title="Anuncio 1080x1920" src="../test/anuncio/1080x1920/index.html?directo=1" width="1080" height="1920" style="transform:scale(0.3)"></iframe></div></figure>
+  </div>
+</div>
+<script>
+  document.getElementById("recargar").addEventListener("click", function () {
+    var f = document.getElementsByTagName("iframe");
+    for (var i = 0; i < f.length; i++) f[i].src = f[i].src;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test vocacional Barceló | Propuesta Worker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1b33; --navy:#0a2748; --blue:#0a71b6; --blue2:#1a59a1; --sky:#e8f3fb;
+  --paper:#f7f9fc; --line:#d9e3ef; --mute:#5b6b82; --red:#d23636; --mint:#12b39a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050d1a;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:110px 140px;background:var(--paper);opacity:0;visibility:hidden;
+  transform:translateX(40px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility .5s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-40px)}
+.dark{background:radial-gradient(1200px 700px at 85% 10%,#14508f 0%,transparent 60%),linear-gradient(160deg,#071a33,#0a2748 60%,#0b3a68);color:#fff}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:26px;display:flex;align-items:center;gap:16px}
+.kicker::before{content:"";width:56px;height:3px;background:currentColor;border-radius:2px}
+.dark .kicker{color:#7cc4f2}
+h1,h2{font-family:'Fraunces',serif;font-weight:700;letter-spacing:-.02em;line-height:1.04}
+h1{font-size:150px}
+h2{font-size:80px;max-width:1500px}
+h2 em,h1 em{font-style:normal;color:var(--blue)}
+.dark h2 em,.dark h1 em{color:#7cc4f2}
+p.lead{font-size:34px;line-height:1.45;color:var(--mute);max-width:1250px;margin-top:34px}
+.dark p.lead{color:#b9d3ec}
+.foot{position:absolute;left:140px;right:140px;bottom:46px;display:flex;justify-content:space-between;font-size:20px;color:var(--mute);letter-spacing:.04em}
+.dark .foot{color:#7fa3c7}
+.grid{display:grid;gap:34px;margin-top:60px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px 40px 36px;box-shadow:0 18px 40px -26px rgba(10,39,72,.35)}
+a.lnk{text-decoration:none;color:inherit;display:block;transition:transform .2s}a.lnk:hover{transform:translateY(-4px)}.dark .card h3{color:var(--ink)}.card .n{width:62px;height:62px;border-radius:18px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:28px;margin-bottom:26px}
+.card h3{font-size:34px;font-weight:700;margin-bottom:14px;line-height:1.15}
+.card p{font-size:26px;line-height:1.45;color:var(--mute)}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:var(--sky);color:var(--blue2);font-size:22px;font-weight:700}
+/* portada */
+.cover .brandrow{position:absolute;top:80px;left:140px;right:140px;display:flex;justify-content:space-between;font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:#9fc3e6}
+.cover .orb{position:absolute;right:-360px;bottom:-300px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b8fd6,#0a71b6 45%,transparent 70%);opacity:.55;filter:blur(6px)}
+.cover .orb2{position:absolute;right:140px;bottom:160px;width:260px;height:260px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+.cover h1{margin-top:230px;max-width:1500px}
+.cover p.lead{font-size:38px}
+/* flujo */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:70px}
+.step{flex:1;position:relative;padding:0 26px 0 0}
+.step .dot{width:74px;height:74px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:32px;display:grid;place-items:center;position:relative;z-index:2;box-shadow:0 0 0 10px var(--sky)}
+.step::after{content:"";position:absolute;top:37px;left:74px;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--blue) 0 12px,transparent 12px 22px)}
+.step:last-child::after{display:none}
+.step h3{font-size:32px;margin:30px 0 12px}
+.step p{font-size:24px;line-height:1.45;color:var(--mute);padding-right:20px}
+/* mockup */
+.phone{width:440px;height:880px;border-radius:64px;background:#0b1b33;padding:16px;box-shadow:0 50px 90px -30px rgba(0,0,0,.6);position:relative}
+.screen{background:#fff;border-radius:50px;height:100%;padding:40px 30px;color:var(--ink);overflow:hidden}
+.screen .tag{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.screen h4{font-family:'Fraunces',serif;font-size:36px;line-height:1.08;margin:12px 0 22px}
+.bar{margin:13px 0}
+.bar span{font-size:17px;font-weight:500;display:flex;justify-content:space-between;margin-bottom:6px}
+.bar i{display:block;height:11px;border-radius:6px;background:var(--sky);position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--blue),#4fb0ea);border-radius:6px}
+.car{margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}
+.car small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:3px}
+.car em{font-style:normal;font-size:14px;color:#fff;background:var(--blue);border-radius:99px;padding:6px 12px}
+.cta{margin-top:20px;background:var(--navy);color:#fff;border-radius:16px;padding:16px;text-align:center;font-weight:700;font-size:18px}
+.split{display:flex;gap:120px;align-items:center;height:100%}
+.split .txt{flex:1}
+.list{list-style:none;margin-top:44px}
+.list li{font-size:30px;line-height:1.4;padding:18px 0 18px 64px;border-top:1px solid var(--line);position:relative;color:var(--ink)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list li::before{content:"";position:absolute;left:8px;top:28px;width:26px;height:26px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 7px var(--sky)}
+.list li b{font-weight:700}
+.dark .list li{border-color:rgba(255,255,255,.16);color:#e8f1fa}
+/* embudo */
+.funnel{display:flex;flex-direction:column;gap:14px;margin-top:56px}
+.fr{display:flex;align-items:center;gap:28px}
+.fb{height:84px;border-radius:18px;display:flex;align-items:center;padding:0 34px;font-size:28px;font-weight:700;color:#fff}
+.fr span{font-size:24px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.chip{padding:14px 26px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:26px;font-weight:700}
+/* timeline */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:64px}
+.week{background:#fff;border:1px solid var(--line);border-radius:28px;padding:46px;box-shadow:0 18px 40px -26px rgba(10,39,72,.35)}
+.week .wk{font-size:22px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.week h3{font-family:'Fraunces',serif;font-size:50px;margin:12px 0 22px}
+.week li{font-size:27px;line-height:1.45;color:var(--mute);margin-left:30px;margin-bottom:8px}
+.milestone{margin-top:28px;display:inline-flex;gap:14px;align-items:center;font-size:24px;font-weight:700;color:var(--mint)}
+.milestone::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--mint)}
+/* precio */
+.price{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;margin-top:40px}
+.pbox{border-radius:34px;padding:44px 52px;position:relative}
+.pbox.a{background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(10,39,72,.45)}
+.pbox.b{background:linear-gradient(160deg,#0a2748,#0b3a68);color:#fff}
+.pbox .lab{font-size:22px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+.pbox.b .lab{color:#7cc4f2}
+.pbox .amt{font-family:'Fraunces',serif;font-size:100px;font-weight:700;line-height:1;margin:16px 0 4px;letter-spacing:-.03em}
+.pbox .amt small{font-family:'DM Sans';font-size:34px;font-weight:500;letter-spacing:0}
+.pbox .iva{font-size:26px;color:var(--mute);font-weight:700}
+.pbox.b .iva{color:#9fc3e6}
+.pbox ul{margin-top:20px;list-style:none}
+.pbox li{font-size:23px;line-height:1.3;padding:6px 0 6px 40px;position:relative;color:var(--mute)}
+.pbox.b li{color:#cfe3f6}
+.pbox li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700}
+.pbox.b li::before{color:#7cc4f2}
+/* ui */
+.hud{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.08);z-index:9}
+.hud i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s}
+.nav{position:fixed;right:26px;bottom:22px;display:flex;gap:10px;z-index:9}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,39,72,.7);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.nav button:hover{background:var(--blue)}
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  .deck{position:static;display:block}
+  .stage{transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;height:1080px;page-break-after:always;break-after:page}
+  .nav,.hud{display:none}
+  @page{size:1920px 1080px;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage" id="stage">
+
+<!-- 1 PORTADA -->
+<section class="slide dark cover on">
+  <div class="orb"></div><div class="orb2"></div>
+  <div class="brandrow"><span>Worker</span><span>Propuesta · Diciembre 2026</span></div>
+  <div class="kicker" style="margin-top:0;position:absolute;top:300px">Para Barceló</div>
+  <h1 style="margin-top:300px;font-size:124px">Test <em>vocacional</em><br>conectado a tus campañas</h1>
+  <p class="lead">Un test que el aspirante quiere hacer, y que le da a Barceló datos que un formulario común no da.</p>
+</section>
+
+<!-- 2 EL PROBLEMA -->
+<section class="slide">
+  <div class="kicker">El punto de partida</div>
+  <h2>Mucha gente pide info de una carrera que <em>todavía no eligió</em></h2>
+  <div class="grid g3">
+    <div class="card"><div class="n">1</div><h3>Duda antes del clic</h3><p>Quien llega por Meta o Google muchas veces compara carreras, no decide. Un formulario frío le pide un dato sin darle nada.</p></div>
+    <div class="card"><div class="n">2</div><h3>Leads sin contexto</h3><p>Admisiones recibe nombre y carrera, pero no sabe qué le interesa a la persona ni por dónde empezar la conversación.</p></div>
+    <div class="card"><div class="n">3</div><h3>Pauta que optimiza a ciegas</h3><p>Sin eventos intermedios, las campañas aprenden solo de quien completa el formulario y se pierde el resto del recorrido.</p></div>
+  </div>
+  <div class="foot"><span>Worker × Barceló</span><span>02</span></div>
+</section>
+
+<!-- 3 LA IDEA -->
+<section class="slide dark">
+  <div class="kicker">La idea</div>
+  <h2>Darle algo útil al aspirante <em>antes</em> de pedirle sus datos</h2>
+  <p class="lead">Un test de 32 preguntas sobre 8 dimensiones de inteligencias múltiples. Al terminar, la persona ve su perfil y las carreras de Barceló que mejor encajan, y deja sus datos para recibir el resultado.</p>
+  <div class="chips" style="margin-top:56px">
+    <div class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff">Celular primero</div>
+    <div class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff">Resultado siempre reproducible</div>
+    <div class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff">Link propio de resultado</div>
+    <div class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff">Mail automático</div>
+  </div>
+  <div class="foot"><span>Worker × Barceló</span><span>03</span></div>
+</section>
+
+<!-- 4 PARA QUÉ (MARKETING) -->
+<section class="slide">
+  <div class="kicker">Para qué sirve en marketing</div>
+  <h2>Cinco cosas que <em>cambian</em> en la operación</h2>
+  <div class="grid g3" style="grid-template-columns:repeat(3,1fr);margin-top:40px">
+    <div class="card"><div class="n">01</div><h3>Captación</h3><p>Un contenido propio para pautar en Meta y Google, que lleva tráfico a un lugar controlado y no solo a la página de cada carrera.</p></div>
+    <div class="card"><div class="n">02</div><h3>Leads calificados</h3><p>Cada contacto llega con su perfil y las carreras sugeridas. Admisiones sabe de qué hablar en el primer llamado.</p></div>
+    <div class="card"><div class="n">03</div><h3>Pauta que aprende</h3><p>Inicio, fin y lead del test se envían como eventos. Las campañas optimizan por quien termina, no solo por quien hace clic.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:26px;grid-template-columns:repeat(2,1fr)">
+    <div class="card"><div class="n">04</div><h3>Remarketing por carrera</h3><p>Audiencias según la carrera sugerida, incluso para quienes terminaron el test y no dejaron el formulario.</p></div>
+    <div class="card"><div class="n">05</div><h3>Datos para decidir</h3><p>Reporte mensual: cuántos empezaron, cuántos terminaron, cuántos dejaron sus datos y qué carreras salen más.</p></div>
+  </div>
+  <div class="foot"><span>Worker × Barceló</span><span>04</span></div>
+</section>
+
+<!-- 5 CÓMO FUNCIONA -->
+<section class="slide">
+  <div class="kicker">Cómo funciona</div>
+  <h2>Del anuncio al <em>lead calificado</em> en cinco pasos</h2>
+  <div class="flow">
+    <div class="step"><div class="dot">1</div><h3>Llega</h3><p>Desde un anuncio de Meta o Google, o desde el sitio de Barceló.</p></div>
+    <div class="step"><div class="dot">2</div><h3>Responde</h3><p>32 preguntas, en celular o computadora, en pocos minutos.</p></div>
+    <div class="step"><div class="dot">3</div><h3>Ve su perfil</h3><p>Perfil y carreras ordenadas por afinidad, con link a cada una.</p></div>
+    <div class="step"><div class="dot">4</div><h3>Deja sus datos</h3><p>Con país, provincia y ciudad. Recibe el resultado por mail.</p></div>
+    <div class="step"><div class="dot">5</div><h3>Entra al CRM</h3><p>El contacto llega a Salesforce con su perfil y el evento queda medido.</p></div>
+  </div>
+  <p class="lead" style="margin-top:70px;font-size:28px">Opcional: botón de WhatsApp en el resultado, para que hablen con admisiones en el momento de mayor interés.</p>
+  <div class="foot"><span>Worker × Barceló</span><span>05</span></div>
+</section>
+
+<!-- 6 LO QUE VE EL ASPIRANTE -->
+<section class="slide dark">
+  <div class="split">
+    <div class="txt">
+      <div class="kicker">Lo que ve el aspirante</div>
+      <h2>Un resultado que <em>da ganas de compartir</em></h2>
+      <ul class="list">
+        <li><b>Perfil claro</b> en las 8 dimensiones.</li>
+        <li><b>Carreras de Barceló</b> ordenadas por afinidad, con su cuota y la fuente a la vista.</li>
+        <li><b>Link propio</b> para volver a verlo o mandárselo a la familia.</li>
+        <li><b>Mismas respuestas, mismo resultado</b>, siempre.</li>
+      </ul>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="tag">Tu resultado · ejemplo</div>
+        <h4>Perfil interpersonal y lingüístico</h4>
+        <div class="bar"><span>Interpersonal</span><i><b style="width:88%"></b></i></div>
+        <div class="bar"><span>Lingüística</span><i><b style="width:74%"></b></i></div>
+        <div class="bar"><span>Intrapersonal</span><i><b style="width:61%"></b></i></div>
+        <div class="bar"><span>Naturalista</span><i><b style="width:42%"></b></i></div>
+        <div class="car"><div>Psicología<small>Carrera de grado</small></div><em>Mayor afinidad</em></div>
+        <div class="car"><div>Análisis Clínicos<small>Carrera de grado</small></div><em style="background:#4fb0ea">Alta</em></div>
+        <div class="car"><div>Tec. en Sist. de Información Médica<small>A distancia</small></div><em style="background:#8fc9ee">Media</em></div>
+        <div class="cta">Hablar con admisiones</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Worker × Barceló · pantalla ilustrativa, no es el diseño final</span><span>06</span></div>
+</section>
+
+<!-- 7 MEDICIÓN -->
+<section class="slide">
+  <div class="kicker">Conexión con las campañas</div>
+  <h2>Cada paso del test es un <em>evento medible</em></h2>
+  <div class="funnel">
+    <div class="fr"><div class="fb" style="width:1180px;background:#0a71b6">Visita el test</div><span>entra desde pauta o sitio</span></div>
+    <div class="fr"><div class="fb" style="width:980px;background:#1a59a1">Inicia el test</div><span>evento de interés</span></div>
+    <div class="fr"><div class="fb" style="width:780px;background:#0f4c98">Termina el test</div><span>audiencia de remarketing</span></div>
+    <div class="fr"><div class="fb" style="width:580px;background:#0a2748">Deja sus datos (lead)</div><span>conversión principal</span></div>
+  </div>
+  <div class="chips">
+    <div class="chip">Google Tag Manager</div><div class="chip">GA4</div><div class="chip">Meta CAPI</div><div class="chip">Google Ads</div><div class="chip">Salesforce</div><div class="chip">WhatsApp</div>
+  </div>
+  <div class="foot"><span>Worker × Barceló</span><span>07</span></div>
+</section>
+
+<!-- 8 QUÉ INCLUYE -->
+<section class="slide dark">
+  <div class="kicker">Qué incluye el desarrollo</div>
+  <h2>Todo lo necesario para <em>salir andando</em></h2>
+  <div class="grid g2" style="margin-top:50px">
+    <ul class="list" style="margin-top:0">
+      <li>Sitio del test, pensado primero para celular y con la línea visual de Barceló</li>
+      <li>Motor de resultados y mapa carrera/dimensión, validado con ustedes</li>
+      <li>Formulario con país, provincia y ciudad</li>
+      <li>Página de resultado con link propio y mail automático</li>
+    </ul>
+    <ul class="list" style="margin-top:0">
+      <li>Integración con Salesforce, con los campos que definan</li>
+      <li>Base propia con todos los envíos y panel interno con exportación</li>
+      <li>Medición completa: GTM, Meta CAPI, Google Ads y GA4</li>
+      <li>Pruebas y lanzamiento</li>
+    </ul>
+  </div>
+  <p class="lead" style="font-size:28px;margin-top:44px">Preguntas, carreras y textos quedan separados del código: se actualizan cuando cambia la oferta, sin rehacer el sitio.</p>
+  <div class="foot"><span>Worker × Barceló</span><span>08</span></div>
+</section>
+
+<!-- 9 PLAZOS -->
+<section class="slide">
+  <div class="kicker">Plazos</div>
+  <h2>Dos semanas desde la <em>aprobación</em></h2>
+  <div class="tl">
+    <div class="week"><div class="wk">Semana 1</div><h3>Base y pantallas</h3>
+      <ul><li>Base técnica y motor del test</li><li>Pantallas y página de resultado</li><li>Diseño con la línea visual de Barceló</li></ul>
+      <div class="milestone">Cierre: link de prueba para que lo recorran</div></div>
+    <div class="week"><div class="wk">Semana 2</div><h3>Conexión y lanzamiento</h3>
+      <ul><li>Integración con Salesforce</li><li>Mails automáticos y medición</li><li>Pruebas y publicación</li></ul>
+      <div class="milestone">Cierre: test en producción</div></div>
+  </div>
+  <p class="lead" style="font-size:26px;margin-top:40px">No cuenta el tiempo de demora con IT de Barceló.</p>
+  <div class="foot"><span>Worker × Barceló</span><span>09</span></div>
+</section>
+
+<!-- 10 NECESITAMOS -->
+<section class="slide">
+  <div class="kicker">Para arrancar</div>
+  <h2>Qué necesitamos <em>de Barceló</em></h2>
+  <div class="grid g3" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><div class="n">A</div><h3>Salesforce</h3><p>Contacto técnico o acceso, y el objeto o formulario de destino con los campos a completar.</p></div>
+    <div class="card"><div class="n">B</div><h3>Oferta y dominio</h3><p>Lista actualizada de carreras con sus links, y el dominio o subdominio donde se publica.</p></div>
+    <div class="card"><div class="n">C</div><h3>Marca</h3><p>Logos y manual de marca vigente, con la línea visual del rebranding si ya está definida.</p></div>
+  </div>
+  <div class="foot"><span>Worker × Barceló</span><span>10</span></div>
+</section>
+
+<!-- 11 INVERSIÓN -->
+<section class="slide">
+  <div class="kicker">Inversión</div>
+  <h2>Desarrollo y <em>suscripción</em></h2>
+  <div class="price">
+    <div class="pbox a">
+      <div class="lab">Desarrollo e implementación</div>
+      <div class="amt">$2.000.000</div>
+      <div class="iva">+ IVA · pago único</div>
+      <ul><li>Todo lo del alcance de la propuesta</li><li>Link de prueba al cierre de la primera semana</li><li>Lanzamiento con medición activa</li></ul>
+    </div>
+    <div class="pbox b">
+      <div class="lab">Suscripción mensual</div>
+      <div class="amt">$300.000</div>
+      <div class="iva">+ IVA por mes</div>
+      <ul><li>Hosting, base de datos y respaldo</li><li>Monitoreo y corrección de incidentes</li><li>Cambios de preguntas, carreras y textos</li><li>Ajustes en la integración con Salesforce</li><li>Reporte mensual de uso</li><li>Soporte por mail, respuesta en 24 hs hábiles</li><li>Hasta 10 horas de trabajo por mes</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>Worker × Barceló</span><span>11</span></div>
+</section>
+
+<!-- PROBALO -->
+<section class="slide dark">
+  <div class="kicker">Para probar</div>
+  <h2>Probalo <em>vos mismo</em></h2>
+  <p class="lead">Armamos una versión de prueba con la oferta de carreras de Barceló y el anuncio interactivo de programática. No guarda datos y los pesos de cada carrera los armamos nosotros: los ajustaríamos juntos.</p>
+  <div class="grid g2" style="margin-top:50px">
+    <a class="card lnk" href="/demos/barcelo-test/test/" target="_blank" rel="noopener"><div class="n">▶</div><h3>El test completo</h3><p>32 preguntas, perfil y carreras por afinidad.</p></a>
+    <a class="card lnk" href="/demos/barcelo-test/anuncios/" target="_blank" rel="noopener"><div class="n">◧</div><h3>Los anuncios de programática</h3><p>Tres preguntas en el anuncio, y al tocar el botón el test se abre con esas respuestas ya cargadas.</p></a>
+  </div>
+  <div class="foot"><span>Worker × Barceló</span><span>12</span></div>
+</section>
+
+<!-- 12 CIERRE -->
+<section class="slide dark cover">
+  <div class="orb"></div><div class="orb2"></div>
+  <div class="brandrow"><span>Worker</span><span>Próximo paso</span></div>
+  <h1 style="margin-top:300px;font-size:130px">Lo recorremos<br>juntos en <em>20 minutos</em></h1>
+  <p class="lead">Coordinamos una llamada esta semana, ajustamos lo que haga falta y arrancamos con la primera semana al aprobar.</p>
+  <div class="foot"><span>Gabriel Uccello · Worker</span><span>13</span></div>
+</section>
+
+</div></div>
+
+<div class="hud"><i id="bar"></i></div>
+<div class="nav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+function go(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('past',k<i)});
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  history.replaceState(null,'','#'+(i+1));
+}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
+});
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('prev').onclick=()=>go(i-1);
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

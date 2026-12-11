@@ -1,6 +1,6 @@
 ---
 title: "Meta Andromeda explained for ecommerce advertisers"
-description: "What Meta Andromeda is, where it sits in ad delivery, what Meta has confirmed about it, and what to test in your ecommerce account (and what is only opinion)."
+description: "What Meta Andromeda is, where it sits in ad delivery, what Meta has confirmed, and what ecommerce advertisers should test in their own accounts."
 slug: meta-andromeda-explained
 pillar: meta-ads
 keyword: meta andromeda

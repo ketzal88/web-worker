@@ -8,6 +8,7 @@ date: 2026-12-11
 dateModified: 2026-12-11
 author: Gabriel Uccello
 draft: false
+translation: andromeda-de-meta
 tldr:
   - "Andromeda is Meta's machine learning system for the retrieval stage of ads: the first step, where it narrows tens of millions of candidate ads to a few thousand (Meta Engineering, December 2, 2024)."
   - "Retrieval happens before ranking. Your ad has to be picked as a candidate for a person before the ranking models can decide whether to show it."

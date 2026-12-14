@@ -1,6 +1,6 @@
 ---
 title: "Claude vs ChatGPT para marketing: cuál usar para qué"
-description: "Cómo elegir entre Claude y ChatGPT según la tarea de marketing: copies, análisis de datos, investigación, reportes. Con una prueba de 5 tareas para decidir con tu propio trabajo."
+description: "Cuándo usar Claude y cuándo ChatGPT en marketing, según la tarea, y cómo decidirlo con una prueba ciega de 5 tareas de tu equipo."
 slug: claude-vs-chatgpt-para-marketing
 pillar: ia
 keyword: claude vs chatgpt

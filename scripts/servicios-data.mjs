@@ -141,6 +141,70 @@ export const SERVICIOS = [
     ],
   },
   {
+    slug: 'agencia-tiendanube',
+    name: 'Tiendanube',
+    title: 'Agencia partner para tiendas en Tiendanube',
+    description: 'Agencia partner para tiendas en Tiendanube: Meta, Google y email medidos con tus pedidos reales, gracias a una app propia conectada a Worker Brain.',
+    h1: 'Agencia partner para tiendas en Tiendanube',
+    pill: 'Tiendanube',
+    lead: 'Trabajamos con marcas que venden en Tiendanube: manejamos la pauta, los creativos y el email, y medimos cada canal con los pedidos que registra tu tienda, gracias a una app propia que la conecta con Worker Brain.',
+    sections: [
+      {
+        h: 'Qué hacemos en una tienda Tiendanube',
+        p: [
+          'Cuando alguien busca un partner para su tienda Tiendanube, casi siempre necesita lo mismo: que alguien se ocupe de traer ventas a una tienda que ya funciona. Ese es nuestro trabajo. No diseñamos tiendas desde cero ni vendemos plantillas. Nos sumamos cuando la tienda ya está andando y el desafío es crecer sin que el costo de cada pedido se coma el margen.',
+          'En Meta armamos campañas con el catálogo de productos de la tienda, creativos nuevos por lote y retargeting para quien miró una ficha y no compró. En Google separamos la búsqueda de tu marca de la venta nueva y sumamos Shopping con el feed de productos. En email y WhatsApp dejamos andando los flujos que más pedidos mueven: bienvenida, carrito abandonado y recompra.',
+        ],
+      },
+      {
+        h: 'Una app propia en Tiendanube conectada a Worker Brain',
+        p: [
+          'Worker tiene una app propia en Tiendanube. La instalás en tu tienda y Worker Brain, nuestro sistema de IA, empieza a leer los pedidos todos los días: cuántos entraron, qué productos se vendieron y de qué canal vino cada venta.',
+          'Eso resuelve el problema más común de las tiendas que pautan en varios lados. Meta, Google y la herramienta de email se atribuyen la misma venta, y si sumás lo que dice cada panel te da más pedidos de los que tuviste. Con la app, la atribución sale de la tienda: cada pedido se cuenta una sola vez y se asigna al canal que lo trajo. Con ese número se decide dónde poner el presupuesto.',
+          'Brain además conecta hasta 9 canales, calcula la rentabilidad real por producto y tiene 66 tipos de alerta. Te avisa, por ejemplo, si un producto sin stock sigue recibiendo pauta o si un día vende bastante menos de lo normal.',
+        ],
+      },
+      {
+        h: 'Cómo trabajamos',
+        p: [
+          'Empezamos con un diagnóstico gratis de tus cuentas y tu tienda. Si seguimos, el primer mes instalamos la app, ordenamos las campañas y revisamos que el píxel de Meta y la etiqueta de Google registren bien las compras de Tiendanube. Sin una medición prolija, cualquier decisión posterior es una apuesta.',
+          'Después el ritmo es semanal: un lote de creativos nuevos, presupuesto que se mueve hacia lo que vende y un reporte corto con lo que cambió. Para las fechas fuertes, como Hot Sale, Día de la Madre o CyberMonday, preparamos todo con semanas de anticipación y comparamos contra la misma fecha del año anterior.',
+        ],
+        list: [
+          'Un cupón propio por flujo de email, para ver en la tienda cuántos pedidos salen de cada uno.',
+          'Cambios en fichas, envíos y ofertas priorizados por cuántos pedidos pueden mover.',
+          'Un equipo fijo que conoce tu catálogo y tu temporada.',
+        ],
+      },
+      {
+        h: 'Para quién sí',
+        list: [
+          'Marcas propias que venden en Tiendanube todos los meses y quieren crecer sobre esa base.',
+          'Tiendas de indumentaria, marroquinería, accesorios u hogar con catálogo propio.',
+          'Dueños que hoy no saben qué canal les trae los pedidos y quieren dejar de adivinar.',
+        ],
+      },
+      {
+        h: 'Para quién no',
+        list: [
+          'Tiendas que todavía no tuvieron ventas: la pauta acelera lo que ya funciona, no lo reemplaza.',
+          'Quien busca solo el diseño o la migración de la tienda. Para eso conviene un estudio de diseño.',
+          'Quien no quiere conectar la app ni compartir los pedidos. Sin ese dato medimos a ciegas.',
+        ],
+      },
+    ],
+    casos: ['blackhorn', 'valker'],
+    blog: [ART.roas, ART.guia, ART.admin],
+    faq: [
+      { q: '¿Qué hace una agencia partner de tiendas Tiendanube?', a: 'Se ocupa de que una tienda que ya funciona venda más. En nuestro caso eso es pauta en Meta y Google, creativos, flujos de email y WhatsApp y mejoras en la tienda, todo medido con los pedidos reales que Worker Brain lee desde Tiendanube a través de nuestra app propia.' },
+      { q: '¿Qué datos lee la app de Worker en mi tienda?', a: 'Lee los pedidos de la tienda día por día: cuántos entraron, qué productos incluyen y de qué canal vino cada uno. Con eso Brain arma la atribución y calcula el costo real de cada pedido. Es la base de los reportes que te mandamos y de las decisiones de presupuesto entre canales.' },
+      { q: '¿Por qué los números de Meta no coinciden con los de Tiendanube?', a: 'Porque cada plataforma atribuye ventas con su propio criterio y su propia ventana de tiempo, y varias pueden adjudicarse el mismo pedido. Tiendanube registra cada compra una sola vez. Por eso usamos los paneles para optimizar dentro de cada canal y repartimos el presupuesto con los pedidos que Brain lee desde la tienda.' },
+      { q: '¿Tengo que migrar o rediseñar mi tienda?', a: 'No. Trabajamos sobre la tienda que ya tenés. Si en el diagnóstico vemos algo en las fichas, los envíos o el checkout que frena ventas, te lo proponemos con una prioridad según cuántos pedidos puede mover, y lo implementamos con vos o con quien mantenga la tienda.' },
+      { q: '¿Con qué tiendas Tiendanube trabajaron?', a: 'Entre otras, con Black Horn, una marca de marroquinería, y con Valker, de moda masculina. En las dos armamos Google Ads desde cero, pasamos Meta a video y sumamos flujos de email. Los resultados de cada caso están medidos con los pedidos de la tienda y los ves en esta misma página.' },
+      { q: '¿El diagnóstico tiene costo?', a: 'No. Es gratis y no te compromete a nada. Miramos tus cuentas de anuncios, la medición de tu tienda Tiendanube y tus números, y te devolvemos qué cambiaríamos primero y por qué. Si después querés que lo hagamos nosotros, armamos la propuesta con eso como punto de partida.' },
+    ],
+  },
+  {
     slug: 'agencia-meta-ads',
     name: 'Meta Ads',
     title: 'Agencia Meta Ads para ecommerce y B2B',
@@ -406,7 +470,7 @@ export const CASOS = [
     note: ['Fuente: pedidos de Tiendanube, sumados en Brain', 'Sin facturación ni ROAS de plataforma'],
     kpis: [['Pedidos online', '+117%', 'Contra la misma temporada de 2025.'], ['Pedidos de diferencia', '+210', 'Más pedidos en la misma ventana de fechas.']],
     meth: [['Qué se cuenta', 'Pedidos de Tiendanube, sumados día por día en Brain.'], ['Antes', '19/09 al 18/10 de 2025.'], ['Después', '19/09 al 18/10 de 2026, la misma ventana del Día de la Madre.']],
-    servicios: ['agencia-google-ads', 'agencia-ecommerce'],
+    servicios: ['agencia-google-ads', 'agencia-ecommerce', 'agencia-tiendanube'],
   },
   {
     k: 'simonetta', name: 'Simonetta Orsini',
@@ -522,6 +586,6 @@ export const CASOS = [
     note: ['Fuente: pedidos de Tiendanube, sumados en Brain', 'Sin facturación ni ROAS de plataforma'],
     kpis: [['Costo por venta en Meta', '−28%', 'Cada venta desde Meta cuesta menos que al arrancar.'], ['ROAS de Google', '8,9 → 11,8', 'Con la cuenta de Google rearmada.']],
     meth: null,
-    servicios: ['agencia-google-ads', 'agencia-ecommerce'],
+    servicios: ['agencia-google-ads', 'agencia-ecommerce', 'agencia-tiendanube'],
   },
 ];

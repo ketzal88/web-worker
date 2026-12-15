@@ -391,7 +391,7 @@ ${formSection(lang, a.slug)}
     breadcrumbLd(lang, trail),
   ];
 
-  return layout({ lang, title: `${a.title} | Worker`, description: a.description, canonical, alternates, ogType: 'article', image, article: a, jsonld: ld, body, bodyClass: 'has-stk', alts });
+  return layout({ lang, title: `${a.seoTitle || a.title} | Worker`, description: a.description, canonical, alternates, ogType: 'article', image, article: a, jsonld: ld, body, bodyClass: 'has-stk', alts });
 }
 
 // inline() para tldr y faq (permite negrita, links y codigo)

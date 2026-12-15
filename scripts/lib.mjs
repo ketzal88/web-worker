@@ -340,6 +340,8 @@ export function toArticle(it) {
   return {
     lang: it.lang,
     title: String(fm.title),
+    // seoTitle: opcional, solo para <title> (el H1 y el headline siguen usando title)
+    seoTitle: fm.seoTitle ? String(fm.seoTitle) : '',
     description: String(fm.description),
     slug: String(fm.slug),
     pillar: String(fm.pillar),

@@ -1,6 +1,6 @@
 # Qué es el ROAS, cómo se calcula y cuál es un buen ROAS para tu tienda
 
-> El ROAS es lo que facturás por cada peso de publicidad. Fórmula, ejemplo con números y cómo calcular el ROAS de equilibrio para saber si ganás plata.
+> Fórmula del ROAS con ejemplo en números, cómo sacar tu ROAS de equilibrio según tu margen y una calculadora para saber si tus anuncios dejan plata.
 
 Publicado el 2026-11-25 · Actualizado el 2026-11-25 · Gabriel Uccello · https://worker.ar/blog/metricas/que-es-el-roas-como-se-calcula/
 

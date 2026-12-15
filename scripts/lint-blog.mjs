@@ -20,6 +20,7 @@ const live = items.filter((it) => !isDraft(it));
 const drafts = items.length - live.length;
 
 const slugs = new Map(); // lang:slug -> rel
+const seoRows = []; // articulos con seoTitle (title distinto del H1)
 for (const it of live) {
   const errs = frontmatterErrors(it);
   for (const e of errs) err(it.rel, e);
@@ -41,6 +42,12 @@ for (const it of live) {
   // avisos (no frenan)
   if (!errs.length) {
     const fm = it.fm;
+    if (fm.seoTitle) {
+      const t = `${fm.seoTitle} | Worker`;
+      const n = [...t].length;
+      if (n > 60) err(it.rel, `seoTitle: title de ${n} caracteres (max 60)`);
+      seoRows.push(`${it.rel}\n  title (${n}): ${t}\n  desc (${[...String(fm.description)].length}): ${fm.description}`);
+    }
     if (fm.tldr.length < 3 || fm.tldr.length > 5) warn(it.rel, `tldr con ${fm.tldr.length} puntos (ideal 3 a 5)`);
     fm.faq.forEach((x, i) => {
       const w = wordCount(String(x.a));
@@ -156,6 +163,7 @@ for (const { rel, html } of audit.sort((a, b) => a.rel.localeCompare(b.rel))) {
   }
 }
 if (auditRows.length) console.log('Auditoria de landings y casos:\n' + auditRows.join('\n'));
+if (seoRows.length) console.log('Articulos con seoTitle:\n' + seoRows.join('\n'));
 
 // ---------- reporte ----------
 

@@ -1,6 +1,7 @@
 ---
 title: "Qué es el ROAS, cómo se calcula y cuál es un buen ROAS para tu tienda"
-description: "El ROAS es lo que facturás por cada peso de publicidad. Fórmula, ejemplo con números y cómo calcular el ROAS de equilibrio para saber si ganás plata."
+seoTitle: "ROAS: qué es, fórmula y ejemplo para calcularlo"
+description: "Fórmula del ROAS con ejemplo en números, cómo sacar tu ROAS de equilibrio según tu margen y una calculadora para saber si tus anuncios dejan plata."
 slug: que-es-el-roas-como-se-calcula
 pillar: metricas
 keyword: roas

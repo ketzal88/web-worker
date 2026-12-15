@@ -9,6 +9,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { INV_OPTIONS } from '../src/lead-utils.js';
 import { RECURSOS_PAGES, HERRAMIENTAS } from './recursos-data.mjs';
+import { SERVICIOS, SERVICIOS_LASTMOD, PILLAR_TO_SERVICE, CASOS } from './servicios-data.mjs';
 import {
   ROOT, PUBLIC, HOSTS, LANGS, PILLARS, PILLAR_KEYS, TOOLS, escapeHtml, loadAll, isDraft, frontmatterErrors, toArticle,
 } from './lib.mjs';
@@ -234,7 +235,10 @@ function footer(lang, alts) {
   const other = lang === 'es' ? 'en' : 'es';
   const langLink = alts && alts[other] ? `<a href="${alts[other]}" hreflang="${other}" lang="${other}">${t.otherLang}</a>` : '';
   const social = SOCIAL.map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join('');
-  return `<footer class="ft"><div class="wrap"><span>Worker</span><nav aria-label="${lang === 'es' ? 'Pie de página' : 'Footer'}"><a href="/">${lang === 'es' ? 'Inicio' : 'Home'}</a><a href="/blog/">Blog</a>${lang === 'es' ? '<a href="/herramientas/">Herramientas</a>' : ''}${social}<a href="mailto:escalar@worker.ar">escalar@worker.ar</a>${langLink}</nav></div></footer>`;
+  const svc = lang === 'es'
+    ? `<nav class="ft-svc" aria-label="Servicios"><b>Servicios</b>${SERVICIOS.map((s) => `<a href="/${s.slug}/">${s.name}</a>`).join('')}<a href="/casos/">Casos</a></nav>`
+    : '';
+  return `<footer class="ft"><div class="wrap"><span>Worker</span>${svc}<nav aria-label="${lang === 'es' ? 'Pie de página' : 'Footer'}"><a href="/">${lang === 'es' ? 'Inicio' : 'Home'}</a><a href="/blog/">Blog</a>${lang === 'es' ? '<a href="/herramientas/">Herramientas</a>' : ''}${social}<a href="mailto:escalar@worker.ar">escalar@worker.ar</a>${langLink}</nav></div></footer>`;
 }
 
 function crumbs(lang, trail) {
@@ -340,6 +344,10 @@ function articlePage(a) {
     ? `<aside class="tools" aria-labelledby="toolsH"><h2 id="toolsH">${t.toolsH}</h2><p>${t.toolsP}</p><ul>${a.tools.map((x) => `<li><a href="${x.url}">${x.name}</a></li>`).join('')}</ul></aside>`
     : '';
   const faq = `<section class="faq" id="faq" aria-labelledby="faqH"><h2 id="faqH">${t.faq}</h2>${a.faq.map((x) => `<details><summary>${inlineSafe(x.q)}</summary><p>${inlineSafe(x.a)}</p></details>`).join('')}</section>`;
+  const svcR = lang === 'es' ? SERVICIOS.find((s) => s.slug === PILLAR_TO_SERVICE[a.pillar]) : null;
+  const svc = svcR
+    ? `<aside class="svc-rel" aria-labelledby="svcH"><h2 id="svcH">Servicio relacionado</h2><p>${escapeHtml(svcR.lead)}</p><a class="btn" href="/${svcR.slug}/">${escapeHtml(svcR.h1)}</a></aside>`
+    : '';
 
   const related = byLang[lang].filter((b) => b.pillar === a.pillar && b.slug !== a.slug).slice(0, 3);
   const relHtml = related.length
@@ -359,6 +367,7 @@ ${tldr}
 ${a.html}
 ${lm}
 ${tools}
+${svc}
 ${faq}
 </div></div></div>
 </article>
@@ -601,6 +610,135 @@ ${crumbs(lang, trail)}
   return layout({ lang, title: `${H.title} | Worker`, description: H.description, canonical, image: ogImage(lang), jsonld: ld, body, navCurrent: '/herramientas/' });
 }
 
+// ---------- landings de servicio y casos (solo ES) ----------
+
+const ORG = { '@type': 'Organization', name: 'Worker', url: HOSTS.es + '/', logo: { '@type': 'ImageObject', url: HOSTS.es + '/logo.svg' } };
+const casoBy = (k) => { const c = CASOS.find((x) => x.k === k); if (!c) throw new Error('Caso inexistente: ' + k); return c; };
+const svcBy = (slug) => { const s = SERVICIOS.find((x) => x.slug === slug); if (!s) throw new Error('Servicio inexistente: ' + slug); return s; };
+const casoCard = (c) => `<li><a class="cd" href="/casos/${c.k}/"><span class="k">${escapeHtml(c.facts[0][1])}</span><span class="t">${escapeHtml(c.name)}</span><span class="d">${escapeHtml(c.sub)}</span><span class="m">${escapeHtml(c.stat[0])} ${escapeHtml(c.stat[1])}</span></a></li>`;
+const ctaEnd = (h, p) => `<section class="cta end" aria-labelledby="endH"><div class="wrap"><span class="k">Diagnóstico gratis</span><h2 id="endH">${escapeHtml(h)}</h2><p>${escapeHtml(p)}</p><a class="btn y" href="/#diagnostico">${S.es.bandBtn}</a></div></section>`;
+const secHtml = (x) => `<h2>${escapeHtml(x.h)}</h2>${(x.p || []).map((q) => `<p>${escapeHtml(q)}</p>`).join('')}${x.list ? `<ul>${x.list.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}</ul>` : ''}`;
+
+function servicioPage(s) {
+  const lang = 'es', p = `/${s.slug}/`, canonical = abs(lang, p);
+  const trail = [[S.es.home, '/'], [s.h1, p]];
+  const others = SERVICIOS.filter((x) => x.slug !== s.slug);
+  const body = `<main id="contenido"><article>
+<div class="wrap">
+${crumbs(lang, trail)}
+<header class="hero"><span class="pill">${escapeHtml(s.pill)}</span><h1>${escapeHtml(s.h1)}</h1><p class="lead">${escapeHtml(s.lead)}</p><p class="hero-cta"><a class="btn y" href="/#diagnostico">${S.es.bandBtn}</a></p></header>
+<div class="doc svc">
+<div class="svc-body">
+${s.sections.map(secHtml).join('\n')}
+</div>
+<h2>Casos de clientes</h2>
+<ul class="grid">${s.casos.map((k) => casoCard(casoBy(k))).join('')}</ul>
+<p><a href="/casos/">Ver todos los casos</a></p>
+<section class="faq" id="faq" aria-labelledby="faqH"><h2 id="faqH">${S.es.faq}</h2>${s.faq.map((x) => `<details><summary>${escapeHtml(x.q)}</summary><p>${escapeHtml(x.a)}</p></details>`).join('')}</section>
+<h2>Para seguir leyendo</h2>
+<ul>${s.blog.map((b) => `<li><a href="${b.u}">${escapeHtml(b.t)}</a></li>`).join('')}</ul>
+<h2>Otros servicios</h2>
+<ul>${others.map((x) => `<li><a href="/${x.slug}/">${escapeHtml(x.h1)}</a></li>`).join('')}</ul>
+</div></div>
+</article>
+${ctaEnd(S.es.band, 'Miramos tus cuentas y tus números y te decimos qué cambiaríamos primero. Sin costo y sin compromiso.')}
+</main>`;
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.name, description: s.description, url: canonical, inLanguage: S.es.inLang,
+      provider: ORG, areaServed: { '@type': 'Country', name: 'Argentina' },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: s.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+    },
+    breadcrumbLd(lang, trail),
+  ];
+  return layout({ lang, title: `${s.title} | Worker`, description: s.description, canonical, image: ogImage(lang), jsonld: ld, body, navCurrent: '/#servicios' });
+}
+
+const CASOS_IDX = {
+  title: 'Casos de clientes: resultados medidos en la tienda',
+  description: 'Casos de clientes de Worker: tiendas online y marcas con resultados medidos con los pedidos y ventas reales, no con el panel de anuncios.',
+  h1: 'Casos de clientes',
+  lead: 'Cada caso sale de los totales de la tienda o del sistema de gestión, no del panel de anuncios.',
+  meth: 'Antes y después de cada caso: el último período sin Worker contra el mismo largo de tiempo con Worker, o interanual cuando se aclara.',
+};
+
+function casosIndexPage() {
+  const lang = 'es', p = '/casos/', canonical = abs(lang, p);
+  const trail = [[S.es.home, '/'], ['Casos', p]];
+  const body = `<main id="contenido"><div class="wrap">
+${crumbs(lang, trail)}
+<header class="hero"><h1>${CASOS_IDX.h1}</h1><p class="lead">${CASOS_IDX.lead}</p></header>
+<div class="idx">
+<ul class="grid">${CASOS.map(casoCard).join('')}</ul>
+<p class="sp">${CASOS_IDX.meth}</p>
+<h2>Servicios</h2>
+<ul class="grid">${SERVICIOS.map((s) => `<li><a class="cd" href="/${s.slug}/"><span class="k">${escapeHtml(s.pill)}</span><span class="t">${escapeHtml(s.h1)}</span><span class="d">${escapeHtml(s.description)}</span></a></li>`).join('')}</ul>
+</div></div>
+<section class="band"><div class="wrap"><p>${S.es.band}</p><a class="btn" href="/#diagnostico">${S.es.bandBtn}</a></div></section>
+</main>`;
+  const ld = [{
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: CASOS_IDX.h1, description: CASOS_IDX.description, url: canonical, inLanguage: S.es.inLang,
+    isPartOf: { '@type': 'WebSite', name: 'Worker', url: HOSTS.es + '/' },
+    mainEntity: { '@type': 'ItemList', itemListElement: CASOS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `Caso ${c.name}`, url: abs(lang, `/casos/${c.k}/`) })) },
+  }, breadcrumbLd(lang, trail)];
+  return layout({ lang, title: `${CASOS_IDX.title} | Worker`, description: CASOS_IDX.description, canonical, image: ogImage(lang), jsonld: ld, body, navCurrent: '/#casos' });
+}
+
+function casoPage(c) {
+  const lang = 'es', p = `/casos/${c.k}/`, canonical = abs(lang, p);
+  const trail = [[S.es.home, '/'], ['Casos', '/casos/'], [c.name, p]];
+  const img = `${HOSTS.es}/case-${c.k}.jpg`;
+  const spec = (rows) => `<dl class="spec">${rows.map(([l, x]) => `<div><dt>${escapeHtml(l)}</dt><dd>${escapeHtml(x)}</dd></div>`).join('')}</dl>`;
+  const body = `<main id="contenido"><article>
+<div class="wrap">
+${crumbs(lang, trail)}
+<header class="hero"><span class="pill">${escapeHtml(c.facts[0][1])}</span><h1>Caso ${escapeHtml(c.name)}</h1><p class="lead">${escapeHtml(c.sub)}</p></header>
+<div class="doc caso">
+<figure class="caso-img"><img src="/case-${c.k}.jpg" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async"></figure>
+<p class="caso-stat"><b>${escapeHtml(c.stat[0])}</b> <span>${escapeHtml(c.stat[1])}</span></p>
+${spec(c.facts)}
+<h2>${escapeHtml(c.baH)}</h2>
+<p><b>${escapeHtml(c.baTop[0])}</b> (${escapeHtml(c.baTop[1])})</p>
+${spec(c.bars.map(([l, d, v]) => [d ? `${l} · ${d}` : l, v]))}
+<p class="note">${c.note.map(escapeHtml).join('. ')}.</p>
+<h2>Resultados</h2>
+${spec(c.kpis.map(([l, v, x]) => [l, `${v}. ${x}`]))}
+<h2>Qué hicimos</h2>
+${c.moves.map(([ch, h, x]) => `<h3>${escapeHtml(ch)}: ${escapeHtml(h.replace(/\.$/, ''))}</h3><p>${escapeHtml(x)}</p>`).join('\n')}
+${c.meth ? `<h2>Cómo lo medimos</h2>\n${spec(c.meth)}` : ''}
+<h2>Servicios de este caso</h2>
+<ul>${c.servicios.map((sl) => `<li><a href="/${sl}/">${escapeHtml(svcBy(sl).h1)}</a></li>`).join('')}</ul>
+<p><a href="/casos/">Ver todos los casos</a></p>
+</div></div>
+</article>
+${ctaEnd(S.es.band, 'Miramos tus cuentas y tus números y te decimos qué cambiaríamos primero. Sin costo y sin compromiso.')}
+</main>`;
+  const ld = [{
+    '@context': 'https://schema.org', '@type': 'Article', headline: `Caso ${c.name}: ${c.baH.replace(/\.$/, '')}`, description: c.sub, image: img, url: canonical,
+    mainEntityOfPage: canonical, inLanguage: S.es.inLang, datePublished: SERVICIOS_LASTMOD, dateModified: SERVICIOS_LASTMOD, author: ORG, publisher: ORG,
+  }, breadcrumbLd(lang, trail)];
+  return layout({ lang, title: `Caso ${c.name} (${c.facts[0][1]}) | Worker`, description: c.sub, canonical, image: img, jsonld: ld, body, navCurrent: '/#casos' });
+}
+
+function servicioMarkdown(s) {
+  const out = [`# ${s.h1}`, '', s.lead, ''];
+  for (const x of s.sections) { out.push(`## ${x.h}`, ''); for (const q of x.p || []) out.push(q, ''); if (x.list) out.push(...x.list.map((q) => `- ${q}`), ''); }
+  out.push('## Preguntas frecuentes', '');
+  for (const x of s.faq) out.push(`### ${x.q}`, '', x.a, '');
+  return out.join('\n');
+}
+
+function casoMarkdown(c) {
+  const out = [`# Caso ${c.name}`, '', c.sub, '', `${c.stat[0]} ${c.stat[1]}.`, '', ...c.facts.map(([l, x]) => `- ${l}: ${x}`), '', `## ${c.baH}`, '', `${c.baTop[0]} (${c.baTop[1]}):`, ''];
+  out.push(...c.bars.map(([l, d, v]) => `- ${d ? `${l} (${d})` : l}: ${v}`), '', c.note.join('. ') + '.', '', '## Resultados', '', ...c.kpis.map(([l, v, x]) => `- ${l}: ${v}. ${x}`), '', '## Qué hicimos', '');
+  out.push(...c.moves.map(([ch, h, x]) => `- ${ch}. ${h} ${x}`), '');
+  if (c.meth) out.push('## Cómo lo medimos', '', ...c.meth.map(([l, x]) => `- ${l}: ${x}`), '');
+  return out.join('\n');
+}
+
 // ---------- sitemaps ----------
 
 function sitemap(lang) {
@@ -633,6 +771,9 @@ function sitemap(lang) {
   if (lang === 'es') {
     urls.push({ loc: abs(lang, '/herramientas/'), lastmod: RECURSOS_LASTMOD, alt: '' });
     for (const r of RECURSOS_PAGES) urls.push({ loc: abs(lang, `/recursos/${r.slug}/`), lastmod: RECURSOS_LASTMOD, alt: '' });
+    for (const s of SERVICIOS) urls.push({ loc: abs(lang, `/${s.slug}/`), lastmod: SERVICIOS_LASTMOD, alt: '' });
+    urls.push({ loc: abs(lang, '/casos/'), lastmod: SERVICIOS_LASTMOD, alt: '' });
+    for (const c of CASOS) urls.push({ loc: abs(lang, `/casos/${c.k}/`), lastmod: SERVICIOS_LASTMOD, alt: '' });
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`
     + urls.map((u) => `<url><loc>${xml(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}${u.alt}</url>`).join('\n') + '\n</urlset>\n';
@@ -666,6 +807,10 @@ function llmsHead(lang) {
     `- [WhatsApp](${WA})`, '',
   ];
   if (es) out.push('## Herramientas', '', ...TOOLS.map((x) => `- [${x.name}](${x.url})`), '');
+  if (es) {
+    out.push('## Páginas de servicio', '', ...SERVICIOS.map((s) => `- [${s.h1}](${abs('es', `/${s.slug}/`)}): ${s.description}`), '');
+    out.push('## Casos', '', `- [Casos de clientes](${abs('es', '/casos/')})`, ...CASOS.map((c) => `- [Caso ${c.name}](${abs('es', `/casos/${c.k}/`)}): ${c.stat[0]} ${c.stat[1]}. ${c.sub}`), '');
+  }
   return out;
 }
 
@@ -689,6 +834,12 @@ function llmsFull(lang) {
       out.push('---', '', `Fuente: ${abs(lang, urlPath(a))}`.replace('Fuente', lang === 'es' ? 'Fuente' : 'Source'), '', articleMarkdown(a).trimEnd(), '');
     }
   }
+  if (lang === 'es') {
+    out.push('## Páginas de servicio (texto completo)', '');
+    for (const s of SERVICIOS) out.push('---', '', `Fuente: ${abs('es', `/${s.slug}/`)}`, '', servicioMarkdown(s).trimEnd(), '');
+    out.push('## Casos (texto completo)', '');
+    for (const c of CASOS) out.push('---', '', `Fuente: ${abs('es', `/casos/${c.k}/`)}`, '', casoMarkdown(c).trimEnd(), '');
+  }
   return out.join('\n').trimEnd() + '\n';
 }
 
@@ -704,6 +855,14 @@ fs.rmSync(path.join(PUBLIC, 'recursos'), { recursive: true, force: true });
 fs.rmSync(path.join(PUBLIC, 'herramientas'), { recursive: true, force: true });
 for (const r of RECURSOS_PAGES) emit(path.join(PUBLIC, 'recursos', r.slug, 'index.html'), recursoPage(r));
 emit(path.join(PUBLIC, 'herramientas', 'index.html'), herramientasPage());
+
+fs.rmSync(path.join(PUBLIC, 'casos'), { recursive: true, force: true });
+for (const s of SERVICIOS) {
+  fs.rmSync(path.join(PUBLIC, s.slug), { recursive: true, force: true });
+  emit(path.join(PUBLIC, s.slug, 'index.html'), servicioPage(s));
+}
+emit(path.join(PUBLIC, 'casos', 'index.html'), casosIndexPage());
+for (const c of CASOS) emit(path.join(PUBLIC, 'casos', c.k, 'index.html'), casoPage(c));
 
 for (const lang of LANGS) {
   const dir = outDir(lang);

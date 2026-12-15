@@ -57,6 +57,7 @@ for (const it of live) {
 // ---------- JSON-LD de todo public/**/*.html ----------
 
 let htmlCount = 0, blocks = 0;
+const audit = [];
 for (const file of walk(PUBLIC, '.html')) {
   htmlCount++;
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
@@ -75,6 +76,21 @@ for (const file of walk(PUBLIC, '.html')) {
     if (text.includes('%')) err(rel, 'tiene un signo de porcentaje (no se publican porcentajes sin fuente)');
     const n = norm(text);
     for (const phrase of FORBIDDEN) if (n.includes(phrase)) err(rel, `frase prohibida "${phrase}"`);
+  }
+  // Landings de servicio y casos: mismo control de texto visible. Los casos pueden tener % (cifras publicadas en la home).
+  if (/^public\/(agencia-[a-z-]+|casos)\//.test(rel)) {
+    if (!html.includes('<meta charset="utf-8">')) err(rel, 'falta <meta charset="utf-8">');
+    const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+    if (text.includes('—')) err(rel, 'tiene em dash (usa coma, punto o parentesis)');
+    // Las tarjetas de casos citan cifras publicadas en la home; el texto propio de la landing no lleva porcentajes.
+    const ownTxt = ((html.match(/<p class="lead">[\s\S]*?<\/p>/) || [''])[0] + (html.match(/<div class="svc-body">[\s\S]*?<\/div>/) || [''])[0]).replace(/<[^>]+>/g, ' ');
+    if (rel.startsWith('public/agencia-') && ownTxt.includes('%')) err(rel, 'tiene un signo de porcentaje en el texto propio');
+    const n = norm(text);
+    for (const phrase of FORBIDDEN) if (n.includes(phrase)) err(rel, `frase prohibida "${phrase}"`);
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      try { new vm.Script(m[1]); } catch (e) { err(rel, `JS inline con error de sintaxis: ${e.message}`); }
+    }
+    audit.push({ rel, html });
   }
   const found = jsonLdBlocks(html);
   for (const [i, raw] of found.entries()) {
@@ -102,6 +118,44 @@ for (const [name, canonical] of [['index.html', 'https://worker.ar/'], ['en.html
   for (const hl of ['es', 'en', 'x-default']) if (!new RegExp(`<link rel="alternate" hreflang="${hl}" href="https://(worker\\.ar|workermkt\\.com)/">`).test(html)) err(where, `falta hreflang ${hl}`);
   if (/Pide tu diagn/.test(html)) err(where, 'quedo "Pide tu diagnostico" en el HTML');
 }
+
+// ---------- auditoria de landings de servicio y casos ----------
+
+const dec = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const textOf = (h) => dec(h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
+const len = (s) => [...s].length;
+const auditRows = [];
+for (const { rel, html } of audit.sort((a, b) => a.rel.localeCompare(b.rel))) {
+  const title = dec((html.match(/<title>([\s\S]*?)<\/title>/) || [, ''])[1]);
+  const desc = dec((html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
+  const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => textOf(m[1]).trim());
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [, ''])[1];
+  const main = (html.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+  const own = (html.match(/<div class="svc-body">([\s\S]*?)<\/div>/) || [, ''])[1];
+  const types = [];
+  for (const raw of jsonLdBlocks(html)) { try { const d = JSON.parse(raw); (Array.isArray(d) ? d : [d]).forEach((x) => types.push(x['@type'])); } catch { types.push('NO-PARSEA'); } }
+  // Contenido propio de una landing: lead + cuerpo + respuestas de la FAQ (sin tarjetas de casos, links ni CTA).
+  const leadTxt = (html.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1];
+  const faqTxt = [...html.matchAll(/<details><summary>[\s\S]*?<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => m[1]).join(' ');
+  const words = wordCount(textOf(main)), ownWords = own ? wordCount(textOf(leadTxt + ' ' + own + ' ' + faqTxt)) : null;
+  const expect = rel.startsWith('public/agencia-') ? ['Service', 'FAQPage', 'BreadcrumbList'] : rel === 'public/casos/index.html' ? ['CollectionPage', 'BreadcrumbList'] : ['Article', 'BreadcrumbList'];
+  if (len(title) > 60) err(rel, `title de ${len(title)} caracteres (max 60)`);
+  if (!title.endsWith('| Worker')) err(rel, 'title no termina en "| Worker"');
+  if (len(desc) > 155) err(rel, `description de ${len(desc)} caracteres (max 155)`);
+  if (h1s.length !== 1) err(rel, `${h1s.length} H1 (tiene que haber 1)`);
+  if (canonical !== 'https://worker.ar' + '/' + rel.replace(/^public\//, '').replace(/index\.html$/, '')) err(rel, `canonical inesperado ${canonical}`);
+  for (const t of expect) if (!types.includes(t)) err(rel, `falta JSON-LD ${t}`);
+  if (ownWords !== null && (ownWords < 600 || ownWords > 1000)) err(rel, `contenido propio de ${ownWords} palabras (600 a 1000)`);
+  if (rel.startsWith('public/agencia-')) {
+    const faqs = [...html.matchAll(/<details><summary>[\s\S]*?<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => wordCount(textOf(m[1])));
+    if (faqs.length < 5 || faqs.length > 6) err(rel, `${faqs.length} preguntas frecuentes (5 o 6)`);
+    faqs.forEach((w, i) => { if (w < 40 || w > 60) err(rel, `faq #${i + 1}: ${w} palabras (40 a 60)`); });
+    auditRows.push(`${rel}\n  title (${len(title)}): ${title}\n  desc (${len(desc)}): ${desc}\n  h1: ${h1s.join(' / ')}\n  palabras: propias ${ownWords}, main ${words} | faq: ${faqs.join(',')}\n  canonical: ${canonical}\n  json-ld: ${types.join(', ')}`);
+  } else {
+    auditRows.push(`${rel}\n  title (${len(title)}): ${title}\n  desc (${len(desc)}): ${desc}\n  h1: ${h1s.join(' / ')}\n  palabras main: ${words}\n  canonical: ${canonical}\n  json-ld: ${types.join(', ')}`);
+  }
+}
+if (auditRows.length) console.log('Auditoria de landings y casos:\n' + auditRows.join('\n'));
 
 // ---------- reporte ----------
 

@@ -29,6 +29,24 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 - [Calculadora de conversión](https://brain.worker.ar/herramientas/calculadora-conversion)
 - [Calculadora de WhatsApp](https://brain.worker.ar/herramientas/calculadora-whatsapp)
 
+## Páginas de servicio
+
+- [Agencia de marketing digital en Argentina](https://worker.ar/agencia-marketing-digital/): Agencia de marketing digital en Argentina: Meta, Google, creatividades y email con un solo equipo, medido contra las ventas reales de tu negocio.
+- [Agencia de ecommerce para tiendas online](https://worker.ar/agencia-ecommerce/): Agencia de ecommerce para tiendas en Tiendanube y Shopify: pauta, creativos, email con cupón y CRO, medidos con los pedidos reales de tu tienda.
+- [Agencia de Meta Ads para ecommerce y B2B](https://worker.ar/agencia-meta-ads/): Agencia de Meta Ads: campañas en Facebook e Instagram armadas por margen, creativos por lote y medición con ventas reales, no con el panel.
+- [Agencia de Google Ads: Search, Shopping y Performance Max](https://worker.ar/agencia-google-ads/): Agencia de Google Ads: Search, Shopping y Performance Max para llegar a quien ya busca lo que vendés, con la marca separada de la venta nueva.
+- [Agencia de marketing con IA y criterio humano](https://worker.ar/agencia-marketing-ia/): Agencia de marketing con IA: Worker Brain revisa tus números 24/7 y el equipo decide. IA para velocidad y variantes, personas para el criterio.
+
+## Casos
+
+- [Casos de clientes](https://worker.ar/casos/)
+- [Caso Stromberg](https://worker.ar/casos/stromberg/): ×2 pedidos por día en septiembre, contra antes de Worker. Parlantes y audio portátil. Le pusimos orden a Meta, sumamos creativos UGC por lote y separamos la marca en Google.
+- [Caso Black Horn](https://worker.ar/casos/blackhorn/): +117% pedidos online en la temporada del Día de la Madre, contra 2025. Carteras, mochilas y bolsos de cuero. Lanzamos Google Ads desde cero, rearmamos Meta con UGC y video y sumamos los flujos de email.
+- [Caso Simonetta Orsini](https://worker.ar/casos/simonetta/): ×6,6 consultas por WhatsApp desde Meta, contra el año anterior. Alta joyería. Un anuncio para cada pieza, con el mensaje de WhatsApp ya escrito y creativos que rotan todo el tiempo.
+- [Caso Elepants](https://worker.ar/casos/elepants/): +57% pedidos de septiembre contra septiembre de 2025. Indumentaria. Pasamos el peso de la inversión de Google a Meta y armamos un sistema de 8 ángulos creativos.
+- [Caso Nakiki Tienda](https://worker.ar/casos/nakiki/): ×2,3 ventas cobradas que vienen de Meta, por mes. Venta mayorista de productos holísticos. Abrimos una campaña optimizada a compra y conectamos las ventas reales del sistema de gestión con Meta.
+- [Caso Valker](https://worker.ar/casos/valker/): +89% pedidos online por mes. Moda masculina. Rehicimos Google Ads desde cero, pasamos Meta a video y sumamos automatizaciones de email con cupón.
+
 ## Artículos
 
 - [Andrómeda de Meta: qué cambió en cómo se reparten tus anuncios](https://worker.ar/blog/meta-ads/andromeda-de-meta.md): Qué es Andrómeda, en qué etapa de la entrega de anuncios actúa, qué confirmó Meta y qué conviene probar en tu propia cuenta de ecommerce.

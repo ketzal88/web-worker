@@ -166,6 +166,18 @@ h1{font:700 clamp(36px,5vw,68px)/1 var(--sans);letter-spacing:-.035em;margin:20p
 .doc li{margin:0 0 8px}
 .doc a{text-underline-offset:3px;font-weight:500}
 .doc .intro h2{margin-top:8px}
+.doc ul{margin:0 0 18px;padding-left:1.3em}
+.doc .grid{padding:0;margin:0 0 18px}
+.hero-cta{margin:22px 0 0}
+.svc-body h2:first-child{margin-top:8px}
+.caso-img{margin:0 0 24px}
+.caso-img img{display:block;width:100%;height:auto;border-radius:18px}
+.caso-stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 22px}
+.caso-stat b{font:700 clamp(44px,6vw,64px)/1 var(--sans);letter-spacing:-.04em;color:var(--ink)}
+.svc-rel{margin:40px 0;padding:24px 28px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.svc-rel h2{margin:0 0 10px;font:700 22px/1.2 var(--sans)}
+.svc-rel p{margin:0 0 16px;font-size:17px;line-height:1.5}
+.ft-svc b{font-weight:500;color:var(--ink)}
 .note{background:var(--card);border-left:4px solid var(--yellow);border-radius:0 14px 14px 0;padding:14px 20px;font-size:16px}
 .blk{margin:0 0 8px}
 .blk .bi{color:#3E3C37}

@@ -700,14 +700,18 @@ ${crumbs(lang, trail)}
 <figure class="caso-img"><img src="/case-${c.k}.jpg" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async"></figure>
 <p class="caso-stat"><b>${escapeHtml(c.stat[0])}</b> <span>${escapeHtml(c.stat[1])}</span></p>
 ${spec(c.facts)}
-<h2>${escapeHtml(c.baH)}</h2>
+<h2>El punto de partida</h2>
+${c.partida.map((x) => `<p>${escapeHtml(x)}</p>`).join('\n')}
+<h2>Qué hicimos</h2>
+${c.moves.map(([ch, h, x]) => `<h3>${escapeHtml(ch)}: ${escapeHtml(h.replace(/\.$/, ''))}</h3><p>${escapeHtml(x)}</p>`).join('\n')}
+<h2>Qué aprendimos</h2>
+${c.aprendimos.map(([h, x]) => `<h3>${escapeHtml(h.replace(/\.$/, ''))}</h3><p>${escapeHtml(x)}</p>`).join('\n')}
+<h2>Resultado</h2>
+<h3>${escapeHtml(c.baH.replace(/\.$/, ''))}</h3>
 <p><b>${escapeHtml(c.baTop[0])}</b> (${escapeHtml(c.baTop[1])})</p>
 ${spec(c.bars.map(([l, d, v]) => [d ? `${l} · ${d}` : l, v]))}
 <p class="note">${c.note.map(escapeHtml).join('. ')}.</p>
-<h2>Resultados</h2>
 ${spec(c.kpis.map(([l, v, x]) => [l, `${v}. ${x}`]))}
-<h2>Qué hicimos</h2>
-${c.moves.map(([ch, h, x]) => `<h3>${escapeHtml(ch)}: ${escapeHtml(h.replace(/\.$/, ''))}</h3><p>${escapeHtml(x)}</p>`).join('\n')}
 ${c.meth ? `<h2>Cómo lo medimos</h2>\n${spec(c.meth)}` : ''}
 <h2>Servicios de este caso</h2>
 <ul>${c.servicios.map((sl) => `<li><a href="/${sl}/">${escapeHtml(svcBy(sl).h1)}</a></li>`).join('')}</ul>
@@ -732,9 +736,11 @@ function servicioMarkdown(s) {
 }
 
 function casoMarkdown(c) {
-  const out = [`# Caso ${c.name}`, '', c.sub, '', `${c.stat[0]} ${c.stat[1]}.`, '', ...c.facts.map(([l, x]) => `- ${l}: ${x}`), '', `## ${c.baH}`, '', `${c.baTop[0]} (${c.baTop[1]}):`, ''];
-  out.push(...c.bars.map(([l, d, v]) => `- ${d ? `${l} (${d})` : l}: ${v}`), '', c.note.join('. ') + '.', '', '## Resultados', '', ...c.kpis.map(([l, v, x]) => `- ${l}: ${v}. ${x}`), '', '## Qué hicimos', '');
-  out.push(...c.moves.map(([ch, h, x]) => `- ${ch}. ${h} ${x}`), '');
+  const out = [`# Caso ${c.name}`, '', c.sub, '', `${c.stat[0]} ${c.stat[1]}.`, '', ...c.facts.map(([l, x]) => `- ${l}: ${x}`), ''];
+  out.push('## El punto de partida', '', ...c.partida.flatMap((x) => [x, '']));
+  out.push('## Qué hicimos', '', ...c.moves.map(([ch, h, x]) => `- ${ch}. ${h} ${x}`), '');
+  out.push('## Qué aprendimos', '', ...c.aprendimos.map(([h, x]) => `- ${h} ${x}`), '');
+  out.push('## Resultado', '', `${c.baH}`, '', `${c.baTop[0]} (${c.baTop[1]}):`, '', ...c.bars.map(([l, d, v]) => `- ${d ? `${l} (${d})` : l}: ${v}`), '', c.note.join('. ') + '.', '', ...c.kpis.map(([l, v, x]) => `- ${l}: ${v}. ${x}`), '');
   if (c.meth) out.push('## Cómo lo medimos', '', ...c.meth.map(([l, x]) => `- ${l}: ${x}`), '');
   return out.join('\n');
 }

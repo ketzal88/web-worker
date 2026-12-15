@@ -12,6 +12,10 @@ const errors = [];
 const warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+// Landings de servicio: ES en /agencia-*/ (worker.ar), EN en /*-agency/ (workermkt.com).
+const isLanding = (rel) => /^public\/(agencia-[a-z-]+|[a-z-]+-agency)\//.test(rel);
+const isEn = (rel) => /^public\/[a-z-]+-agency\//.test(rel);
+const FORBIDDEN_EN = ['seamless', 'leverage', 'unlock', 'elevate', 'cutting-edge', 'next level', 'game-changer', 'in today\'s'];
 
 // ---------- articulos ----------
 
@@ -85,15 +89,16 @@ for (const file of walk(PUBLIC, '.html')) {
     for (const phrase of FORBIDDEN) if (n.includes(phrase)) err(rel, `frase prohibida "${phrase}"`);
   }
   // Landings de servicio y casos: mismo control de texto visible. Los casos pueden tener % (cifras publicadas en la home).
-  if (/^public\/(agencia-[a-z-]+|casos)\//.test(rel)) {
+  if (/^public\/(agencia-[a-z-]+|[a-z-]+-agency|casos)\//.test(rel)) {
     if (!html.includes('<meta charset="utf-8">')) err(rel, 'falta <meta charset="utf-8">');
     const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
     if (text.includes('—')) err(rel, 'tiene em dash (usa coma, punto o parentesis)');
     // Las tarjetas de casos citan cifras publicadas en la home; el texto propio de la landing no lleva porcentajes.
     const ownTxt = ((html.match(/<p class="lead">[\s\S]*?<\/p>/) || [''])[0] + (html.match(/<div class="svc-body">[\s\S]*?<\/div>/) || [''])[0]).replace(/<[^>]+>/g, ' ');
-    if (rel.startsWith('public/agencia-') && ownTxt.includes('%')) err(rel, 'tiene un signo de porcentaje en el texto propio');
+    if (isLanding(rel) && ownTxt.includes('%')) err(rel, 'tiene un signo de porcentaje en el texto propio');
     const n = norm(text);
     for (const phrase of FORBIDDEN) if (n.includes(phrase)) err(rel, `frase prohibida "${phrase}"`);
+    if (isEn(rel)) for (const w of FORBIDDEN_EN) if (new RegExp(`\\b${w}`).test(n)) err(rel, `frase prohibida "${w}"`);
     for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
       try { new vm.Script(m[1]); } catch (e) { err(rel, `JS inline con error de sintaxis: ${e.message}`); }
     }
@@ -145,19 +150,21 @@ for (const { rel, html } of audit.sort((a, b) => a.rel.localeCompare(b.rel))) {
   const leadTxt = (html.match(/<p class="lead">([\s\S]*?)<\/p>/) || [, ''])[1];
   const faqTxt = [...html.matchAll(/<details><summary>[\s\S]*?<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => m[1]).join(' ');
   const words = wordCount(textOf(main)), ownWords = own ? wordCount(textOf(leadTxt + ' ' + own + ' ' + faqTxt)) : null;
-  const expect = rel.startsWith('public/agencia-') ? ['Service', 'FAQPage', 'BreadcrumbList'] : rel === 'public/casos/index.html' ? ['CollectionPage', 'BreadcrumbList'] : ['Article', 'BreadcrumbList'];
+  const expect = isLanding(rel) ? ['Service', 'FAQPage', 'BreadcrumbList'] : rel === 'public/casos/index.html' ? ['CollectionPage', 'BreadcrumbList'] : ['Article', 'BreadcrumbList'];
   if (len(title) > 60) err(rel, `title de ${len(title)} caracteres (max 60)`);
   if (!title.endsWith('| Worker')) err(rel, 'title no termina en "| Worker"');
   if (len(desc) > 155) err(rel, `description de ${len(desc)} caracteres (max 155)`);
   if (h1s.length !== 1) err(rel, `${h1s.length} H1 (tiene que haber 1)`);
-  if (canonical !== 'https://worker.ar' + '/' + rel.replace(/^public\//, '').replace(/index\.html$/, '')) err(rel, `canonical inesperado ${canonical}`);
+  if (canonical !== (isEn(rel) ? 'https://workermkt.com' : 'https://worker.ar') + '/' + rel.replace(/^public\//, '').replace(/index\.html$/, '')) err(rel, `canonical inesperado ${canonical}`);
+  const hreflang = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => `${m[1]}=${m[2]}`);
+  if (hreflang.length && !['es', 'en', 'x-default'].every((h) => hreflang.some((x) => x.startsWith(h + '=')))) err(rel, 'hreflang incompleto (es, en y x-default)');
   for (const t of expect) if (!types.includes(t)) err(rel, `falta JSON-LD ${t}`);
   if (ownWords !== null && (ownWords < 600 || ownWords > 1000)) err(rel, `contenido propio de ${ownWords} palabras (600 a 1000)`);
-  if (rel.startsWith('public/agencia-')) {
+  if (isLanding(rel)) {
     const faqs = [...html.matchAll(/<details><summary>[\s\S]*?<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => wordCount(textOf(m[1])));
     if (faqs.length < 5 || faqs.length > 6) err(rel, `${faqs.length} preguntas frecuentes (5 o 6)`);
     faqs.forEach((w, i) => { if (w < 40 || w > 60) err(rel, `faq #${i + 1}: ${w} palabras (40 a 60)`); });
-    auditRows.push(`${rel}\n  title (${len(title)}): ${title}\n  desc (${len(desc)}): ${desc}\n  h1: ${h1s.join(' / ')}\n  palabras: propias ${ownWords}, main ${words} | faq: ${faqs.join(',')}\n  canonical: ${canonical}\n  json-ld: ${types.join(', ')}`);
+    auditRows.push(`${rel}\n  title (${len(title)}): ${title}\n  desc (${len(desc)}): ${desc}\n  h1: ${h1s.join(' / ')}\n  palabras: propias ${ownWords}, main ${words} | faq: ${faqs.join(',')}\n  canonical: ${canonical}\n  hreflang: ${hreflang.join(' ') || 'sin par'}\n  json-ld: ${types.join(', ')}`);
   } else {
     auditRows.push(`${rel}\n  title (${len(title)}): ${title}\n  desc (${len(desc)}): ${desc}\n  h1: ${h1s.join(' / ')}\n  palabras main: ${words}\n  canonical: ${canonical}\n  json-ld: ${types.join(', ')}`);
   }

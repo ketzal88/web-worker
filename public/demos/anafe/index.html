@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reservas con anuncios: cómo funcionaría en Anafe</title>
+<meta name="description" content="Cómo funcionan los anuncios conectados a tu sistema de reservas, y cómo hacemos que vuelvan.">
+<meta name="theme-color" content="#EEEDE9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://worker.ar/demos/anafe/">
+<meta property="og:title" content="Reservas con anuncios: cómo funcionaría en Anafe">
+<meta property="og:description" content="Generar reservas y hacer que vuelvan. Se lee en tres minutos.">
+<meta property="og:image" content="https://worker.ar/demos/anafe/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#EEEDE9;--ink:#141412;--muted:#5F5D57;--card:#FBFAF7;--yellow:#F5C400;--line:#CFCCC3}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.5 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:860px;margin:0 auto;padding:28px 20px 48px}
+.logo{height:20px;width:auto;display:block}
+h1{font-size:clamp(34px,7.4vw,58px);line-height:1.03;letter-spacing:-.035em;font-weight:700;margin:44px 0 16px;max-width:15em;text-wrap:balance}
+.intro{font-size:19px;max-width:35em}
+h2{font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+section{margin-top:44px}
+.pasos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pasos li{border-top:3px solid var(--ink);padding-top:12px}
+.pasos b{display:block;font-size:18px;margin-bottom:4px}
+.pasos p,.dos p,.dos li{color:var(--muted);font-size:16px}
+.panel{background:var(--ink);color:#F6F2EA;border-radius:14px;padding:24px}
+.panel h2{margin-bottom:4px}
+.panel .nota{color:#B9B4A8;font-size:15px;margin-bottom:18px}
+.ad{display:grid;grid-template-columns:12.5em 1fr 2.4em;gap:14px;align-items:center;width:100%;min-height:48px;padding:8px 12px;background:none;border:0;border-radius:8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ad:hover{background:#22211E}
+.ad[aria-pressed=true]{background:#2E2C27}
+.ad:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.barra{height:14px;background:#3A3832;border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:#9C978B;border-radius:3px}
+.ad[aria-pressed=true] .barra i{background:var(--yellow)}
+.ad .n{font-weight:700;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.detalle{border-top:1px solid #3A3832;margin-top:14px;padding:16px 12px 0;min-height:78px}
+h3{font-size:16px;line-height:1.3;margin-bottom:10px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:340px;margin-bottom:14px;font-size:14px;line-height:1.35;display:flex;flex-direction:column}
+.mk.pad{padding:16px;gap:12px}.mk strong{font-size:16px}
+.cab{display:flex;gap:8px;align-items:center;padding:8px 10px;font-weight:600}.cab i{width:26px;height:26px;border-radius:50%;background:var(--ink)}.cab small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pie{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:none}.ej+.pie{margin:-10px 0 24px}.mk .plato{aspect-ratio:1;flex:none}
+.plato{display:block;width:100%;flex:1;min-height:0;object-fit:cover;background:#3B2A20}
+.cta{display:flex;justify-content:space-between;padding:9px 12px;font-weight:600}
+.fila{display:flex;gap:8px;white-space:nowrap}.fila span{flex:1;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.horas span{border:1px solid var(--line);border-radius:6px;padding:4px 0}.horas .on{background:var(--yellow);border-color:var(--yellow);font-weight:700}
+.boton{background:var(--ink);color:#F6F2EA;border-radius:6px;text-align:center;padding:8px;font-weight:600;margin-top:auto}
+.ok{display:flex;gap:10px;align-items:center}.ok svg{width:26px;flex:none}
+dl{margin:0}dt{color:var(--muted);font-size:13px}dd{margin:0 0 7px;font-weight:600}.marca{background:var(--yellow);display:inline-block;padding:2px 7px;border-radius:4px}
+.ej{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+.ej>div{display:flex;flex-direction:column}
+.cap{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.graf{margin:0;background:var(--ink);color:#F6F2EA;border-radius:14px;padding:24px}.graf h3{font-size:20px;margin-bottom:4px}.graf .nota{color:#B9B4A8;font-size:15px;max-width:none}
+.ley{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 8px;font-size:15px}.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.k1{background:#B88D00}.k2{background:#3987e5}.s1{fill:#B88D00}.s2{fill:#3987e5}
+.graf svg{display:block;width:100%;height:auto}.graf text{fill:#B9B4A8;font-size:13px}.graf .tot{fill:#F6F2EA;font-weight:700;font-size:15px}.gr{stroke:#33312C}
+.col{outline:none}.col:hover rect:first-child,.col:focus rect:first-child{fill:#ffffff14}
+.lee{font-size:15px;margin-top:8px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.dos ul{padding-left:1.1em}
+.dos li+li{margin-top:6px}
+.ademas{border-top:3px solid var(--ink);padding-top:16px}
+.ademas>p{max-width:40em}
+.cierre{border-top:3px solid var(--yellow);padding-top:18px}
+.cierre p{max-width:36em}
+.firma{margin-top:14px;font-weight:600}
+@media(max-width:640px){
+ .pasos,.dos{grid-template-columns:1fr}
+ .dos{gap:32px}.ej{grid-template-columns:1fr}.mk{height:auto}.mk.pad{min-height:230px}.graf{padding:20px 12px}.graf text{font-size:19px}.graf .tot{font-size:22px}.col:nth-of-type(even) text:last-child{display:none}
+ .panel{padding:20px 12px}.panel h2,.panel .nota{padding:0 8px}
+ .ad{grid-template-columns:1fr 2.4em;gap:4px 12px;padding:10px 8px}
+ .ad .barra{grid-row:2;grid-column:1}.ad .n{grid-row:1/3;grid-column:2}
+ .detalle{padding:16px 8px 0;min-height:126px}
+}
+.mk .plato{height:auto}.gm{display:none!important}.col{cursor:pointer}.firma a{color:inherit;text-underline-offset:3px}html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:640px){
+ .gd{display:none!important}.gm{display:block!important}.graf text{font-size:12px}.graf .tot{font-size:14px}.col:nth-of-type(even) text:last-child{display:inline}
+ main{padding:calc(20px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}h1{font-size:clamp(31px,9.2vw,40px);margin-top:32px}.intro{font-size:18px}section{margin-top:40px}
+ .pasos{gap:32px}.mk.pad{min-height:0}.mk .boton{padding:12px;margin-top:4px}.horas span{padding:9px 0}.fila span{padding:9px 10px}.mk,.pasos b{font-size:16px}.pasos b{font-size:19px}.cab small,dt,.pie{font-size:14px}.ej{gap:32px}.ej+.pie{margin:-8px 0 28px}.graf{padding:20px 14px}.lee{min-height:3em}
+}
+</style>
+</head>
+<body>
+<main>
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 160" role="img" aria-label="Worker"><title>Worker</title><path fill="#141412" d="M0 3.1H36.8L63.3 110.6L92.8 3.1H121.2L150.8 110.6L177.3 3.1H214.1L171.8 156.7H132L107 66.1L82.1 156.7H42.2L0 3.1Z M214 79.8C214 34.7 249.7 0 293.7 0C337.7 0 373.3 34.7 373.3 79.8C373.3 125 337.7 159.7 293.7 159.7C249.7 159.7 214 125 214 79.8ZM338.3 79.8C338.3 52.4 318.6 34.2 293.7 34.2C268.7 34.2 249 52.4 249 79.8C249 107.3 268.7 125.5 293.7 125.5C318.6 125.5 338.3 107.3 338.3 79.8Z M442.5 106.2H425.9V156.7H390.8V3.1H452.1C481.2 3.1 504.6 26.6 504.6 55.7C504.6 74.6 493.2 91.7 476.4 100.3L509 156.7H471.3L442.5 106.2H442.5ZM425.9 75.5H452.1C461.7 75.5 469.6 66.9 469.6 55.7C469.6 44.6 461.8 36 452.1 36H425.9V75.5V75.5Z M607.3 156.6L558.3 85.6V156.6H523.2V3.1H558.3V69.7L605.1 3.1H644.9L593.3 77.9L647.1 156.6H607.3V156.6Z M754.4 122.9V156.6H658.1V3.1H753.3V36.8H693.1V62.3H747.8V95.6H693.1V122.8H754.4V122.9Z M823.5 106.2H806.9V156.7H771.9V3.1H833.1C862.2 3.1 885.6 26.6 885.6 55.7C885.6 74.6 874.3 91.7 857.4 100.3L890 156.7H852.4L823.5 106.2H823.5ZM806.9 75.5H833.1C842.8 75.5 850.7 66.9 850.7 55.7C850.7 44.6 842.8 36 833.1 36H806.9V75.5V75.5Z"/></svg>
+
+<h1>Saber qué anuncios te traen reservas y cómo hacemos que vuelvan a reservar</h1>
+<p class="intro">Hacemos los anuncios en Instagram y Facebook y los conectamos con tu sistema de reservas, sea Woki, Meitre o cualquier otro. Cuando alguien ve un anuncio y reserva, esa reserva queda asociada al anuncio. Con ese dato decidimos dónde aumentar la inversión y cómo distribuirla.</p>
+
+<section>
+<h2>Generar reservas</h2>
+<ol class="pasos">
+<li><div class="mk"><div class="cab"><span>Presencia<small>Publicidad</small></span></div><img class="plato" src="/demos/anafe/anuncio.webp" width="900" height="900" alt="Anuncio de Presencia: anolinis de hinojo asado en un plato blanco"><div class="cta">Reservar <span>›</span></div></div><b>1. Ve el anuncio</b><p>Se muestra a gente que puede ir al restaurante, con fotos y videos de tus platos y tu salón.</p></li>
+<li><div class="mk pad"><strong>Elegí tu mesa</strong><div class="fila"><span>Jueves</span><span>2 personas</span></div><div class="horas"><span>20:00</span><span class="on">20:30</span><span>21:00</span><span>21:30</span><span>22:00</span><span>22:30</span></div><div class="boton">Confirmar reserva</div></div><b>2. Reserva como siempre</b><p>El botón lleva a tu sistema de reservas. Puede ser Woki, Meitre o cualquier otro.</p></li>
+<li><div class="mk pad"><div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F5C400"/><path d="M6.5 12.5l3.6 3.6 7.4-8" stroke="#141412" stroke-width="2.4" fill="none"/></svg><strong>Reserva confirmada</strong></div><dl><dt>Cuándo</dt><dd>Jueves, 20:30</dd><dt>Mesa</dt><dd>2 personas</dd><dt>Vino por</dt><dd class="marca">ADS</dd></dl></div><b>3. La reserva vuelve a Meta</b><p>El sistema avisa que se confirmó, y Meta la asocia al anuncio que vio esa persona.</p></li>
+</ol>
+<p class="pie">El anuncio es real: es de Presencia, un restaurante de Recoleta que trabaja con nosotros. La reserva es un ejemplo.</p>
+</section>
+
+<section class="panel">
+<h2>Así se ve un mes</h2>
+<p class="nota">Reservas por anuncio. Los números son inventados, para que veas cómo se lee: tres anuncios con la misma inversión.<span class="toca"> Tocá cada uno.</span></p>
+<button class="ad" aria-pressed="true" data-t="Es el que más mesas trae con la misma plata. Le pasamos inversión de a poco y probamos otro plato con el mismo formato."><span>Plato de primavera</span><span class="barra"><i style="width:100%"></i></span><span class="n">40</span></button>
+<button class="ad" aria-pressed="false" data-t="Trae reservas, pero menos. Lo dejamos activo y probamos otra foto y otro texto antes de decidir."><span>El salón de noche</span><span class="barra"><i style="width:55%"></i></span><span class="n">22</span></button>
+<button class="ad" aria-pressed="false" data-t="Puede juntar muchos likes y aun así traer pocas mesas. Lo pausamos y esa inversión pasa al que funciona."><span>Evento: noche de vinos</span><span class="barra"><i style="width:20%"></i></span><span class="n">8</span></button>
+<p class="detalle" id="d" aria-live="polite">Es el que más mesas trae con la misma plata. Le pasamos inversión de a poco y probamos otro plato con el mismo formato.</p>
+</section>
+
+<section class="ademas">
+<h2>Hacer que vuelvan</h2>
+<p>Trabajamos WhatsApp e email con las personas que reservaron a través de los anuncios. Armamos automatizaciones y envíos semanales por los dos canales para que vuelvan a reservar.</p>
+<div class="ej">
+<div><h3>WhatsApp: "Hace mucho que no vienen"</h3><img class="cap" src="/demos/anafe/whatsapp.webp" width="1086" height="1088" loading="lazy" alt="Mensaje de WhatsApp de Presencia con botón para reservar mesa"></div>
+<div><h3>Email: menú degustación de primavera</h3><img class="cap" src="/demos/anafe/email.webp" width="618" height="1022" loading="lazy" alt="Email de Presencia sobre el menú degustación de primavera, con botón para reservar"></div>
+</div>
+<p class="pie">Capturas reales del sistema de reservas de Presencia: una plantilla de WhatsApp y un email enviado en noviembre. Donde dice guest_first_name va el nombre de cada persona.</p>
+<figure class="graf">
+<h3>Reservas por semana</h3>
+<p class="nota">Ejemplo con números inventados, para mostrar qué miramos. No es una proyección para tu restaurante. Tocá una semana.</p>
+<div class="ley"><span><i class="k1"></i>Llegan por un anuncio</span><span><i class="k2"></i>Vuelven por WhatsApp o email</span></div>
+<svg class="gd" viewBox="0 0 640 210" role="img" aria-label="Columnas apiladas de ocho semanas. Por anuncios: 14, 16, 19, 21, 20, 18, 21, 19. Vuelven: 0, 0, 2, 3, 5, 6, 8, 9."><line x1="30" x2="640" y1="176.0" y2="176.0" class="gr"/><text x="22" y="180.0" text-anchor="end">0</text><line x1="30" x2="640" y1="127.0" y2="127.0" class="gr"/><text x="22" y="131.0" text-anchor="end">10</text><line x1="30" x2="640" y1="78.0" y2="78.0" class="gr"/><text x="22" y="82.0" text-anchor="end">20</text><line x1="30" x2="640" y1="29.0" y2="29.0" class="gr"/><text x="22" y="33.0" text-anchor="end">30</text><g class="col" tabindex="0" data-i="0"><rect x="27" y="10" width="74" height="166" fill="transparent"/><path d="M52 176.0V111.4q0-4 4-4h16q4 0 4 4V176.0z" class="s1"/><text x="64.0" y="99.4" text-anchor="middle" class="tot">14</text><text x="64.0" y="196" text-anchor="middle">Sem. 1</text></g><g class="col" tabindex="0" data-i="1"><rect x="101" y="10" width="74" height="166" fill="transparent"/><path d="M126 176.0V101.6q0-4 4-4h16q4 0 4 4V176.0z" class="s1"/><text x="138.0" y="196" text-anchor="middle">Sem. 2</text></g><g class="col" tabindex="0" data-i="2"><rect x="175" y="10" width="74" height="166" fill="transparent"/><rect x="200" y="82.9" width="24" height="93.1" class="s1"/><path d="M200 80.9V75.1q0-4 4-4h16q4 0 4 4V80.9z" class="s2"/><text x="212.0" y="196" text-anchor="middle">Sem. 3</text></g><g class="col" tabindex="0" data-i="3"><rect x="249" y="10" width="74" height="166" fill="transparent"/><rect x="274" y="73.1" width="24" height="102.9" class="s1"/><path d="M274 71.1V60.4q0-4 4-4h16q4 0 4 4V71.1z" class="s2"/><text x="286.0" y="196" text-anchor="middle">Sem. 4</text></g><g class="col" tabindex="0" data-i="4"><rect x="323" y="10" width="74" height="166" fill="transparent"/><rect x="348" y="78.0" width="24" height="98.0" class="s1"/><path d="M348 76.0V55.5q0-4 4-4h16q4 0 4 4V76.0z" class="s2"/><text x="360.0" y="196" text-anchor="middle">Sem. 5</text></g><g class="col" tabindex="0" data-i="5"><rect x="397" y="10" width="74" height="166" fill="transparent"/><rect x="422" y="87.8" width="24" height="88.2" class="s1"/><path d="M422 85.8V60.4q0-4 4-4h16q4 0 4 4V85.8z" class="s2"/><text x="434.0" y="196" text-anchor="middle">Sem. 6</text></g><g class="col" tabindex="0" data-i="6"><rect x="471" y="10" width="74" height="166" fill="transparent"/><rect x="496" y="73.1" width="24" height="102.9" class="s1"/><path d="M496 71.1V35.9q0-4 4-4h16q4 0 4 4V71.1z" class="s2"/><text x="508.0" y="196" text-anchor="middle">Sem. 7</text></g><g class="col" tabindex="0" data-i="7"><rect x="545" y="10" width="74" height="166" fill="transparent"/><rect x="570" y="82.9" width="24" height="93.1" class="s1"/><path d="M570 80.9V40.8q0-4 4-4h16q4 0 4 4V80.9z" class="s2"/><text x="582.0" y="28.8" text-anchor="middle" class="tot">28</text><text x="582.0" y="196" text-anchor="middle">Sem. 8</text></g></svg>
+<svg class="gm" viewBox="0 0 320 250" role="img" aria-label="Columnas apiladas de ocho semanas. Por anuncios: 14, 16, 19, 21, 20, 18, 21, 19. Vuelven: 0, 0, 2, 3, 5, 6, 8, 9."><line x1="24" x2="320" y1="216.0" y2="216.0" class="gr"/><text x="18" y="220.0" text-anchor="end">0</text><line x1="24" x2="320" y1="152.0" y2="152.0" class="gr"/><text x="18" y="156.0" text-anchor="end">10</text><line x1="24" x2="320" y1="88.0" y2="88.0" class="gr"/><text x="18" y="92.0" text-anchor="end">20</text><line x1="24" x2="320" y1="24.0" y2="24.0" class="gr"/><text x="18" y="28.0" text-anchor="end">30</text><g class="col" tabindex="0" data-i="0"><rect x="26.0" y="6" width="36" height="236" rx="4" fill="transparent"/><path d="M33.0 216.0V130.4q0-4 4-4h14q4 0 4 4V216.0z" class="s1"/><text x="44.0" y="119.4" text-anchor="middle" class="tot">14</text><text x="44.0" y="235" text-anchor="middle">S1</text></g><g class="col" tabindex="0" data-i="1"><rect x="62.5" y="6" width="36" height="236" rx="4" fill="transparent"/><path d="M69.5 216.0V117.6q0-4 4-4h14q4 0 4 4V216.0z" class="s1"/><text x="80.5" y="235" text-anchor="middle">S2</text></g><g class="col" tabindex="0" data-i="2"><rect x="99.0" y="6" width="36" height="236" rx="4" fill="transparent"/><rect x="106.0" y="94.4" width="22" height="121.6" class="s1"/><path d="M106.0 92.4V85.6q0-4 4-4h14q4 0 4 4V92.4z" class="s2"/><text x="117.0" y="235" text-anchor="middle">S3</text></g><g class="col" tabindex="0" data-i="3"><rect x="135.5" y="6" width="36" height="236" rx="4" fill="transparent"/><rect x="142.5" y="81.6" width="22" height="134.4" class="s1"/><path d="M142.5 79.6V66.4q0-4 4-4h14q4 0 4 4V79.6z" class="s2"/><text x="153.5" y="235" text-anchor="middle">S4</text></g><g class="col" tabindex="0" data-i="4"><rect x="172.0" y="6" width="36" height="236" rx="4" fill="transparent"/><rect x="179.0" y="88.0" width="22" height="128.0" class="s1"/><path d="M179.0 86.0V60.0q0-4 4-4h14q4 0 4 4V86.0z" class="s2"/><text x="190.0" y="235" text-anchor="middle">S5</text></g><g class="col" tabindex="0" data-i="5"><rect x="208.5" y="6" width="36" height="236" rx="4" fill="transparent"/><rect x="215.5" y="100.8" width="22" height="115.2" class="s1"/><path d="M215.5 98.8V66.4q0-4 4-4h14q4 0 4 4V98.8z" class="s2"/><text x="226.5" y="235" text-anchor="middle">S6</text></g><g class="col" tabindex="0" data-i="6"><rect x="245.0" y="6" width="36" height="236" rx="4" fill="transparent"/><rect x="252.0" y="81.6" width="22" height="134.4" class="s1"/><path d="M252.0 79.6V34.4q0-4 4-4h14q4 0 4 4V79.6z" class="s2"/><text x="263.0" y="235" text-anchor="middle">S7</text></g><g class="col" tabindex="0" data-i="7"><rect x="281.5" y="6" width="36" height="236" rx="4" fill="transparent"/><rect x="288.5" y="94.4" width="22" height="121.6" class="s1"/><path d="M288.5 92.4V40.8q0-4 4-4h14q4 0 4 4V92.4z" class="s2"/><text x="299.5" y="29.8" text-anchor="middle" class="tot">28</text><text x="299.5" y="235" text-anchor="middle">S8</text></g></svg>
+<p class="lee" id="lee" aria-live="polite">Semana 8: 19 llegan por un anuncio y 9 vuelven.</p>
+</figure>
+</section>
+
+<section class="dos">
+<div><h2>Qué necesitamos de vos</h2><ul>
+<li>Saber qué sistema de reservas usás y tener acceso para conectarlo.</li>
+<li>Acceso a tus cuentas de Instagram, Facebook y anuncios.</li>
+<li>Fotos y videos del restaurante. Si faltan, vemos cómo hacerlos.</li>
+<li>Qué días y turnos te interesa llenar.</li></ul></div>
+<div><h2>Qué no se ve en el panel</h2>
+<p>Quien vio un anuncio y después llamó por teléfono o entró sin reservar no aparece. Tampoco sabemos por esta vía si la mesa finalmente vino: medimos la reserva confirmada.</p></div>
+</section>
+
+<section class="cierre">
+<h2>Lo vemos en 20 minutos</h2>
+<p>Por llamada o en el restaurante. Con tu sistema de reservas y los turnos que querés llenar, te digo cómo lo armaría para Anafe y cuánto habría que invertir para probarlo.</p>
+<p class="firma">Gabriel Uccello, Worker · <a href="https://worker.ar">worker.ar</a></p>
+</section>
+</main>
+<script>
+const ads=document.querySelectorAll('.ad'),d=document.getElementById('d');
+ads.forEach(b=>b.onclick=()=>{ads.forEach(x=>x.setAttribute('aria-pressed',x===b));d.textContent=b.dataset.t});
+const A=[14, 16, 19, 21, 20, 18, 21, 19],V=[0, 0, 2, 3, 5, 6, 8, 9],lee=document.getElementById('lee');
+document.querySelectorAll('.col').forEach(c=>['pointerenter','focus','click'].forEach(e=>c.addEventListener(e,()=>{const i=+c.dataset.i;lee.textContent=`Semana ${i+1}: ${A[i]} llegan por un anuncio y ${V[i]} vuelven.`})));
+</script>
+</body>
+</html>

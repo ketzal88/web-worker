@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Volkom · Opportunity Scan en dos etapas · Worker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEEDE9;--card:#FBFAF7;--ink:#141412;--mute:#6E6C65;--line:rgba(20,20,18,.14);--yellow:#F5C400;--night:#0C0B0A;--cream:#F6F2EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",monospace}
+header{padding:56px 0 20px}
+.logo{width:120px;height:auto;display:block;margin-bottom:40px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.04;letter-spacing:-.025em;font-weight:800;max-width:17ch}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.lead{font-size:20px;max-width:52ch;margin-top:20px;color:#2b2a27}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+nav a{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+nav a:hover{border-color:var(--ink)}
+nav a.hot{background:var(--yellow);border-color:var(--yellow)}
+section{padding:44px 0 8px}
+h2{font-size:28px;letter-spacing:-.015em;line-height:1.15;margin-bottom:18px;font-weight:700}
+h2::before{content:attr(data-n);display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.08em;margin-bottom:8px}
+h3{font-size:19px;margin:30px 0 10px;font-weight:700}
+h3 .mono{font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.06em;margin-right:8px}
+p{margin-bottom:10px;max-width:64ch}
+a{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:12px 0}
+.card.big{background:var(--night);color:var(--cream);border:0;padding:26px}
+.card.big b{color:var(--yellow)}
+.card.big .k{color:#a9a49a}
+.row{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.card.big .row{border-top-color:rgba(246,242,234,.16)}
+.row:first-child{border-top:0}
+.k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.pend{background:var(--yellow);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap;color:var(--mute)}
+.tag.ad{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-top:1px solid var(--line)}
+th{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-top:0}
+td.en{font-weight:600}
+td.n{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+tr.reuse td{color:var(--mute)}
+tr.reuse td.en{font-weight:500}
+ul,ol{padding-left:20px;margin:6px 0 4px}
+li{margin:5px 0}
+ol.q{list-style:none;padding:0;counter-reset:q}
+ol.q li{counter-increment:q;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line);margin:0}
+ol.q li:first-child{border-top:0}
+ol.q li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute)}
+ol.q li b{margin-right:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps span{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);margin-bottom:4px}
+.show{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0A0A0A;height:420px;position:relative}
+.frame iframe{width:200%;height:840px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
+.btn{display:inline-block;margin-top:10px;background:var(--ink);color:var(--cream);text-decoration:none;font-weight:600;padding:12px 18px;border-radius:10px}
+.btn:hover{background:#000}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+.vids figure{margin:0}
+.vids video{width:100%;max-width:300px;aspect-ratio:9/16;background:#0a0a0a;border-radius:10px;display:block;margin:0 auto}
+.vids figcaption{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-top:8px;text-align:center}
+.note{font-size:15px;color:var(--mute);border-left:3px solid var(--yellow);padding:4px 0 4px 14px;margin:14px 0}
+footer{background:var(--night);color:var(--cream);margin-top:56px;padding:40px 0}
+footer .logo{filter:invert(1);width:96px;margin-bottom:14px}
+footer p{color:#a9a49a;font-size:14px;margin:0}
+@media(max-width:760px){.show{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.row{grid-template-columns:1fr;gap:4px}.grid2{grid-template-columns:1fr}body{font-size:16px}th,td{padding:9px 8px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 160" role="img" aria-label="Worker"><path fill="#141412" d="M0 3.1H36.8L63.3 110.6L92.8 3.1H121.2L150.8 110.6L177.3 3.1H214.1L171.8 156.7H132L107 66.1L82.1 156.7H42.2L0 3.1Z M214 79.8C214 34.7 249.7 0 293.7 0C337.7 0 373.3 34.7 373.3 79.8C373.3 125 337.7 159.7 293.7 159.7C249.7 159.7 214 125 214 79.8ZM338.3 79.8C338.3 52.4 318.6 34.2 293.7 34.2C268.7 34.2 249 52.4 249 79.8C249 107.3 268.7 125.5 293.7 125.5C318.6 125.5 338.3 107.3 338.3 79.8Z M442.5 106.2H425.9V156.7H390.8V3.1H452.1C481.2 3.1 504.6 26.6 504.6 55.7C504.6 74.6 493.2 91.7 476.4 100.3L509 156.7H471.3L442.5 106.2H442.5ZM425.9 75.5H452.1C461.7 75.5 469.6 66.9 469.6 55.7C469.6 44.6 461.8 36 452.1 36H425.9V75.5V75.5Z M607.3 156.6L558.3 85.6V156.6H523.2V3.1H558.3V69.7L605.1 3.1H644.9L593.3 77.9L647.1 156.6H607.3V156.6Z M754.4 122.9V156.6H658.1V3.1H753.3V36.8H693.1V62.3H747.8V95.6H693.1V122.8H754.4V122.9Z M823.5 106.2H806.9V156.7H771.9V3.1H833.1C862.2 3.1 885.6 26.6 885.6 55.7C885.6 74.6 874.3 91.7 857.4 100.3L890 156.7H852.4L823.5 106.2H823.5ZM806.9 75.5H833.1C842.8 75.5 850.7 66.9 850.7 55.7C850.7 44.6 842.8 36 833.1 36H806.9V75.5V75.5Z"/></svg>
+<div class="eyebrow">Volkom · AI Sales Command Center · 16 de diciembre de 2026</div>
+<h1>Primero un resultado en su pipeline, <em>después la plataforma</em></h1>
+<p class="lead">El prospecto recibe el Opportunity Scan sobre un pipeline suyo. Cuando haya un Scan con resultado y tu permiso, lo sumamos como caso.</p>
+<nav>
+<a href="#oferta">01 La oferta</a><a href="#roles">02 Quién hace qué</a><a href="#mostrar" class="hot">03 Para mostrar</a><a href="#prueba">04 Prueba de pauta</a><a href="#decisiones">05 Lo que necesitamos de vos</a><a href="#pasos">06 Próximos pasos</a>
+</nav>
+</header>
+
+<section id="oferta">
+<h2 data-n="01 / 06">La oferta en dos etapas</h2>
+
+<h3><span class="mono">ETAPA 1</span>Opportunity Scan, "no charge"</h3>
+<div class="card big">
+<div class="row"><span class="k">Qué recibe</span><span>Los deals de un pipeline que necesitan atención, por qué y el próximo paso de cada uno. <b>Sin migrar el CRM.</b></span></div>
+<div class="row"><span class="k">Para quién</span><span>Dirección comercial de empresas B2B medianas de Estados Unidos, con CRM y equipo activo. <span class="pend">Tamaño a confirmar</span></span></div>
+<div class="row"><span class="k">Condición</span><span>"No charge" para los equipos que califican. Sin precio ni plazos en las piezas.</span></div>
+<div class="row"><span class="k">Primer hito</span><span>La reunión donde se revisa el reporte. Ahí se habla del Command Center.</span></div>
+</div>
+
+<div class="steps">
+<div><span>01</span>Conversación corta</div>
+<div><span>02</span>Autoriza un pipeline</div>
+<div><span>03</span>Recibe el reporte</div>
+<div><span>04</span>Lo revisa con Volkom</div>
+</div>
+
+<div class="scroll"><table>
+<tr><th>Parte</th><th>Objeción que responde</th></tr>
+<tr><td>Un solo pipeline, acceso autorizado</td><td>"No le abro todo el CRM a un proveedor."</td></tr>
+<tr><td>Motivo y próximo paso por deal</td><td>"Los dashboards me dan datos, no qué hacer."</td></tr>
+<tr><td>Revisión con Volkom</td><td>"Otro PDF que nadie lee."</td></tr>
+<tr><td>Sin migración</td><td>"No tengo tiempo para otra implementación."</td></tr>
+</table></div>
+
+<h3><span class="mono">ETAPA 2</span>La misma oferta, con un caso</h3>
+<p><b>Se dispara con:</b> el primer Scan con resultado concreto + tu permiso por escrito (y el del cliente si hay NDA).</p>
+<div class="scroll"><table>
+<tr><th>Pieza</th><th>Etapa 1</th><th>Etapa 2</th></tr>
+<tr><td>Oferta</td><td>Proceso visible, primer paso "no charge"</td><td>Suma qué encontró el Scan y qué hizo el equipo</td></tr>
+<tr><td>Página</td><td>Reporte de ejemplo, datos ficticios</td><td>Bloque del caso, con lo que autorices</td></tr>
+<tr><td>Anuncios</td><td>1 reel, 2 ganchos</td><td>Gancho con el caso contra el ganador</td></tr>
+</table></div>
+</section>
+
+<section id="roles">
+<h2 data-n="02 / 06">Quién hace qué</h2>
+<div class="grid2">
+<div class="card"><b>Worker · marketing</b><ul>
+<li>Reel del Scan (pauta y orgánico)</li>
+<li>Textos de los anuncios</li>
+<li>Campaña de Meta en borrador, revisión con vos y lectura</li>
+<li>Página del Scan lista para volkom.ai</li>
+<li>Reporte del día 7 y del día 14</li>
+</ul></div>
+<div class="card"><b>Volkom · entrega el Scan</b><ul>
+<li>Acceso, análisis, reporte y reunión con el prospecto</li>
+<li>Define quién califica y marca las reuniones calificadas</li>
+<li>Graba las líneas nuevas del reel</li>
+<li>Publica la página y conecta la agenda</li>
+<li>Aprueba piezas y presupuesto antes de activar</li>
+</ul></div>
+</div>
+</section>
+
+<section id="mostrar">
+<h2 data-n="03 / 06">Para mostrar</h2>
+
+<h3><span class="mono">A</span>La página del Scan</h3>
+<div class="show">
+<div class="frame"><iframe src="./landing/" title="Vista previa de la página del Opportunity Scan" loading="lazy" tabindex="-1"></iframe></div>
+<div>
+<ul>
+<li>Pregunta de entrada: qué deals necesitan seguimiento esta semana.</li>
+<li>4 pasos, reporte de ejemplo con datos ficticios y quién califica.</li>
+<li>Agenda al final, todavía sin conectar (marcada como pendiente).</li>
+</ul>
+<a class="btn" href="./landing/" target="_blank" rel="noopener">Abrir la página</a>
+</div>
+</div>
+
+<h3><span class="mono">B</span>Los 5 ganchos</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Frase exacta</th><th>Plano</th><th>Uso</th></tr>
+<tr><td class="n">H1</td><td class="en">"Which deals in your CRM need follow-up this week?"</td><td>A cámara, con la ficha de propuesta sin seguimiento desde el cuadro 0.</td><td><span class="tag ad">Anuncio 1</span> <span class="tag">Orgánico</span></td></tr>
+<tr><td class="n">H2</td><td class="en">"This proposal went out three weeks ago. Since then, nothing."</td><td>Propuesta impresa sobre la mesa; después tu cara.</td><td><span class="tag ad">Anuncio 2</span> <span class="tag">Orgánico</span></td></tr>
+<tr><td class="n">H3</td><td class="en">"Your CRM already knows which deals are slipping. Nobody is asking it."</td><td>Laptop con un CRM genérico; la señalás en "nobody".</td><td><span class="tag">Orgánico</span></td></tr>
+<tr><td class="n">H4</td><td class="en">"Your dashboard shows what happened. Not who to call this week."</td><td>Gráfico genérico, corte a vos en la segunda frase.</td><td><span class="tag">Orgánico</span></td></tr>
+<tr><td class="n">H5</td><td class="en">"Monday, before the pipeline meeting. This is the list I want."</td><td>Entrás con un café y una hoja de 3 renglones.</td><td><span class="tag">Orgánico</span></td></tr>
+</table></div>
+
+<h3><span class="mono">C</span>Guion del reel de pauta (28 a 34 s)</h3>
+<div class="scroll"><table>
+<tr><th>Línea</th><th>Quién</th><th>Texto</th><th>En pantalla</th><th>Qué se ve</th></tr>
+<tr><td class="n">N1</td><td>Mario a cámara</td><td class="en">"Which deals in your CRM need follow-up this week?"</td><td>Deals that need follow-up</td><td>Ficha de propuesta sin seguimiento</td></tr>
+<tr class="reuse"><td class="n">R1</td><td>Mario (V2)</td><td>Frase R1 (ver D)</td><td>Your CRM is full</td><td>Tabla de CRM con filas que se apagan</td></tr>
+<tr><td class="n">N2</td><td>Mario a cámara</td><td class="en">"That's what the Opportunity Scan does. We review one pipeline, with the access you authorize."</td><td>One pipeline. Your access.</td><td>Mario</td></tr>
+<tr class="reuse"><td class="n">R2 a R4</td><td>Mario (V2)</td><td>Frases R2 a R4 (ver D)</td><td>At risk · Cross-sell · Reactivate</td><td>Lista del Scan fila por fila + tomas de la jornada</td></tr>
+<tr><td class="n">N3</td><td>Mario a cámara</td><td class="en">"You get a list: which deals need attention, why, and what to do next."</td><td>Why. And what next.</td><td>Mario</td></tr>
+<tr class="reuse"><td class="n">R5</td><td>Mario (V2)</td><td>Frase R5 (ver D)</td><td>Your CRM stays</td><td>"Opportunity Scan" arriba del CRM</td></tr>
+<tr><td class="n">N4a</td><td>Mario a cámara</td><td class="en">"Want to see this on your own pipeline? Book a short call below."</td><td>Book your Opportunity Scan</td><td>Mario, después placa final fija 2 s</td></tr>
+<tr><td class="n">N4b</td><td>Mario a cámara</td><td class="en">"Comment SALES and I'll send you how the Opportunity Scan works. Follow me so the message reaches you."</td><td>Comment SALES</td><td>Cierre de la versión orgánica, placa final</td></tr>
+</table></div>
+<p class="note">El anuncio 2 es el mismo reel con H2 en lugar de N1. Así la prueba compara ganchos, no videos.</p>
+
+<h3><span class="mono">D</span>Qué se reutiliza y qué hay que grabar</h3>
+<div class="grid2">
+<div class="card"><b>Se reutiliza de la V2 (8,62 s)</b>
+<div class="scroll" style="margin-top:8px"><table>
+<tr><th>#</th><th>Frase</th><th>Segundos</th></tr>
+<tr><td class="n">R1</td><td>"Your CRM is full of data."</td><td class="n">0.00 a 1.98</td></tr>
+<tr><td class="n">R2</td><td>"identify opportunities at risk,"</td><td class="n">24.38 a 26.28</td></tr>
+<tr><td class="n">R3</td><td>"uncover cross-selling potential,"</td><td class="n">26.72 a 28.44</td></tr>
+<tr><td class="n">R4</td><td>"reactivate dormant accounts,"</td><td class="n">29.00 a 30.52</td></tr>
+<tr><td class="n">R5</td><td>"We don't replace your CRM."</td><td class="n">41.86 a 43.36</td></tr>
+</table></div>
+<p style="margin-top:10px;font-size:15px">Solo si confirmás que es tu voz grabada.</p>
+</div>
+<div class="card"><b>Para grabar: 15 minutos con el teléfono</b>
+<ol>
+<li>H1 a H5, 3 tomas cada uno.</li>
+<li>N2, N3 y "No migration. Your CRM stays where it is.", 3 tomas.</li>
+<li>N4a y N4b, 3 tomas cada uno.</li>
+<li>Si la V2 no es tu voz: R1 a R5, 2 tomas cada una.</li>
+<li>30 s de silencio de la sala.</li>
+<li>Tomas sin audio: propuesta impresa, manos en la laptop, vos mirando el teléfono.</li>
+</ol>
+<p style="margin-top:10px;font-size:15px">Teléfono vertical a la altura de los ojos, luz de frente, sala sin eco.</p>
+</div>
+</div>
+
+<h3><span class="mono">E</span>Los dos reels actuales</h3>
+<div class="vids">
+<figure><video controls playsinline preload="metadata" src="../volkom-command-center/volkom-command-center-v1.mp4"></video><figcaption>V1 · 44 s</figcaption></figure>
+<figure><video controls playsinline preload="metadata" src="../volkom-command-center/volkom-command-center-v2.mp4"></video><figcaption>V2 · 53 s · de acá salen R1 a R5</figcaption></figure>
+</div>
+</section>
+
+<section id="prueba">
+<h2 data-n="04 / 06">Prueba de pauta</h2>
+<div class="card">
+<div class="row"><span class="k">Pieza</span><span>1 reel en 2 anuncios. Solo cambia el gancho.</span></div>
+<div class="row"><span class="k">Inversión</span><span>USD 250 en 14 días.</span></div>
+<div class="row"><span class="k">Destino</span><span>Página del Scan con agenda.</span></div>
+<div class="row"><span class="k">Medimos</span><span>Hook rate (quién sigue mirando después del gancho) y visitas a la página. Reuniones agendadas y calificadas, por anuncio.</span></div>
+<div class="row"><span class="k">Lectura</span><span>Sin conclusiones antes del día 7. Día 7: ganchos. Día 14: reporte completo.</span></div>
+</div>
+</section>
+
+<section id="decisiones">
+<h2 data-n="05 / 06">Lo que necesitamos de vos</h2>
+<ol class="q">
+<li><b>"No charge" en las piezas.</b>¿Lo podemos decir en el reel, la página y los anuncios?</li>
+<li><b>Acceso a los datos.</b>Tipo de acceso (por ejemplo, solo lectura), dónde se procesan y qué pasa con ellos al terminar.</li>
+<li><b>CRMs.</b>Con cuáles funciona hoy el Scan.</li>
+<li><b>Quién califica.</b>Tamaño de empresa, tamaño del equipo comercial u otro criterio.</li>
+<li><b>Regiones.</b>a) Todo Estados Unidos menos California, Oregon y Washington, o b) las 12 ciudades del plan original. Recomendamos la a.</li>
+<li><b>Casos.</b>Si hay algún Scan o proyecto de ventas para citar más adelante, y con qué permiso.</li>
+<li><b>Agenda y página.</b>Link de agenda del Scan (distinto al de automatización) y quién publica la página en volkom.ai.</li>
+<li><b>Voz grabada.</b>Confirmás que el audio de los reels actuales es tu voz grabada.</li>
+</ol>
+</section>
+
+<section id="pasos">
+<h2 data-n="06 / 06">Próximos pasos</h2>
+<ol class="q">
+<li><b>Vos:</b> respondés los 8 puntos.</li>
+<li><b>Worker:</b> ajusta la página con tus respuestas.</li>
+<li><b>Vos:</b> grabás las líneas y publican la página con la agenda.</li>
+<li><b>Worker:</b> edita el reel y te muestra la campaña en borrador antes de activar.</li>
+</ol>
+</section>
+</div>
+
+<footer>
+<div class="wrap">
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 160" aria-hidden="true"><path fill="#141412" d="M0 3.1H36.8L63.3 110.6L92.8 3.1H121.2L150.8 110.6L177.3 3.1H214.1L171.8 156.7H132L107 66.1L82.1 156.7H42.2L0 3.1Z M214 79.8C214 34.7 249.7 0 293.7 0C337.7 0 373.3 34.7 373.3 79.8C373.3 125 337.7 159.7 293.7 159.7C249.7 159.7 214 125 214 79.8ZM338.3 79.8C338.3 52.4 318.6 34.2 293.7 34.2C268.7 34.2 249 52.4 249 79.8C249 107.3 268.7 125.5 293.7 125.5C318.6 125.5 338.3 107.3 338.3 79.8Z M442.5 106.2H425.9V156.7H390.8V3.1H452.1C481.2 3.1 504.6 26.6 504.6 55.7C504.6 74.6 493.2 91.7 476.4 100.3L509 156.7H471.3L442.5 106.2H442.5ZM425.9 75.5H452.1C461.7 75.5 469.6 66.9 469.6 55.7C469.6 44.6 461.8 36 452.1 36H425.9V75.5V75.5Z M607.3 156.6L558.3 85.6V156.6H523.2V3.1H558.3V69.7L605.1 3.1H644.9L593.3 77.9L647.1 156.6H607.3V156.6Z M754.4 122.9V156.6H658.1V3.1H753.3V36.8H693.1V62.3H747.8V95.6H693.1V122.8H754.4V122.9Z M823.5 106.2H806.9V156.7H771.9V3.1H833.1C862.2 3.1 885.6 26.6 885.6 55.7C885.6 74.6 874.3 91.7 857.4 100.3L890 156.7H852.4L823.5 106.2H823.5ZM806.9 75.5H833.1C842.8 75.5 850.7 66.9 850.7 55.7C850.7 44.6 842.8 36 833.1 36H806.9V75.5V75.5Z"/></svg>
+<p>Propuesta para Volkom · Worker · 16 de diciembre de 2026</p>
+</div>
+</footer>
+</body>
+</html>

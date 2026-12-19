@@ -843,6 +843,7 @@ function sitemap(lang) {
     for (const s of SERVICIOS) { const pr = svcPair(s.slug, null).pairs; urls.push({ loc: abs(lang, `/${s.slug}/`), lastmod: SERVICIOS_LASTMOD, alt: pr ? alt(pr) : '' }); }
     urls.push({ loc: abs(lang, '/casos/'), lastmod: SERVICIOS_LASTMOD, alt: '' });
     for (const c of CASOS) urls.push({ loc: abs(lang, `/casos/${c.k}/`), lastmod: SERVICIOS_LASTMOD, alt: '' });
+    urls.push({ loc: abs(lang, '/marketing-b2b/'), lastmod: '2026-12-19', alt: '' });
   } else {
     for (const s of SERVICES_EN) { const pr = svcPair(null, s.slug).pairs; urls.push({ loc: abs(lang, `/${s.slug}/`), lastmod: SERVICES_EN_LASTMOD, alt: pr ? alt(pr) : '' }); }
   }

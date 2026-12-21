@@ -98,8 +98,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>
 const NC = '<span class="pend">No charge.</span>';
-const CIERRE_A = 'We\'ll run the first scan on your own data. ' + NC + ' Link below.';
-const CIERRE_A3 = 'We\'ll run the first scan on your data. ' + NC + ' Link below.';
+const CIERRE_A = 'Send us an export of your CRM. We\'ll run the first scan on it. ' + NC + ' Link below.';
+const CIERRE_A3 = 'Send us an export of your CRM. We\'ll run the first scan on it. ' + NC + ' Link below.';
 const CIERRE_B = 'Comment <span class="hl">SALES</span> and I\'ll send you how it works.';
 
 const GANCHOS = [
@@ -132,7 +132,7 @@ PIEZAS.push({id:'G1', nombre:'Guion 1 · You pay for AI', desc:'Pauta. Gancho U1
   {t:'Proposals that went out and nobody followed up.'},
   {t:'That\'s not a sales problem.'},
   {t:'It\'s information you already have, and nobody is reading it.'},
-  {t:'We connect AI to your CRM and your email, and every week it tells your team who to call, and why.'},
+  {t:'We connect AI to your CRM and your email, and it tells your team who to call, and why.'},
   {m:'Cierre A · pauta'},{t:CIERRE_A},
   {m:'Cierre B · orgánico'},{t:CIERRE_B}
 ]});
@@ -144,7 +144,7 @@ PIEZAS.push({id:'G2', nombre:'Guion 2 · A real case', desc:'Orgánico, serie. G
   {t:'It\'s a B2B training company.'},{t:'Thousands of contacts.'},{t:'Years of proposals.'},
   {t:'Emails that never made it into the CRM.'},
   {t:'Nobody on their team had time to read all that.'},
-  {t:'So that\'s what our agents are doing now.'},
+  {t:'So we built a layer on top of their CRM that reads it for them.'},
   {t:'Here\'s what we\'re looking for:'},
   {t:'clients nobody called back,'},{t:'deals they lost and could win again,'},
   {t:'and things clients asked for that they never sold them.'},
@@ -160,7 +160,7 @@ PIEZAS.push({id:'G3', nombre:'Guion 3 · One more salesperson', desc:'Orgánico.
   {t:'More people doesn\'t mean more sales when nobody knows which accounts to work this week.'},
   {t:'The answer is usually already in your company:'},
   {t:'old clients, lost deals, proposals in someone\'s inbox.'},
-  {t:'We built agents that read all of it and hand your team a short list every Monday:'},
+  {t:'We built AI that reads all of it and hands your team a short list:'},
   {t:'who, why, and what to say.'},
   {m:'Cierre A · pauta'},{t:CIERRE_A3},
   {m:'Cierre B · orgánico'},{t:CIERRE_B}
@@ -189,7 +189,7 @@ GANCHOS.forEach(([id,txt,nota])=>{
 grupos.push(['Cierres (3 tomas cada uno)', PIEZAS.length]);
 PIEZAS.push({id:'CA', nombre:'Cierre A · pauta', desc:'"No charge" solo si Mario lo confirma.', tag:'Pendiente', b:[
   {m:'Cierre A · pauta'},{t:CIERRE_A},
-  {n:'Sin confirmar: "We\'ll run the first scan on your own data. Link below."'}
+  {n:'Sin confirmar: "Send us an export of your CRM. We\'ll run the first scan on it. Link below."'}
 ]});
 PIEZAS.push({id:'CB', nombre:'Cierre B · orgánico', desc:'Comentar SALES.', b:[
   {m:'Cierre B · orgánico'},{t:CIERRE_B}

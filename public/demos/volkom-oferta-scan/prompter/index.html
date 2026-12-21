@@ -195,6 +195,24 @@ PIEZAS.push({id:'CB', nombre:'Cierre B · orgánico', desc:'Comentar SALES.', b:
   {m:'Cierre B · orgánico'},{t:CIERRE_B}
 ]});
 
+// Orden de grabación por prioridad (2 h). Si se corta, lo de arriba ya sirve.
+PIEZAS.unshift({id:'SALA', nombre:'Sonido de sala · 30 s', desc:'Primero, mientras se arma. Cámara grabando, todos en silencio.', b:[
+  {m:'Sonido de sala'},{n:'30 segundos sin hablar ni moverse. Sirve para limpiar el audio.'}
+]});
+const ORDEN = [
+  ['0 · Preparación (5 min)', ['SALA']],
+  ['1 · Pauta (30 min) · con esto ya sale la prueba de anuncios', ['G1','U1','U2','CA','CB']],
+  ['2 · Serie del caso (20 min)', ['G2']],
+  ['3 · Preguntas en voz alta (20 min)', ['G4']],
+  ['4 · One more salesperson (15 min)', ['G3']],
+  ['5 · Ganchos sueltos (20 min, 3 tomas cada uno, en este orden)', ['U3','U11','U6','U8','U10','U12','U4','U7','U13','U5','U9']]
+];
+{
+  const byId = Object.fromEntries(PIEZAS.map(x=>[x.id,x]));
+  PIEZAS.length = 0; grupos.length = 0;
+  ORDEN.forEach(([t,ids])=>{ grupos.push([t,PIEZAS.length]); ids.forEach(i=>PIEZAS.push(byId[i])); });
+}
+
 // ---------- Lista ----------
 const $ = s=>document.querySelector(s);
 const items = $('#items');

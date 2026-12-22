@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Propuesta para Cabaña Las Lilas · Worker</title>
+<meta name="description" content="Anuncios conectados a Cover para sumar público de Buenos Aires, y WhatsApp e email para que vuelvan.">
+<meta name="theme-color" content="#EEEDE9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://worker.ar/demos/las-lilas/">
+<meta property="og:title" content="Propuesta para Cabaña Las Lilas">
+<meta property="og:description" content="Más reservas de gente de Buenos Aires, y que vuelvan.">
+<meta property="og:image" content="https://worker.ar/demos/marketing-para-restos/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#EEEDE9;--ink:#141412;--muted:#5F5D57;--card:#FBFAF7;--yellow:#F5C400;--line:#CFCCC3}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.5 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:860px;margin:0 auto;padding:28px 20px 48px}
+.logo{height:20px;width:auto;display:block}
+h1{font-size:clamp(34px,7.4vw,58px);line-height:1.03;letter-spacing:-.035em;font-weight:700;margin:44px 0 16px;max-width:15em;text-wrap:balance}
+.intro{font-size:19px;max-width:35em}
+h2{font-size:25px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+section{margin-top:44px}
+.pasos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pasos li{border-top:3px solid var(--ink);padding-top:12px}
+.pasos b{display:block;font-size:18px;margin-bottom:4px}
+.pasos p,.dos p,.dos li{color:var(--muted);font-size:16px}
+.panel{background:var(--ink);color:#F6F2EA;border-radius:14px;padding:24px}
+.panel h2{margin-bottom:4px}
+.panel .nota{color:#B9B4A8;font-size:15px;margin-bottom:18px}
+.ad{display:grid;grid-template-columns:12.5em 1fr 2.4em;gap:14px;align-items:center;width:100%;min-height:48px;padding:8px 12px;background:none;border:0;border-radius:8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ad:hover{background:#22211E}
+.ad[aria-pressed=true]{background:#2E2C27}
+.ad:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.barra{height:14px;background:#3A3832;border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:#9C978B;border-radius:3px}
+.ad[aria-pressed=true] .barra i{background:var(--yellow)}
+.ad .n{font-weight:700;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.detalle{border-top:1px solid #3A3832;margin-top:14px;padding:16px 12px 0;min-height:78px}
+h3{font-size:16px;line-height:1.3;margin-bottom:10px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;height:340px;margin-bottom:14px;font-size:14px;line-height:1.35;display:flex;flex-direction:column}
+.mk.pad{padding:16px;gap:12px}.mk strong{font-size:16px}
+.cab{display:flex;gap:8px;align-items:center;padding:8px 10px;font-weight:600}.cab i{width:26px;height:26px;border-radius:50%;background:var(--ink)}.cab small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pie{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:none}.ej+.pie{margin:-10px 0 24px}.mk .plato{aspect-ratio:1;flex:none}
+.plato{display:block;width:100%;flex:1;min-height:0;object-fit:cover;background:#3B2A20}
+.cta{display:flex;justify-content:space-between;padding:9px 12px;font-weight:600}
+.fila{display:flex;gap:8px;white-space:nowrap}.fila span{flex:1;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.horas span{border:1px solid var(--line);border-radius:6px;padding:4px 0}.horas .on{background:var(--yellow);border-color:var(--yellow);font-weight:700}
+.boton{background:var(--ink);color:#F6F2EA;border-radius:6px;text-align:center;padding:8px;font-weight:600;margin-top:auto}
+.ok{display:flex;gap:10px;align-items:center}.ok svg{width:26px;flex:none}
+dl{margin:0}dt{color:var(--muted);font-size:13px}dd{margin:0 0 7px;font-weight:600}.marca{background:var(--yellow);display:inline-block;padding:2px 7px;border-radius:4px}
+.ej{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+.ej>div{display:flex;flex-direction:column}
+.cap{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.graf{margin:0;background:var(--ink);color:#F6F2EA;border-radius:14px;padding:24px}.graf h3{font-size:20px;margin-bottom:4px}.graf .nota{color:#B9B4A8;font-size:15px;max-width:none}
+.ley{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 8px;font-size:15px}.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.k1{background:#B88D00}.k2{background:#3987e5}.s1{fill:#B88D00}.s2{fill:#3987e5}
+.graf svg{display:block;width:100%;height:auto}.graf text{fill:#B9B4A8;font-size:13px}.graf .tot{fill:#F6F2EA;font-weight:700;font-size:15px}.gr{stroke:#33312C}
+.col{outline:none}.col:hover rect:first-child,.col:focus rect:first-child{fill:#ffffff14}
+.lee{font-size:15px;margin-top:8px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.dos ul{padding-left:1.1em}
+.dos li+li{margin-top:6px}
+.ademas{border-top:3px solid var(--ink);padding-top:16px}
+.ademas>p{max-width:40em}
+.cierre{border-top:3px solid var(--yellow);padding-top:18px}
+.cierre p{max-width:36em}
+.firma{margin-top:14px;font-weight:600}
+@media(max-width:640px){
+ .pasos,.dos{grid-template-columns:1fr}
+ .dos{gap:32px}.ej{grid-template-columns:1fr}.mk{height:auto}.mk.pad{min-height:230px}.graf{padding:20px 12px}.graf text{font-size:19px}.graf .tot{font-size:22px}.col:nth-of-type(even) text:last-child{display:none}
+ .panel{padding:20px 12px}.panel h2,.panel .nota{padding:0 8px}
+ .ad{grid-template-columns:1fr 2.4em;gap:4px 12px;padding:10px 8px}
+ .ad .barra{grid-row:2;grid-column:1}.ad .n{grid-row:1/3;grid-column:2}
+ .detalle{padding:16px 8px 0;min-height:126px}
+}
+.mk .plato{height:auto}.gm{display:none!important}.col{cursor:pointer}.firma a{color:inherit;text-underline-offset:3px}html{-webkit-text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:640px){
+ .gd{display:none!important}.gm{display:block!important}.graf text{font-size:12px}.graf .tot{font-size:14px}.col:nth-of-type(even) text:last-child{display:inline}
+ main{padding:calc(20px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}h1{font-size:clamp(31px,9.2vw,40px);margin-top:32px}.intro{font-size:18px}section{margin-top:40px}
+ .pasos{gap:32px}.mk.pad{min-height:0}.mk .boton{padding:12px;margin-top:4px}.horas span{padding:9px 0}.fila span{padding:9px 10px}.mk,.pasos b{font-size:16px}.pasos b{font-size:19px}.cab small,dt,.pie{font-size:14px}.ej{gap:32px}.ej+.pie{margin:-8px 0 28px}.graf{padding:20px 14px}.lee{min-height:3em}
+}
+.para{margin-top:40px;color:var(--muted);font-size:15px;font-weight:600}.para+h1{margin-top:10px}
+.txt{max-width:40em;margin-bottom:16px}
+.datos{list-style:none;padding:0;max-width:44em}.datos li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:8.5em 1fr;gap:12px}.datos b{font-size:15px}.datos span{color:var(--muted);font-size:16px}
+.dos.chico{margin-top:24px}.dos.chico h3{font-size:18px}
+.aviso{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:10px;padding:18px 20px}.aviso h3{font-size:18px}.aviso p,.aviso li{color:var(--muted);font-size:16px}.aviso ul{padding-left:1.1em;margin-top:8px}.aviso li+li{margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.nums div{background:var(--ink);color:#F6F2EA;border-radius:12px;padding:16px}.nums span{display:block;color:#B9B4A8;font-size:14px}.nums b{display:block;font-size:28px;letter-spacing:-.02em;margin:4px 0}.nums small{color:#B9B4A8;font-size:13px}
+.etapas{list-style:none;padding:0}.etapas li{display:grid;grid-template-columns:9em 1fr;gap:14px;border-top:1px solid var(--line);padding:12px 0}.etapas span{color:var(--muted)}
+@media(max-width:640px){.datos,.nums{grid-template-columns:1fr}.datos li,.etapas li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<main>
+<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 160" role="img" aria-label="Worker"><title>Worker</title><path fill="#141412" d="M0 3.1H36.8L63.3 110.6L92.8 3.1H121.2L150.8 110.6L177.3 3.1H214.1L171.8 156.7H132L107 66.1L82.1 156.7H42.2L0 3.1Z M214 79.8C214 34.7 249.7 0 293.7 0C337.7 0 373.3 34.7 373.3 79.8C373.3 125 337.7 159.7 293.7 159.7C249.7 159.7 214 125 214 79.8ZM338.3 79.8C338.3 52.4 318.6 34.2 293.7 34.2C268.7 34.2 249 52.4 249 79.8C249 107.3 268.7 125.5 293.7 125.5C318.6 125.5 338.3 107.3 338.3 79.8Z M442.5 106.2H425.9V156.7H390.8V3.1H452.1C481.2 3.1 504.6 26.6 504.6 55.7C504.6 74.6 493.2 91.7 476.4 100.3L509 156.7H471.3L442.5 106.2H442.5ZM425.9 75.5H452.1C461.7 75.5 469.6 66.9 469.6 55.7C469.6 44.6 461.8 36 452.1 36H425.9V75.5V75.5Z M607.3 156.6L558.3 85.6V156.6H523.2V3.1H558.3V69.7L605.1 3.1H644.9L593.3 77.9L647.1 156.6H607.3V156.6Z M754.4 122.9V156.6H658.1V3.1H753.3V36.8H693.1V62.3H747.8V95.6H693.1V122.8H754.4V122.9Z M823.5 106.2H806.9V156.7H771.9V3.1H833.1C862.2 3.1 885.6 26.6 885.6 55.7C885.6 74.6 874.3 91.7 857.4 100.3L890 156.7H852.4L823.5 106.2H823.5ZM806.9 75.5H833.1C842.8 75.5 850.7 66.9 850.7 55.7C850.7 44.6 842.8 36 833.1 36H806.9V75.5V75.5Z"/></svg>
+<p class="para">Propuesta para Cabaña Las Lilas · Argentina · diciembre 2026</p>
+<h1>Más reservas de gente de Buenos Aires, y que vuelvan</h1>
+<p class="intro">Hoy Las Lilas trabaja de forma orgánica: las reservas llegan por Cover y por WhatsApp, sin inversión en publicidad. La mayor parte del salón son turistas y el público local es mayormente ABC1. La propuesta es sumar al público de toda la ciudad con anuncios conectados a Cover, y trabajar WhatsApp y email para que quien vino vuelva a reservar.</p>
+
+<section>
+<h2>Lo que hablamos</h2>
+<ul class="datos">
+<li><b>Reservas</b><span>Cover y WhatsApp, sin pauta paga.</span></li>
+<li><b>Público</b><span>Cerca del 80% turistas, por los locales del grupo en Brasil, Chile y España. El local, ABC1, con alianzas bancarias recientes para llegar a un público más amplio.</span></li>
+<li><b>Ticket promedio</b><span>Entre 130 y 150.</span></li>
+<li><b>Alcance</b><span>Se empieza por Argentina. Brasil, Chile y España quedan para una segunda etapa.</span></li>
+<li><b>Contenido</b><span>Hay material propio. Sin canje con influencers.</span></li>
+<li><b>WhatsApp</b><span>Las campañas anteriores saturaron la línea. Se incluye con otra forma de uso (más abajo).</span></li>
+</ul>
+</section>
+
+<section>
+<h2>1. Generar reservas</h2>
+<p class="txt">Entre el 80% y el 90% de la inversión va a anuncios en Instagram y Facebook para gente que todavía no conoce Las Lilas o no fue nunca, con videos e imágenes que llevan directo a la página de reservas. El resto va a remarketing: personas que ya vieron los anuncios o entraron a la página y no reservaron.</p>
+<ol class="pasos">
+<li><div class="mk"><div class="cab"><span>Presencia<small>Publicidad</small></span></div><img class="plato" src="/demos/marketing-para-restos/anuncio.webp" width="900" height="900" alt="Anuncio de Presencia: anolinis de hinojo asado en un plato blanco"><div class="cta">Reservar <span>›</span></div></div><b>Ve el anuncio</b><p>Se muestra a gente de toda la ciudad que puede ir al restaurante, no solo al segmento de siempre.</p></li>
+<li><div class="mk pad"><strong>Elija su mesa</strong><div class="fila"><span>Jueves</span><span>2 personas</span></div><div class="horas"><span>20:00</span><span class="on">20:30</span><span>21:00</span><span>21:30</span><span>22:00</span><span>22:30</span></div><div class="boton">Confirmar reserva</div></div><b>Reserva en Cover</b><p>El botón lleva a la misma página de reservas que usan hoy. No cambia nada para el salón.</p></li>
+<li><div class="mk pad"><div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F5C400"/><path d="M6.5 12.5l3.6 3.6 7.4-8" stroke="#141412" stroke-width="2.4" fill="none"/></svg><strong>Reserva confirmada</strong></div><dl><dt>Cuándo</dt><dd>Jueves, 20:30</dd><dt>Mesa</dt><dd>2 personas</dd><dt>Vino por</dt><dd class="marca">ADS</dd></dl></div><b>La reserva vuelve a Meta</b><p>Cada reserva queda asociada al anuncio que la trajo. Con eso se decide dónde poner más inversión.</p></li>
+</ol>
+<p class="pie">El anuncio es real: es de Presencia, un restaurante de Recoleta que trabaja con Worker. La reserva es un ejemplo.</p>
+<div class="dos chico">
+<div><h3>A quién le hablamos</h3><ul>
+<li>Gente que vive o trabaja en Buenos Aires, más allá del ABC1: el público que hoy no está llegando.</li>
+<li>Clientes de los bancos con los que tienen alianza, con el beneficio en el anuncio.</li>
+<li>Turistas que ya están en Buenos Aires, como segundo público, sin pauta afuera del país.</li></ul></div>
+<div><h3>Con qué contenido</h3><ul>
+<li>Primero, el material propio que ya tienen.</li>
+<li>Si hace falta, un creador de contenido elegido caso por caso, siempre con aprobación de la dirección antes de contratarlo.</li>
+<li>Sin canje con influencers.</li></ul></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Así se lee un mes</h2>
+<p class="nota">Reservas por anuncio. Los números son inventados, para mostrar cómo se decide: tres anuncios con la misma inversión.<span class="toca"> Al tocar cada uno se ve qué haríamos.</span></p>
+<button class="ad" aria-pressed="true" data-t="Es el que más mesas trae con la misma plata. Le pasamos inversión de a poco y probamos otro corte con el mismo formato."><span>El corte de la casa</span><span class="barra"><i style="width:100%"></i></span><span class="n">40</span></button>
+<button class="ad" aria-pressed="false" data-t="Trae reservas, pero menos. Lo dejamos activo y probamos otra imagen y otro texto antes de decidir."><span>El salón de noche</span><span class="barra"><i style="width:55%"></i></span><span class="n">22</span></button>
+<button class="ad" aria-pressed="false" data-t="Puede juntar muchos likes y aun así traer pocas mesas. Lo pausamos y esa inversión pasa al que funciona."><span>Beneficio bancario</span><span class="barra"><i style="width:20%"></i></span><span class="n">8</span></button>
+<p class="detalle" id="d" aria-live="polite">Es el que más mesas trae con la misma plata. Le pasamos inversión de a poco y probamos otro corte con el mismo formato.</p>
+</section>
+
+<section class="ademas">
+<h2>2. Hacer que vuelvan</h2>
+<p>Con las personas que ya reservaron trabajamos WhatsApp y email desde las funciones de marketing que trae Cover, que hoy no se usan. Hay dos tipos de envío:</p>
+<div class="dos chico">
+<div><h3>Automáticos</h3><ul>
+<li>Recordatorio a quien no vuelve hace un tiempo.</li>
+<li>Fechas especiales: cumpleaños, aniversarios, fechas del calendario.</li>
+<li>Agradecimiento después de la visita.</li></ul></div>
+<div><h3>Puntuales</h3><ul>
+<li>Eventos, menús de temporada y avisos del restaurante.</li>
+<li>Beneficios bancarios vigentes.</li></ul></div>
+</div>
+<div class="ej">
+<div><h3>WhatsApp: "Hace mucho que no vienen"</h3><img class="cap" src="/demos/marketing-para-restos/whatsapp.webp" width="1086" height="1088" loading="lazy" alt="Mensaje de WhatsApp de Presencia con botón para reservar mesa"></div>
+<div><h3>Email: menú degustación de primavera</h3><img class="cap" src="/demos/marketing-para-restos/email.webp" width="618" height="1022" loading="lazy" alt="Email de Presencia sobre el menú degustación de primavera, con botón para reservar"></div>
+</div>
+<p class="pie">Capturas reales del sistema de reservas de Presencia: una plantilla de WhatsApp y un email enviado en noviembre.</p>
+<div class="aviso"><h3>WhatsApp sin saturar la línea</h3>
+<p>Lo que pasó antes es lo habitual cuando se manda a toda la base y las respuestas caen en el mismo número que atiende el salón. Lo armamos distinto:</p><ul>
+<li>Solo a personas que reservaron, segmentadas por cuándo vinieron.</li>
+<li>Pocos envíos por persona al mes, con tope fijo.</li>
+<li>Cada mensaje tiene un botón que lleva a reservar en Cover, para que la respuesta no sea una conversación con el salón.</li>
+<li>Se prueba con un grupo chico antes de mandar al resto.</li></ul></div>
+</section>
+
+<section>
+<h2>Inversión y estimación para Argentina</h2>
+<div class="nums">
+<div><span>Pauta en Meta</span><b>USD 1.000</b><small>por mes, se paga directo a Meta</small></div>
+<div><span>Costo por reserva estimado</span><b>USD 8 a 10</b><small>meta para el primer mes</small></div>
+<div><span>Reservas estimadas</span><b>100 a 125</b><small>por mes, con esa pauta</small></div>
+</div>
+<p class="txt">Con un ticket promedio de 130 a 150, si cada reserva deja al menos un ticket, son entre 13.000 y 18.750 por mes en ventas sobre USD 1.000 de pauta. Es una estimación para decidir si conviene probar, no un resultado garantizado: el primer mes Meta aprende a quién mostrarle los anuncios, y a partir del segundo se ajusta con las reservas reales.</p>
+<p class="txt">Los honorarios de Worker van en la propuesta económica adjunta.</p>
+</section>
+
+<section>
+<h2>Cómo arrancamos</h2>
+<ol class="etapas">
+<li><b>Semanas 1 y 2</b><span>Accesos, conexión de Cover con Meta, primeras piezas con el material propio y plantillas de WhatsApp y email.</span></li>
+<li><b>Mes 1</b><span>Anuncios activos en Buenos Aires y primeros envíos automáticos. Reporte con reservas por anuncio.</span></li>
+<li><b>Meses 2 y 3</b><span>Más inversión en lo que trae reservas, envíos puntuales y, si hace falta, el creador de contenido.</span></li>
+<li><b>Después</b><span>Con los resultados de Argentina, evaluar Brasil, Chile y España.</span></li>
+</ol>
+</section>
+
+<section class="dos">
+<div><h2>Qué necesitamos</h2><ul>
+<li>Acceso a Cover y a sus funciones de marketing.</li>
+<li>Acceso a Instagram, Facebook y la cuenta publicitaria.</li>
+<li>El material de fotos y video que ya tienen.</li>
+<li>Qué días y turnos interesa llenar, y los beneficios bancarios vigentes.</li></ul></div>
+<div><h2>Qué no se mide</h2>
+<p>Quien vio un anuncio y después llamó, escribió por WhatsApp o entró sin reservar no queda asociado al anuncio. Tampoco sabemos por esta vía si la mesa finalmente vino: medimos la reserva confirmada.</p></div>
+</section>
+
+<section class="cierre">
+<h2>Siguiente paso</h2>
+<p>Con el OK de la dirección, coordinamos accesos y en dos semanas están los primeros anuncios activos.</p>
+<p class="firma">Gabriel Uccello, Worker · <a href="https://worker.ar">worker.ar</a></p>
+</section>
+</main>
+<script>
+const ads=document.querySelectorAll('.ad'),d=document.getElementById('d');
+ads.forEach(b=>b.onclick=()=>{ads.forEach(x=>x.setAttribute('aria-pressed',x===b));d.textContent=b.dataset.t});
+</script>
+</body>
+</html>

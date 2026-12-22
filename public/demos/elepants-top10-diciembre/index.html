@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los 10 anuncios que más venden en diciembre | Elepants</title>
+<!-- Design system: Clientes/ecommerce/elepants/design/DESIGN.md (paleta: negro, off-white, crudo, malbec, magenta; tipografía display Area Normal con fallback Inter Tight, texto Lexend). Estructura y comportamiento: deliverables de FQP 2026-12-11-anuncios-activos-meta. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE catálogo de lo que más vende: cada pieza grande, sus textos y números al lado
+   COLOUR blanco y off-white, tinta negra, malbec en el encabezado, magenta como acento
+   TYPE Inter Tight (reemplaza Area Normal) en títulos y cifras, Lexend en texto, bordes rectos
+   LAYOUT laptop: pieza a la izquierda 42%, datos a la derecha; celular: apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--panel:light-dark(#f2f1ef,#151515);--ink:light-dark(#161616,#f2f1ef);--mute:light-dark(#6b6b6b,#cecece);--line:light-dark(#d6d6d6,#282828);--accent:light-dark(#c8007a,#ff1fa1);--mag:#ff1fa1;--malbec:#44080b;--chip:light-dark(#eae4d8,#282828);--ok:light-dark(#1f7a55,#4bb98c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Lexend",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--malbec);color:var(--mag)}
+header{padding-block:40px 28px}
+h1,h3,.kpis b,.rank b{font-family:"Inter Tight","Area Normal",Arial,sans-serif}
+h1{font-size:clamp(32px,5.5vw,56px);line-height:1;letter-spacing:-.05em;margin:0 0 12px;font-weight:600;color:var(--mag)}
+.lead{color:#eae4d8;margin:0;max-width:64ch;font-size:15px}
+.bar{padding-block:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{font:inherit;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:9px 16px;border-radius:0;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding-block:28px 8px}
+.card{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:20px}
+.m{align-self:start;position:sticky;top:16px}
+.single img,.single video,.slide img{display:block;width:100%;height:auto;border-radius:4px;background:var(--chip)}
+.single video{max-height:78vh;object-fit:contain;background:#000}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:thin;border-radius:4px;align-items:flex-start}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.slide.prod img{aspect-ratio:1/1;object-fit:cover}
+.pn{display:flex;justify-content:space-between;gap:8px;padding:8px 2px 0;font-size:13px}.pn span{font-weight:600}
+.n{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 8px;border-radius:0}
+.nav{position:absolute;top:40%;transform:translateY(-50%);width:40px;height:40px;border-radius:0;border:0;background:rgba(255,255,255,.92);color:#161616;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.prev{left:8px}.next{right:8px}
+.rank b{display:inline-block;background:var(--mag);color:#000;font-size:15px;font-weight:800;padding:2px 10px;letter-spacing:-.02em}
+h3{margin:8px 0 0;font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:700;overflow-wrap:anywhere}
+.meta{margin:4px 0 14px;color:var(--mute);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:8px}
+.kpis div{background:var(--bg);padding:10px 12px}
+.kpis span{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.kpis b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kpis .hl b{color:var(--accent)}
+.field{border-top:1px solid var(--line);padding-block:12px}
+.flab{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.flab span{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:500;color:var(--accent)}
+.copy{font:inherit;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:0;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:30px}
+.copy:hover{background:var(--ink);color:var(--bg)}
+.copy.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.txt.big{font-size:18px;font-weight:600;line-height:1.3}
+.also{font-size:13px;color:var(--mute);margin:8px 0 0}
+.more{margin-top:8px;font-size:13px;color:var(--mute)}.more summary{cursor:pointer}.more .txt{margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-block;padding:14px 22px;border-radius:0;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:12px;letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+footer{padding-block:24px 48px;color:var(--mute);font-size:12px}
+@media(max-width:720px){.card{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}.m{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div class="top"><header class="wrap"><h1>Los 10 anuncios que más venden en diciembre</h1>
+<p class="lead">Del 1 al 21 de diciembre de 2026, ordenados por cantidad de ventas. Fuente: Meta, con atribución de 7 días después del clic y 1 día después de ver el anuncio. Montos en pesos argentinos. Cada texto tiene su botón para copiarlo.</p></header></div>
+<div class="wrap bar"><div class="filt" role="group" aria-label="Filtrar por formato">
+<button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="VIDEO" aria-pressed="false">Video</button><button type="button" data-f="IMAGE" aria-pressed="false">Imagen</button><button type="button" data-f="CATALOG" aria-pressed="false">Catálogo</button></div></div>
+<main class="wrap">
+<article class="card" data-f="CATALOG" data-ad-id="120256184743800188"><div class="m"><div class="car"><div class="track" tabindex="0"><div class="slide prod"><img src="img/prod_0.jpg" alt="Remera Oversize Sunburn Tostado" loading="lazy"><div class="pn"><b>Remera Oversize Sunburn Tostado</b><span>$49.900</span></div><span class="n">1/5</span></div><div class="slide prod"><img src="img/prod_1.jpg" alt="Pantalón Jules Fade Guard Estampado Negro" loading="lazy"><div class="pn"><b>Pantalón Jules Fade Guard Estampado Negro</b><span>$94.900</span></div><span class="n">2/5</span></div><div class="slide prod"><img src="img/prod_2.jpg" alt="Pantalón Luca Tactical Estampado Verde" loading="lazy"><div class="pn"><b>Pantalón Luca Tactical Estampado Verde</b><span>$94.900</span></div><span class="n">3/5</span></div><div class="slide prod"><img src="img/prod_3.jpg" alt="Pantalón Birk Flower Blue Estampado Crudo" loading="lazy"><div class="pn"><b>Pantalón Birk Flower Blue Estampado Crudo</b><span>$97.900</span></div><span class="n">4/5</span></div><div class="slide prod"><img src="img/prod_5.jpg" alt="Pantalón Low Check Azul" loading="lazy"><div class="pn"><b>Pantalón Low Check Azul</b><span>$92.900</span></div><span class="n">5/5</span></div></div><button class="nav prev" aria-label="Anterior">‹</button><button class="nav next" aria-label="Siguiente">›</button></div><p class="also">Anuncio de catálogo dinámico: muestra productos del set SS27 (150 variantes) y cada persona ve los que más le interesan. Estos 5 son un ejemplo.</p></div><div class="c"><div class="rank"><b>#1</b></div><h3>Catalogo</h3><p class="meta">Elepants I AO I Performance I DPA · Catálogo · Botón “Comprar”</p>
+<div class="kpis"><div><span>Inversión</span><b>$822.326</b></div><div><span>Ventas</span><b>32</b></div><div><span>Facturado</span><b>$4.328.155</b></div><div class="hl"><span>ROAS</span><b>5,26</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">Nombre de cada producto (se completa solo)</p></div>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+<article class="card" data-f="VIDEO" data-ad-id="120256185955210188"><div class="m"><div class="single"><video src="img/vid_29833091109616758.mp4" poster="img/img_15a2fb0f7b.jpg" controls playsinline preload="metadata"></video></div></div><div class="c"><div class="rank"><b>#2</b></div><h3>EVERGREEN 08REEL_04</h3><p class="meta">Elepants I AO I Performance I Conversiones · Video · Botón “Comprar”</p>
+<div class="kpis"><div><span>Inversión</span><b>$758.053</b></div><div><span>Ventas</span><b>28</b></div><div><span>Facturado</span><b>$4.117.735</b></div><div class="hl"><span>ROAS</span><b>5,43</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">Elepants</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">3, 6 y 12 cuotas sin interés + envío gratis 🛵</p></div>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+<article class="card" data-f="VIDEO" data-ad-id="120249656124140188"><div class="m"><div class="single"><video src="img/vid_1557112819099195.mp4" poster="img/img_fe8d0a54f9.jpg" controls playsinline preload="metadata"></video></div></div><div class="c"><div class="rank"><b>#3</b></div><h3>VIDEO DESDE QUE ME COMPRÉ MI PRIMER PANT</h3><p class="meta">Elepants I AO I Performance I Conversiones · Video · Botón “Ver más”</p>
+<div class="kpis"><div><span>Inversión</span><b>$431.853</b></div><div><span>Ventas</span><b>17</b></div><div><span>Facturado</span><b>$2.110.449</b></div><div class="hl"><span>ROAS</span><b>4,89</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">3 y 6 CUOTAS SIN INTERÉS</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">ENVÍO GRATIS SUPERANDO LOS $160.000</p></div>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+<article class="card" data-f="VIDEO" data-ad-id="120255272360130188"><div class="m"><div class="single"><video src="img/vid_1800156297937886.mp4" poster="img/img_dc6bdd7bc3.jpg" controls playsinline preload="metadata"></video></div></div><div class="c"><div class="rank"><b>#4</b></div><h3>video 3</h3><p class="meta">Elepants I Performance I Conversiones I Verano · Video · Botón “Ver más”</p>
+<div class="kpis"><div><span>Inversión</span><b>$379.531</b></div><div><span>Ventas</span><b>13</b></div><div><span>Facturado</span><b>$1.740.739</b></div><div class="hl"><span>ROAS</span><b>4,59</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">El pant que te vas a poner siempre</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">Hay una prenda que te pones una vez y no te la saques más: el pant Elepants 🙌
+Livianos, cómodos y con esa impronta que combina con todo lo que tengas. Del finde al día a día, son el uniforme que no falla. Si todavía no tenés uno, ya sabés por dónde empezar.</p></div>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+<article class="card" data-f="VIDEO" data-ad-id="120256568796810188"><div class="m"><div class="single"><video src="img/vid_1810379951095486.mp4" poster="img/img_01349cecb9.jpg" controls playsinline preload="metadata"></video></div></div><div class="c"><div class="rank"><b>#5</b></div><h3>3X2 Reel5 Así armamos tu regalo</h3><p class="meta">Elepants I Performance I Conversiones I Navidad · Video · Botón “Comprar”</p>
+<div class="kpis"><div><span>Inversión</span><b>$18.304</b></div><div><span>Ventas</span><b>6</b></div><div><span>Facturado</span><b>$915.734</b></div><div class="hl"><span>ROAS</span><b>50,03</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">3x2 en pants</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">Uno para vos y dos para regalar: llevá 3 pants y pagá 2 hasta el 22 de diciembre.</p></div><div class="field"><div class="flab"><span>Descripción</span><button class="copy" type="button">Copiar</button></div><p class="txt">Válido hasta el 22/12</p></div><p class="also">Meta prueba combinaciones de estos textos. Otros títulos: Llevá 3, pagá 2 · El tercero no lo pagás · Hasta el 22 de diciembre · Pants para toda la familia. Otras descripciones: Comprá en elepants.com.ar · Original desde siempre · Regalos que se usan · No acumulable.</p><details class="more"><summary>Otros textos principales</summary><p class="txt">Pants a cuadros y estampados en 3x2. Elegí los de toda la familia en elepants.com.ar hasta el 22/12.</p><p class="txt">Regalo para él, para ella y para vos. Con el 3x2 en pants, el tercero no lo pagás.</p><p class="txt">Cómodos hoy y todo el verano. Armá tu combo de tres pants y pagá dos, hasta el 22/12.</p><p class="txt">3x2 en pants hasta el 22/12. No acumulable con otras promociones. No incluye prendas de garage.</p></details>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+<article class="card" data-f="VIDEO" data-ad-id="120256568796350188"><div class="m"><div class="single"><video src="img/vid_1636905991042691.mp4" poster="img/img_79d61e8894.jpg" controls playsinline preload="metadata"></video></div></div><div class="c"><div class="rank"><b>#6</b></div><h3>3X2 Reel3 Seleccionados</h3><p class="meta">Elepants I Performance I Conversiones I Navidad · Video · Botón “Comprar”</p>
+<div class="kpis"><div><span>Inversión</span><b>$36.379</b></div><div><span>Ventas</span><b>5</b></div><div><span>Facturado</span><b>$762.024</b></div><div class="hl"><span>ROAS</span><b>20,95</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">3x2 en pants</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">Uno para vos y dos para regalar: llevá 3 pants y pagá 2 hasta el 22 de diciembre.</p></div><div class="field"><div class="flab"><span>Descripción</span><button class="copy" type="button">Copiar</button></div><p class="txt">Válido hasta el 22/12</p></div><p class="also">Meta prueba combinaciones de estos textos. Otros títulos: Llevá 3, pagá 2 · El tercero no lo pagás · Hasta el 22 de diciembre · Pants para toda la familia. Otras descripciones: Comprá en elepants.com.ar · Original desde siempre · Regalos que se usan · No acumulable.</p><details class="more"><summary>Otros textos principales</summary><p class="txt">Pants a cuadros y estampados en 3x2. Elegí los de toda la familia en elepants.com.ar hasta el 22/12.</p><p class="txt">Regalo para él, para ella y para vos. Con el 3x2 en pants, el tercero no lo pagás.</p><p class="txt">Cómodos hoy y todo el verano. Armá tu combo de tres pants y pagá dos, hasta el 22/12.</p><p class="txt">3x2 en pants hasta el 22/12. No acumulable con otras promociones. No incluye prendas de garage.</p></details>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+<article class="card" data-f="IMAGE" data-ad-id="120254740952420188"><div class="m"><div class="single"><img src="img/img_52d5b8fb48.jpg" alt="Pieza del anuncio" loading="lazy"></div></div><div class="c"><div class="rank"><b>#7</b></div><h3>estático 3</h3><p class="meta">Elepants I Performance I Conversiones I Verano · Imagen · Botón “Ver más”</p>
+<div class="kpis"><div><span>Inversión</span><b>$102.870</b></div><div><span>Ventas</span><b>5</b></div><div><span>Facturado</span><b>$619.989</b></div><div class="hl"><span>ROAS</span><b>6,03</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">Envió gratis</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">Tu pant favorito</p></div>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/pantalones-escoceses/" target="_blank" rel="noopener">Destino: elepants.com.ar/pantalones-escoceses</a></div></div></article>
+<article class="card" data-f="IMAGE" data-ad-id="120249261701430188"><div class="m"><div class="car"><div class="track" tabindex="0"><div class="slide"><img src="img/img_414ea55478.jpg" alt="Pieza del anuncio, Feed" loading="lazy"><span class="n">Feed</span></div><div class="slide"><img src="img/img_29d3c5a200.jpg" alt="Pieza del anuncio, Stories y Reels" loading="lazy"><span class="n">Stories y Reels</span></div></div><button class="nav prev" aria-label="Anterior">‹</button><button class="nav next" aria-label="Siguiente">›</button></div><p class="also">Una pieza por ubicación: Meta muestra cada una donde corresponde.</p></div><div class="c"><div class="rank"><b>#8</b></div><h3>ESTATICO 3</h3><p class="meta">Elepants I AO I Performance I Conversiones · Imagen por ubicación · Botón “Comprar”</p>
+<div class="kpis"><div><span>Inversión</span><b>$39.404</b></div><div><span>Ventas</span><b>4</b></div><div><span>Facturado</span><b>$636.402</b></div><div class="hl"><span>ROAS</span><b>16,15</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">3 y 6 CUOTAS SIN INTERÉS</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">ENVÍO GRATIS SUPERANDO LOS $160.000</p></div>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/pantalones-escoceses/" target="_blank" rel="noopener">Destino: elepants.com.ar/pantalones-escoceses</a></div></div></article>
+<article class="card" data-f="IMAGE" data-ad-id="120256568798160188"><div class="m"><div class="car"><div class="track" tabindex="0"><div class="slide"><img src="img/img_9a1f5cb1bc.jpg" alt="Pieza del anuncio, Feed" loading="lazy"><span class="n">Feed</span></div><div class="slide"><img src="img/img_f4c9333c81.jpg" alt="Pieza del anuncio, Stories y Reels" loading="lazy"><span class="n">Stories y Reels</span></div><div class="slide"><img src="img/img_84e6f26cd4.jpg" alt="Pieza del anuncio, Cuadrado" loading="lazy"><span class="n">Cuadrado</span></div></div><button class="nav prev" aria-label="Anterior">‹</button><button class="nav next" aria-label="Siguiente">›</button></div><p class="also">Una pieza por ubicación: Meta muestra cada una donde corresponde.</p></div><div class="c"><div class="rank"><b>#9</b></div><h3>GEN S16 Todos quieren uno</h3><p class="meta">Elepants I Performance I Conversiones I Navidad · Imagen por ubicación · Botón “Comprar”</p>
+<div class="kpis"><div><span>Inversión</span><b>$52.232</b></div><div><span>Ventas</span><b>4</b></div><div><span>Facturado</span><b>$540.922</b></div><div class="hl"><span>ROAS</span><b>10,36</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">Regalos que se usan</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">Hay regalos que se quedan para siempre. Un pant para la ciudad, el río y los viajes.</p></div><div class="field"><div class="flab"><span>Descripción</span><button class="copy" type="button">Copiar</button></div><p class="txt">Pants para regalar</p></div>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+<article class="card" data-f="VIDEO" data-ad-id="120256568795900188"><div class="m"><div class="single"><video src="img/vid_1126784420232181.mp4" poster="img/img_6b9854e1e4.jpg" controls playsinline preload="metadata"></video></div></div><div class="c"><div class="rank"><b>#10</b></div><h3>3X2 Reel2 Lleva 3 paga 2</h3><p class="meta">Elepants I Performance I Conversiones I Navidad · Video · Botón “Comprar”</p>
+<div class="kpis"><div><span>Inversión</span><b>$72.369</b></div><div><span>Ventas</span><b>4</b></div><div><span>Facturado</span><b>$658.900</b></div><div class="hl"><span>ROAS</span><b>9,10</b></div></div>
+<div class="field"><div class="flab"><span>Título</span><button class="copy" type="button">Copiar</button></div><p class="txt big">3x2 en pants</p></div><div class="field"><div class="flab"><span>Texto principal</span><button class="copy" type="button">Copiar</button></div><p class="txt">Uno para vos y dos para regalar: llevá 3 pants y pagá 2 hasta el 22 de diciembre.</p></div><div class="field"><div class="flab"><span>Descripción</span><button class="copy" type="button">Copiar</button></div><p class="txt">Válido hasta el 22/12</p></div><p class="also">Meta prueba combinaciones de estos textos. Otros títulos: Llevá 3, pagá 2 · El tercero no lo pagás · Hasta el 22 de diciembre · Pants para toda la familia. Otras descripciones: Comprá en elepants.com.ar · Original desde siempre · Regalos que se usan · No acumulable.</p><details class="more"><summary>Otros textos principales</summary><p class="txt">Pants a cuadros y estampados en 3x2. Elegí los de toda la familia en elepants.com.ar hasta el 22/12.</p><p class="txt">Regalo para él, para ella y para vos. Con el 3x2 en pants, el tercero no lo pagás.</p><p class="txt">Cómodos hoy y todo el verano. Armá tu combo de tres pants y pagá dos, hasta el 22/12.</p><p class="txt">3x2 en pants hasta el 22/12. No acumulable con otras promociones. No incluye prendas de garage.</p></details>
+<div class="links"><a class="btn ghost" href="https://elepants.com.ar/" target="_blank" rel="noopener">Destino: elepants.com.ar</a></div></div></article>
+</main>
+<footer class="wrap">Las ventas son las compras que Meta le atribuye a cada anuncio entre el 1 y el 21 de diciembre de 2026, con atribución de 7 días clic y 1 día vista; pueden no coincidir uno a uno con los pedidos de la tienda. El ROAS es lo facturado dividido la inversión.</footer>
+<script>
+{
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.closest('.field').querySelector('.txt').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copiado';b.classList.add('ok')}
+  catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.field').querySelector('.txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado'}
+  setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600);
+}));
+document.querySelectorAll('.car').forEach(c=>{
+  const tr=c.querySelector('.track');
+  const n=tr.children.length;const step=()=>tr.children[1]?tr.children[1].offsetLeft-tr.children[0].offsetLeft:tr.clientWidth;const go=d=>{const i=Math.round(tr.scrollLeft/step());const j=(i+d+n)%n;tr.scrollTo({left:j*step(),behavior:'smooth'})};
+  c.querySelector('.prev').addEventListener('click',()=>go(-1));
+  c.querySelector('.next').addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+});
+const fb=document.querySelectorAll('.filt button');
+fb.forEach(b=>b.addEventListener('click',()=>{
+  fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>{c.hidden=!(f==='all'||c.dataset.f===f)});
+}));
+}
+</script></body></html>

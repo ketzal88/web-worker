@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Opportunity Scan · Volkom</title>
-<meta name="description" content="Which deals in one of your pipelines need attention, why, and the next step for each. No charge for teams that qualify. No CRM migration.">
+<meta name="description" content="Connect your CRM and we run a first scan on it: which clients to call, why, and what to say. No charge for teams that qualify.">
 <!--
   Vista previa publicada en worker.ar/demos. El tracking queda apagado acá para no mandar eventos al píxel de Volkom desde worker.ar.
   Al publicar en volkom.ai (ej. /scan): activar el bloque GTM de abajo (GTM-T4SC6SQ9, mismo contenedor que /call),
   meta_page_view con event_id, meeting_booked por la integración de Diego como en /call.
   UTMs propuestos: utm_source=meta&utm_medium=paid&utm_campaign=volkom_opportunity_scan&utm_content={{ad.name}}
-  Pendientes (clase "wip"): agenda del Scan, tipo de acceso al CRM, CRMs soportados, tamaño de empresa y equipo, "no charge" confirmado, video del Scan.
+  Pendientes (clase "wip"): agenda del Scan, tipo de acceso al CRM, CRMs soportados, tamaño de empresa y equipo, "no charge" confirmado. El video es el reel G1 v4 (scan-reel.mp4).
 -->
 <!-- GTM, activar solo en volkom.ai:
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T4SC6SQ9');</script>
@@ -134,6 +134,11 @@ details .a{padding:0 0 22px;color:var(--t-dark-2);display:grid;gap:10px}
 .fact span{font-size:16px;color:#3D3833}
 .src{margin-top:18px;font:500 13px var(--mono);letter-spacing:1px;color:var(--t-cream-3)}
 
+.black .fact{border-color:var(--line-dark);background:var(--black-2)}
+.black .fact b{color:var(--serif-dark)}
+.black .fact span{color:var(--t-dark-2)}
+.black .src{color:var(--t-dark-3)}
+
 /* video */
 .film{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:56px;align-items:center}
 .vid{aspect-ratio:9/16;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:28px}
@@ -142,6 +147,16 @@ details .a{padding:0 0 22px;color:var(--t-dark-2);display:grid;gap:10px}
 .film-copy{display:grid;gap:18px;justify-items:start}
 .film-copy h3{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .film-copy p{color:var(--t-dark-2);max-width:46ch}
+
+/* preguntas, video y caso */
+.after{margin-top:36px;font-size:20px;color:#3D3833}
+.steps .q{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--t-cream)}
+video.vid{display:block;width:100%;height:auto;padding:0;object-fit:cover}
+.case{margin-top:0}
+.case .lead+.lead{margin-top:14px}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.finds div{border:1px solid var(--line-cream);background:#FBF8F2;border-radius:14px;padding:24px 22px;display:grid;gap:10px;align-content:start}
+.finds h3{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 
 /* reserva */
 .book .in{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
@@ -171,7 +186,7 @@ footer a{color:inherit}
 }
 @media (max-width:820px){
   .band{padding-block:64px}
-  .inc,.qual,.facts{grid-template-columns:1fr}
+  .inc,.qual,.facts,.finds{grid-template-columns:1fr}
   .book .in{grid-template-columns:1fr}
   .film{grid-template-columns:1fr;gap:32px}
   .vid{max-width:320px;width:100%}
@@ -190,6 +205,17 @@ footer a{color:inherit}
   .top .btn-sm span{display:none}
   .logo{width:112px}
   summary{font-size:18px}
+  .pill{letter-spacing:1px;padding:8px 14px}
+  .dot{flex:none}
+  .sample table{min-width:0}
+  .sample table,.sample tbody,.sample tr,.sample td{display:block}
+  .sample thead{display:none}
+  .sample tr{padding:20px;border-top:1px solid var(--line-dark)}
+  .sample td{padding:0;border-top:0}
+  .sample td+td{margin-top:12px}
+  .sample td:nth-child(3)::before,.sample td:nth-child(4)::before{display:block;margin-bottom:4px;font:500 12px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--t-dark-3)}
+  .sample td:nth-child(3)::before{content:'Why'}
+  .sample td:nth-child(4)::before{content:'What to say'}
 }
 </style>
 </head>
@@ -206,17 +232,46 @@ footer a{color:inherit}
   <section class="band black hero">
     <div class="in">
       <span class="pill label"><span class="dot" aria-hidden="true"></span>Opportunity Scan · No charge for teams that qualify</span>
-      <h1>Which deals in your CRM need follow-up this week?<span class="serif">We'll show you on one of your pipelines.</span></h1>
-      <p class="lead">The deals that need attention, why, and the next step for each. No CRM migration.</p>
+      <h1>Nobody is reading your CRM.<span class="serif">We'll read it and tell you who to call.</span></h1>
+      <p class="lead">You pay for AI and your team uses it to write emails. Meanwhile, old clients, lost deals and open proposals sit in your CRM. Connect it and we'll run a first scan.</p>
       <div class="ctas">
-        <a class="btn btn-red" href="#book">Book your Opportunity Scan
-          <svg class="arrow" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn-ghost" href="#sample">See an example report</a>
+        <a class="btn btn-red" href="#book">Book your Opportunity Scan <svg class="arrow" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="#sample">See an example list</a>
       </div>
       <div class="strip">
         <div><span class="label">Cost</span><span class="v">No charge if you qualify</span></div>
-        <div><span class="label">Scope</span><span class="v">One pipeline, your access</span></div>
-        <div><span class="label">Your CRM</span><span class="v">Stays where it is</span></div>
+        <div><span class="label">You connect</span><span class="v">The CRM you already use</span></div>
+        <div><span class="label">You get</span><span class="v">Who to call, why, what to say</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cream" id="questions">
+    <div class="in">
+      <div class="head">
+        <span class="label">Four quick questions</span>
+        <h2>Answer them in your head.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3 class="q">Which clients haven't bought from you in two years?</h3></div>
+        <div class="step"><span class="n">02</span><h3 class="q">Which deals did you lose last quarter, and why?</h3></div>
+        <div class="step"><span class="n">03</span><h3 class="q">Who answered yesterday's leads, and how fast?</h3></div>
+        <div class="step"><span class="n">04</span><h3 class="q">What do clients ask for that you never sold them?</h3></div>
+      </div>
+      <p class="after">Not sure? You're not alone. The answers are already in your CRM and your email. Nobody has time to read them.</p>
+    </div>
+  </section>
+
+  <section class="band black" id="video">
+    <div class="in">
+      <div class="film">
+        <video class="vid" controls playsinline preload="none" poster="./scan-reel.jpg" width="720" height="1280" aria-label="Volkom's founder explains the Opportunity Scan, with captions"><source src="./scan-reel.mp4" type="video/mp4"></video>
+        <div class="film-copy">
+          <span class="label">From our founder · 44 seconds</span>
+          <h3>The information is already in your company.</h3>
+          <p>We connect AI to your CRM and your email. It tells your team who to call, and why.</p>
+          <a class="btn btn-red" href="#book">Book your Opportunity Scan <svg class="arrow" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -225,13 +280,13 @@ footer a{color:inherit}
     <div class="in">
       <div class="head">
         <span class="label">How it works</span>
-        <h2>Four steps.<span class="serif">Nothing new for your team.</span></h2>
+        <h2>You connect your CRM.<span class="serif">We do the reading.</span></h2>
       </div>
       <div class="steps">
-        <div class="step"><span class="n">01</span><h3>Short call</h3><p>Which pipeline matters most right now.</p></div>
-        <div class="step"><span class="n">02</span><h3>Authorize one pipeline</h3><p>Only that one, at the level you approve. <span class="pend wip">Access type pending</span></p></div>
-        <div class="step"><span class="n">03</span><h3>Get the report</h3><p>Deals, reasons, next steps.</p></div>
-        <div class="step"><span class="n">04</span><h3>Review it together</h3><p>You decide what to do with it.</p></div>
+        <div class="step"><span class="n">01</span><h3>Short call</h3><p>We go through the four questions and see if the Scan fits.</p></div>
+        <div class="step"><span class="n">02</span><h3>Connect your CRM</h3><p>At the access level you approve. <span class="pend wip">Access type pending</span></p></div>
+        <div class="step"><span class="n">03</span><h3>We run the Scan</h3><p>AI reads your clients, deals and proposals.</p></div>
+        <div class="step"><span class="n">04</span><h3>Review it together</h3><p>We show you what's there. You decide what to do with it.</p></div>
       </div>
     </div>
   </section>
@@ -240,31 +295,77 @@ footer a{color:inherit}
     <div class="in">
       <div class="head">
         <span class="label">What you get</span>
-        <h2>A list your team can act on.<span class="serif">Not another dashboard.</span></h2>
+        <h2>A short list for your team.<span class="serif">Who, why and what to say.</span></h2>
       </div>
-      <div class="inc">
-        <div><span class="label">01</span><h3>Deals at risk</h3><p>Proposals without follow-up, stalled stages.</p></div>
-        <div><span class="label">02</span><h3>Reason and next step</h3><p>For every deal on the list.</p></div>
-        <div><span class="label">03</span><h3>Reactivate and cross-sell</h3><p>If your history allows it.</p></div>
-      </div>
-
-      <div class="sample" role="region" aria-label="Example report with fictional data">
+      <div class="sample" style="margin-top:0" role="region" aria-label="Example list with fictional data">
         <div class="sample-bar">
-          <span class="label">Opportunity Scan · Sample pipeline</span>
+          <span class="label">Opportunity Scan · Sample list</span>
           <span class="tag-ex">Example · fictional data</span>
         </div>
-        <div class="sample-scroll">
+        <div class="sample-scroll" tabindex="0" role="group" aria-label="Sample table">
           <table>
-            <thead><tr><th>Deal</th><th>Signal</th><th>Why it's on the list</th><th>Next step</th></tr></thead>
+            <thead><tr><th>Who</th><th>Type</th><th>Why</th><th>What to say</th></tr></thead>
             <tbody>
-              <tr><td><b>Account A</b><br>Logistics · Proposal stage</td><td><span class="flag risk">At risk</span></td><td>Proposal sent three weeks ago. No reply logged and no follow-up scheduled.</td><td>Call the decision maker this week and confirm whether the proposal is still under review.</td></tr>
-              <tr><td><b>Account B</b><br>Manufacturing · Negotiation</td><td><span class="flag risk">At risk</span></td><td>Close date moved twice. The last two emails went to a contact who is no longer copied.</td><td>Re-confirm the buying team and send a revised timeline.</td></tr>
-              <tr><td><b>Account C</b><br>Distribution · Closed won last year</td><td><span class="flag re">Reactivate</span></td><td>Bought once, no activity since. Similar accounts renewed within the year.</td><td>Reach out with a renewal conversation before their next budget cycle.</td></tr>
-              <tr><td><b>Account D</b><br>Healthcare services · Active customer</td><td><span class="flag x">Cross-sell</span></td><td>Uses one product line. Accounts with the same profile usually add a second one.</td><td>Ask the account owner to bring up the second line in the next review.</td></tr>
+              <tr><td><b>Account A</b><br>Distribution</td><td><span class="flag re">Old client</span></td><td>Bought once, three years ago. Nobody has called since.</td><td>Ask how the first order worked out and what they use today.</td></tr>
+              <tr><td><b>Account B</b><br>Manufacturing</td><td><span class="flag risk">Lost deal</span></td><td>Lost on timing, according to an email. The CRM has no reason written down.</td><td>Mention the date they gave you and ask if the project is back on.</td></tr>
+              <tr><td><b>Account C</b><br>Logistics</td><td><span class="flag risk">Open proposal</span></td><td>Proposal sent in October. No follow-up logged.</td><td>Ask if it's still under review and who else needs to see it.</td></tr>
+              <tr><td><b>Account D</b><br>Healthcare services</td><td><span class="flag x">Never offered</span></td><td>Asked twice by email about a service you sell. Nobody quoted it.</td><td>Quote it, and bring up their own request.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="sample-note">Invented accounts, shown to explain the format. A real report uses your pipeline and stays between our teams.</p>
+        <p class="sample-note">Invented accounts, shown to explain the format. Your list comes from your own CRM.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cream" id="case">
+    <div class="in case">
+      <div class="head">
+        <span class="label">A real case, in progress</span>
+        <h2>"How many sales are hiding<span class="serif">in what we already know?"</span></h2>
+      </div>
+      <p class="lead">A company with more than 20 years of clients asked us that. Nobody on the team had time to read it all.</p>
+      <p class="lead">They kept their CRM. We built a layer on top that reads it for them and looks for three things:</p>
+      <div class="finds">
+        <div><span class="label">01</span><h3>Clients nobody called back</h3></div>
+        <div><span class="label">02</span><h3>Lost deals they could win again</h3></div>
+        <div><span class="label">03</span><h3>Things clients asked for and never got offered</h3></div>
+      </div>
+      <p class="src">Client name withheld. Results are still being measured, so we don't quote numbers yet.</p>
+    </div>
+  </section>
+
+  <section class="band black" id="faq">
+    <div class="in">
+      <div class="head">
+        <span class="label">Before you book</span>
+        <h2>Questions.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What do you need access to?</summary>
+          <div class="a"><p>Your CRM, at the level you approve. Email only if you decide to connect it.</p><p class="wip"><span class="pend" style="margin:0">Pending</span> Access type, where data is processed and what happens to it after the Scan.</p></div>
+        </details>
+        <details>
+          <summary>Which CRMs does it work with?</summary>
+          <div class="a"><p class="wip"><span class="pend" style="margin:0">Pending</span> List of supported CRMs.</p></div>
+        </details>
+        <details>
+          <summary>Do I have to replace my CRM?</summary>
+          <div class="a"><p>No. It stays where it is and your team works the same way.</p></div>
+        </details>
+        <details>
+          <summary>We already pay for AI. How is this different?</summary>
+          <div class="a"><p>A chat tool answers what you ask it. The Scan goes through your client history and comes back with a list of who to call.</p></div>
+        </details>
+        <details>
+          <summary>Does the AI contact my clients?</summary>
+          <div class="a"><p>Not in the Scan. Your team gets the list and decides who to call.</p></div>
+        </details>
+        <details>
+          <summary>Is it really no charge?</summary>
+          <div class="a"><p>Yes, for teams that qualify. In the review we also tell you if our AI Sales Command Center makes sense for you, or not.</p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -273,22 +374,22 @@ footer a{color:inherit}
     <div class="in">
       <div class="head">
         <span class="label">Who qualifies</span>
-        <h2>For sales leaders<span class="serif">with a pipeline in motion.</span></h2>
+        <h2>For B2B companies<span class="serif">with years of clients on file.</span></h2>
       </div>
       <div class="qual">
         <div class="qual-box">
           <span class="label">A good fit</span>
           <ul>
             <li><span class="ck">+</span><span>Mid-sized B2B company in the United States.<span class="pend wip">Company size pending</span></span></li>
-            <li><span class="ck">+</span><span>Your team works deals in a CRM every week.<span class="pend wip">Supported CRMs pending</span></span></li>
-            <li><span class="ck">+</span><span>A sales team, not a single founder selling.<span class="pend wip">Team size pending</span></span></li>
+            <li><span class="ck">+</span><span>Past clients, deals and proposals in a CRM.<span class="pend wip">Supported CRMs pending</span></span></li>
+            <li><span class="ck">+</span><span>A sales team that can make the calls.<span class="pend wip">Team size pending</span></span></li>
           </ul>
         </div>
         <div class="qual-box">
           <span class="label">Not a fit yet</span>
           <ul>
-            <li><span class="no">&minus;</span><span>No CRM, or deals live in email and spreadsheets.</span></li>
-            <li><span class="no">&minus;</span><span>A new pipeline with little history.</span></li>
+            <li><span class="no">&minus;</span><span>No CRM, or clients live only in spreadsheets.</span></li>
+            <li><span class="no">&minus;</span><span>A new company with little client history.</span></li>
             <li><span class="no">&minus;</span><span>You want a new CRM. We work with yours.</span></li>
           </ul>
         </div>
@@ -296,51 +397,7 @@ footer a{color:inherit}
     </div>
   </section>
 
-  <section class="band black" id="video">
-    <div class="in">
-      <div class="film">
-        <div class="vid wip">
-          <span class="label">Video 9:16 · Scan reel</span>
-          <p>Scan reel with captions. Click to play.</p>
-        </div>
-        <div class="film-copy">
-          <span class="label">From our founder</span>
-          <h3>"Your CRM already knows which deals are slipping."</h3>
-          <a class="btn btn-red" href="#book">Book your Opportunity Scan
-            <svg class="arrow" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band black" id="faq" style="padding-top:0">
-    <div class="in">
-      <div class="head">
-        <span class="label">Before you book</span>
-        <h2>Questions.</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>What access to my CRM do you need?</summary>
-          <div class="a"><p>One pipeline, at the level you approve. Nothing outside it.</p><p class="wip"><span class="pend" style="margin:0">Pending</span> Access type, where data is processed and what happens to it after the Scan.</p></div>
-        </details>
-        <details>
-          <summary>Which CRMs does it work with?</summary>
-          <div class="a"><p class="wip"><span class="pend" style="margin:0">Pending</span> List of supported CRMs.</p></div>
-        </details>
-        <details>
-          <summary>Do I have to replace my CRM?</summary>
-          <div class="a"><p>No. Your CRM stays where it is and your team works the same way.</p></div>
-        </details>
-        <details>
-          <summary>Is it really no charge?</summary>
-          <div class="a"><p>Yes, for teams that qualify. In the review we tell you whether our AI Sales Command Center makes sense for you, or not.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="band cream" id="about">
+  <section class="band black" id="about">
     <div class="in">
       <div class="head">
         <span class="label">Who's behind the Scan</span>
@@ -359,8 +416,8 @@ footer a{color:inherit}
     <div class="in">
       <div class="copy">
         <span class="label">Book your Opportunity Scan</span>
-        <h2>Pick a time.<span class="serif">Bring one pipeline.</span></h2>
-        <p>A short call to see if the Scan fits your team.</p>
+        <h2>Pick a time.<span class="serif">Bring the four questions.</span></h2>
+        <p>We look at how you answer them today and see if the Scan fits your team.</p>
       </div>
       <div class="cal" role="note" aria-label="Calendar placeholder">
         <div>

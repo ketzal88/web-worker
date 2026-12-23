@@ -50,6 +50,7 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 
 ## Artículos
 
+- [Shopify o Tiendanube: cuál conviene para vender en Argentina](https://worker.ar/blog/automatizacion/shopify-o-tiendanube-argentina.md): Comparación de Shopify y Tiendanube para vender en Argentina: moneda, medios de pago, costo por transacción y cuál elegir según cómo vendés.
 - [Cómo hacer publicidad en Instagram para vender (paso a paso)](https://worker.ar/blog/meta-ads/publicidad-en-instagram-paso-a-paso.md): Cómo anunciar en Instagram desde el Administrador de anuncios de Meta: qué preparar, cómo armar la campaña, cuánto invertir y cómo saber si vende.
 - [Andrómeda de Meta: qué cambió en cómo se reparten tus anuncios](https://worker.ar/blog/meta-ads/andromeda-de-meta.md): Qué es Andrómeda, en qué etapa de la entrega de anuncios actúa, qué confirmó Meta y qué conviene probar en tu propia cuenta de ecommerce.
 - [Claude vs ChatGPT para marketing: cuál usar para qué](https://worker.ar/blog/ia/claude-vs-chatgpt-para-marketing.md): Cuándo usar Claude y cuándo ChatGPT en marketing, según la tarea, y cómo decidirlo con una prueba ciega de 5 tareas de tu equipo.

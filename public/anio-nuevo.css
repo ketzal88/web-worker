@@ -1,0 +1,56 @@
+/* Worker · hero de Año Nuevo. Va junto con anio-nuevo.js; no cambia nada si la escena no está activa. */
+.hero.anionuevo .brain-stage>*{opacity:0!important}
+.hero.anionuevo .ny-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero.anionuevo.ny-dia .ny-bg{background:radial-gradient(46% 52% at 50% 44%,#F8F7F3 0%,rgba(248,247,243,0) 70%)}
+.hero.anionuevo.ny-noche .ny-bg{background:radial-gradient(30% 40% at 50% 50%,rgba(255,177,0,.13),rgba(255,177,0,0) 72%)}
+.hero.anionuevo .ny-back,.hero.anionuevo .ny-brain{position:absolute;inset:0;pointer-events:none}
+.hero.anionuevo .ny-brain img,.hero.anionuevo .ny-face,.hero.anionuevo .ny-luz,.hero.anionuevo .ny-apoyo,.hero.anionuevo .ny-respira,.hero.anionuevo .ny-gl{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hero.anionuevo .ny-face{overflow:visible}
+.hero.anionuevo .ny-fw{position:absolute;left:-44.74%;top:-18.42%;width:189.47%;height:118.42%;overflow:visible;-webkit-mask-image:linear-gradient(rgba(0,0,0,.12) 7%,#000 17%);mask-image:linear-gradient(rgba(0,0,0,.12) 7%,#000 17%)}
+.hero.anionuevo .ny-m{display:none}
+.hero.anionuevo .ny-sombra{transform:translate(5%,2.7%);filter:brightness(0) blur(21px);opacity:.13}
+.hero.anionuevo.ny-noche .ny-img{filter:brightness(.6) contrast(1.1)}
+.hero.anionuevo.ny-noche .ny-gorro{filter:brightness(.8) contrast(1.05)}
+.hero.anionuevo .ny-brain .ny-gorro{inset:auto;left:50.7%;top:-10.05%;width:16.80%;height:24.57%;transform:rotate(13deg);transform-origin:50% 92%}
+.hero.anionuevo .ny-luz,.hero.anionuevo .ny-apoyo{-webkit-mask:url(brain-cut.webp) 0 0/100% 100% no-repeat;mask:url(brain-cut.webp) 0 0/100% 100% no-repeat}
+.hero.anionuevo .ny-apoyo{background:radial-gradient(10% 3.6% at 59% 13%,rgba(70,38,0,.62) 0%,rgba(70,38,0,.4) 50%,rgba(70,38,0,0) 100%)}
+.hero.anionuevo .ny-luz{background:radial-gradient(60% 30% at 50% 2%,rgba(255,214,120,.75) 0%,rgba(255,196,80,.25) 55%,rgba(255,196,80,0) 100%),radial-gradient(16% 50% at 6% 42%,rgba(255,170,60,.6),rgba(255,170,60,0)),radial-gradient(16% 50% at 94% 42%,rgba(255,240,205,.5),rgba(255,240,205,0));mix-blend-mode:screen}
+.hero.anionuevo .ny-respira{animation:ny-respira 4.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes ny-respira{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.004)}}
+.hero.anionuevo .ny-flota{position:absolute;display:block}
+.hero.anionuevo .ny-flota img{width:100%;height:100%;max-width:none;filter:drop-shadow(11px 17px 11px rgba(60,42,0,.24))}
+.hero.anionuevo .ny-cae{position:absolute;top:-30px;--dy:1000px}
+.hero.anionuevo .ny-cae b{display:block;border-radius:1px;box-shadow:0 1px 2px rgba(40,30,10,.18);animation:ny-gira 3s linear infinite}
+.hero.anionuevo .ny-real{display:none}
+.hero.ny-cuenta .ny-real{display:inline}.hero.ny-cuenta .ny-loop{display:none}
+.hero.anionuevo.ny-dia{--bg:#EEEDE9;--ink:#141412;--muted:#6E6C65;--line:rgba(20,20,18,.14);--card:#FBFAF7}
+.hero.anionuevo.ny-dia .sky>div,.hero.anionuevo .glow>div,.hero.anionuevo .mist{opacity:0!important}
+.hero.anionuevo .bubble{top:20%}
+@keyframes ny-rayo{0%{stroke-dashoffset:2;opacity:0;animation-timing-function:cubic-bezier(.1,.75,.25,1)}1%{opacity:1}24%{stroke-dashoffset:-60;opacity:1}44%{stroke-dashoffset:-78;opacity:0}100%{stroke-dashoffset:-78;opacity:0}}
+@keyframes ny-chispa{0%,5%{opacity:0}14%{opacity:1}20%{opacity:.55}25%{opacity:1}31%{opacity:.45}37%{opacity:.8}48%,100%{opacity:0}}
+@keyframes ny-luz{0%,29%{opacity:.3}32%{opacity:1}42%{opacity:.55}46%{opacity:.95}60%{opacity:.6}66%{opacity:.9}100%{opacity:.3}}
+@keyframes ny-c3{0%,9.9%{opacity:1}10%,100%{opacity:0}}
+@keyframes ny-c2{0%,9.9%{opacity:0}10%,19.9%{opacity:1}20%,100%{opacity:0}}
+@keyframes ny-c1{0%,19.9%{opacity:0}20%,29.9%{opacity:1}30%,100%{opacity:0}}
+@keyframes ny-cf{0%,29.9%{opacity:0}30%,100%{opacity:1}}
+@keyframes ny-ce{0%,29.9%{opacity:1}30%,100%{opacity:0}}
+.anionuevo .ny-rayo{stroke-dasharray:38 200;stroke-dashoffset:-60;animation:ny-rayo 10s linear infinite both}
+.anionuevo .ny-chispa{animation:ny-chispa 10s linear infinite both}
+.anionuevo .ny-luz{animation:ny-luz 10s ease-in-out infinite}
+.anionuevo .ny-c3{animation:ny-c3 10s infinite}.anionuevo .ny-c2{animation:ny-c2 10s infinite}.anionuevo .ny-c1{animation:ny-c1 10s infinite}.anionuevo .ny-cf{animation:ny-cf 10s infinite}.anionuevo .ny-ce{animation:ny-ce 10s infinite}
+@keyframes ny-flota{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-9px) rotate(1.6deg)}}
+@keyframes ny-cae{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes ny-gira{from{transform:rotate3d(1,.5,.25,0deg)}to{transform:rotate3d(1,.5,.25,360deg)}}
+.anionuevo .ny-flota{animation:ny-flota 5.2s ease-in-out infinite;transform-origin:50% 90%}
+.anionuevo .ny-cae{animation:ny-cae linear infinite}
+.anionuevo .ny-gira{animation:ny-gira linear infinite}
+.hero.ny-pausa *{animation-play-state:paused!important}
+@media (max-width:768px){
+  .hero.anionuevo .ny-d{display:none}.hero.anionuevo .ny-m{display:block}
+  .hero.anionuevo .ny-fw{left:-4.17%;top:-74.44%;width:108.33%;height:234.44%;-webkit-mask-image:none;mask-image:none}
+  .hero.anionuevo .brain-wrap{margin-top:76px}
+  .hero.anionuevo .ny-flota img{filter:drop-shadow(6px 10px 6px rgba(60,42,0,.24))}
+  .hero.anionuevo .ny-cae:nth-child(2n){display:none}
+  .hero.anionuevo .bubble{top:auto;bottom:4%}
+}
+@media (prefers-reduced-motion:reduce){.hero.anionuevo .ny-respira,.anionuevo .ny-flota,.anionuevo .ny-cae,.hero.anionuevo .ny-cae b,.anionuevo .ny-rayo,.anionuevo .ny-chispa,.anionuevo .ny-luz,.anionuevo .ny-cf{animation:none!important}.anionuevo .ny-c3,.anionuevo .ny-c2,.anionuevo .ny-c1,.anionuevo .ny-ce{animation:none;opacity:0}}

@@ -8,6 +8,7 @@ date: 2026-12-10
 dateModified: 2026-12-10
 author: Gabriel Uccello
 draft: false
+translation: advantage-plus-for-ecommerce
 tldr:
   - "Meta Ads es la plataforma de publicidad de Meta para Facebook, Instagram y otras apps. Para una tienda online funciona cuando hay tres cosas: medición confiable, un número de equilibrio calculado y creatividades que se renuevan."
   - "Antes de gastar, calculá tu ROAS de equilibrio (1 ÷ margen de contribución). Con 35% de margen es 2,86: por debajo de eso perdés plata aunque el panel muestre un ROAS lindo."

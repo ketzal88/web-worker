@@ -1,13 +1,13 @@
 /* Worker · hero de Año Nuevo 2027 (Brain con gorro + fondo animado).
    Solo cambia el muñeco y el fondo del hero: los textos quedan como están.
-   Se activa sola del 30/12/2026 al 2/1/2027 inclusive (hora de Buenos Aires).
+   Se activa sola del 28/12/2026 al 2/1/2027 inclusive (hora de Buenos Aires).
    Probarla cualquier día: ?anionuevo=1 · apagarla: ?anionuevo=0
    De día: globos 2027 y papel picado. De noche (21 a 6 h, o &escena=noche): fuegos artificiales.
    El 31/12 desde las 21 h el visor muestra la cuenta regresiva real a la medianoche de Buenos Aires.
    Para probar la cuenta: ?anionuevo=1&escena=noche&cuenta=15 (segundos). */
 (function () {
   var P = new URLSearchParams(location.search), q = P.get('anionuevo'), now = Date.now();
-  var FROM = Date.parse('2026-12-30T00:00:00-03:00'), TO = Date.parse('2027-01-03T00:00:00-03:00');
+  var FROM = Date.parse('2026-12-28T00:00:00-03:00'), TO = Date.parse('2027-01-03T00:00:00-03:00');
   if (!(q === '1' || (q !== '0' && now >= FROM && now < TO))) return;
   var hero = document.getElementById('top'), wrap = document.getElementById('brainWrap');
   if (!hero || !wrap) return;

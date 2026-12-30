@@ -42,10 +42,11 @@ export const PILLARS = {
 };
 export const PILLAR_KEYS = Object.keys(PILLARS);
 
-// Herramientas de Brain (solo ES). En el frontmatter, `tools: true` muestra las cuatro;
+// Herramientas de Brain (solo ES). En el frontmatter, `tools: true` muestra todas;
 // `tools: [rentabilidad, conversion]` muestra solo esas (vale el id corto o el slug de la URL).
 export const TOOLS = [
   { id: 'rentabilidad', slug: 'calculadora-rentabilidad', url: 'https://brain.worker.ar/herramientas/calculadora-rentabilidad', name: 'Calculadora de rentabilidad' },
+  { id: 'roas', slug: 'calculadora-roas', url: 'https://brain.worker.ar/herramientas/calculadora-roas', name: 'Calculadora de ROAS' },
   { id: 'diagnostico', slug: 'diagnostico-ecommerce', url: 'https://brain.worker.ar/herramientas/diagnostico-ecommerce', name: 'Diagnóstico de ecommerce' },
   { id: 'conversion', slug: 'calculadora-conversion', url: 'https://brain.worker.ar/herramientas/calculadora-conversion', name: 'Calculadora de conversión' },
   { id: 'whatsapp', slug: 'calculadora-whatsapp', url: 'https://brain.worker.ar/herramientas/calculadora-whatsapp', name: 'Calculadora de WhatsApp' },

@@ -6,7 +6,7 @@ slug: que-es-el-roas-como-se-calcula
 pillar: metricas
 keyword: roas
 date: 2026-11-25
-dateModified: 2026-11-25
+dateModified: 2026-12-30
 author: Gabriel Uccello
 draft: false
 translation: roas-calculator-breakeven-roas
@@ -15,12 +15,12 @@ tldr:
   - "No existe un buen ROAS universal. El número que importa es tu ROAS de equilibrio: 1 dividido tu margen de contribución."
   - "Con 30% de margen de contribución, el equilibrio es 3,33. Con 50%, es 2. Por debajo de ese número perdés plata aunque la plataforma muestre un ROAS alto."
   - "Meta y Google Ads reportan el ROAS con su propia atribución. Contrastalo siempre con las ventas reales de tu tienda en el mismo período."
-tools: [rentabilidad]
+tools: [roas, rentabilidad]
 leadMagnet:
-  titulo: "Calculadora de rentabilidad con ROAS de equilibrio"
-  texto: "Cargá precio, costos y margen de tu producto y mirá cuánto ROAS necesitás para no perder plata en los anuncios."
-  url: "https://brain.worker.ar/herramientas/calculadora-rentabilidad"
-  boton: "Calcular mi ROAS de equilibrio"
+  titulo: "Calculadora de ROAS real y ROAS de equilibrio"
+  texto: "Cargá tus ventas, lo que invertiste en anuncios y tu margen, y mirá si los anuncios te dejan plata."
+  url: "https://brain.worker.ar/herramientas/calculadora-roas"
+  boton: "Calcular mi ROAS"
 faq:
   - q: "¿Qué significa ROAS?"
     a: "ROAS significa Return on Ad Spend, retorno sobre la inversión publicitaria. Se calcula dividiendo los ingresos que generan los anuncios por lo que gastaste en ellos. Si gastás $100.000 y esos anuncios traen $400.000 en ventas, tu ROAS es 4, o 400%. No descuenta costos, así que no mide ganancia."
@@ -140,6 +140,6 @@ La forma de ordenar esto es comparar, en el mismo período, el gasto total en pu
 
 ## Qué hacer ahora
 
-1. **Calculá tu margen de contribución** de los 3 productos que más vendés y de ahí tu ROAS de equilibrio. Usá la calculadora de rentabilidad de abajo si querés ahorrarte la planilla.
+1. **Calculá tu margen de contribución** de los 3 productos que más vendés y de ahí tu ROAS de equilibrio. Usá la calculadora de ROAS de abajo si querés ahorrarte la planilla.
 2. **Comparalo con el ROAS que reporta cada plataforma** en los últimos 30 días. Si alguna campaña está por debajo del equilibrio y no es de captación de clientes nuevos con recompra esperada, es candidata a pausar o rediseñar.
 3. **Verificá que cada compra llegue con su valor** al píxel de Meta y a Google Ads, y contrastá el total de ventas atribuidas con las ventas reales de tu tienda del mismo mes.

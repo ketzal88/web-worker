@@ -25,6 +25,7 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 ## Herramientas
 
 - [Calculadora de rentabilidad](https://brain.worker.ar/herramientas/calculadora-rentabilidad)
+- [Calculadora de ROAS](https://brain.worker.ar/herramientas/calculadora-roas)
 - [Diagnóstico de ecommerce](https://brain.worker.ar/herramientas/diagnostico-ecommerce)
 - [Calculadora de conversión](https://brain.worker.ar/herramientas/calculadora-conversion)
 - [Calculadora de WhatsApp](https://brain.worker.ar/herramientas/calculadora-whatsapp)

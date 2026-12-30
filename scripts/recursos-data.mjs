@@ -484,6 +484,7 @@ export const HERRAMIENTAS = {
   toolsP: 'Son gratis y no piden registro. Se abren en brain.worker.ar.',
   tools: [
     { slug: 'calculadora-rentabilidad', name: 'Calculadora de rentabilidad', text: 'Calculá tu margen y tu ROAS de equilibrio para saber cuánto podés pagar por cada venta sin perder plata.' },
+    { slug: 'calculadora-roas', name: 'Calculadora de ROAS', text: 'Cargá tus ventas y lo que invertiste en anuncios, y mirá tu ROAS real contra el mínimo que necesitás según tu margen.' },
     { slug: 'diagnostico-ecommerce', name: 'Diagnóstico de ecommerce', text: 'Un diagnóstico exprés de tu tienda para ver por dónde empezar.' },
     { slug: 'calculadora-conversion', name: 'Calculadora de conversión', text: 'Calculá la tasa de conversión de tu tienda a partir de tus visitas y tus pedidos.' },
     { slug: 'calculadora-whatsapp', name: 'Calculadora de WhatsApp', text: 'Calculá cuánto cuesta enviar mensajes con la API de WhatsApp Business.' },

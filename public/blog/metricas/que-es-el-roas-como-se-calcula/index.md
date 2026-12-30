@@ -2,7 +2,7 @@
 
 > Fórmula del ROAS con ejemplo en números, cómo sacar tu ROAS de equilibrio según tu margen y una calculadora para saber si tus anuncios dejan plata.
 
-Publicado el 2026-11-25 · Actualizado el 2026-11-25 · Gabriel Uccello · https://worker.ar/blog/metricas/que-es-el-roas-como-se-calcula/
+Publicado el 2026-11-25 · Actualizado el 2026-12-30 · Gabriel Uccello · https://worker.ar/blog/metricas/que-es-el-roas-como-se-calcula/
 
 ## En corto
 
@@ -117,7 +117,7 @@ La forma de ordenar esto es comparar, en el mismo período, el gasto total en pu
 
 ## Qué hacer ahora
 
-1. **Calculá tu margen de contribución** de los 3 productos que más vendés y de ahí tu ROAS de equilibrio. Usá la calculadora de rentabilidad de abajo si querés ahorrarte la planilla.
+1. **Calculá tu margen de contribución** de los 3 productos que más vendés y de ahí tu ROAS de equilibrio. Usá la calculadora de ROAS de abajo si querés ahorrarte la planilla.
 2. **Comparalo con el ROAS que reporta cada plataforma** en los últimos 30 días. Si alguna campaña está por debajo del equilibrio y no es de captación de clientes nuevos con recompra esperada, es candidata a pausar o rediseñar.
 3. **Verificá que cada compra llegue con su valor** al píxel de Meta y a Google Ads, y contrastá el total de ventas atribuidas con las ventas reales de tu tienda del mismo mes.
 

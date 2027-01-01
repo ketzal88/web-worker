@@ -51,6 +51,7 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 
 ## Artículos
 
+- [KPIs de marketing para ecommerce: los 8 que mirarías si fueras dueño](https://worker.ar/blog/metricas/kpis-de-marketing-para-ecommerce.md): Los 8 KPIs de marketing que te dicen si tu tienda gana plata: fórmula de cada uno, ejemplo en números, cada cuánto mirarlos y qué hacer si caen.
 - [Email marketing para ecommerce: los 5 flujos que venden solos](https://worker.ar/blog/automatizacion/email-marketing-ecommerce-flujos.md): Los 5 flujos de email marketing para tu tienda: bienvenida, carrito, navegación, post-compra y recompra, con disparador, tiempos y contenido.
 - [UTM: cómo armarlas para saber de dónde viene cada venta](https://worker.ar/blog/metricas/utm-como-armarlas.md): Qué son las UTM, qué poner en cada parámetro, ejemplos para Meta Ads, email y WhatsApp, y cómo ver en GA4 de dónde vino cada venta.
 - [Shopify o Tiendanube: cuál conviene para vender en Argentina](https://worker.ar/blog/automatizacion/shopify-o-tiendanube-argentina.md): Comparación de Shopify y Tiendanube para vender en Argentina: moneda, medios de pago, costo por transacción y cuál elegir según cómo vendés.

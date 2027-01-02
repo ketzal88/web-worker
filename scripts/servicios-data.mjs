@@ -4,7 +4,9 @@
 // solo porcentajes o cantidades no monetarias anotadas con periodo, nunca montos de dinero.
 // Fechas pendientes en la home (cs-ph) y secciones ocultas (data-pend) quedan afuera a proposito.
 
-export const SERVICIOS_LASTMOD = '2026-12-15';
+import { aplicarGeo, GEO_ACTIVO, GEO_LASTMOD } from './geo-2027.mjs';
+
+export const SERVICIOS_LASTMOD = GEO_ACTIVO ? GEO_LASTMOD : '2026-12-15';
 
 const ART = {
   roas: { t: 'Qué es el ROAS, cómo se calcula y cuál es un buen ROAS para tu tienda', u: '/blog/metricas/que-es-el-roas-como-se-calcula/' },
@@ -14,7 +16,7 @@ const ART = {
   claude: { t: 'Claude vs ChatGPT para marketing: cuál usar para qué', u: '/blog/ia/claude-vs-chatgpt-para-marketing/' },
 };
 
-export const SERVICIOS = [
+const SERVICIOS_BASE = [
   {
     slug: 'agencia-marketing-digital',
     name: 'Marketing digital',
@@ -397,6 +399,8 @@ export const SERVICIOS = [
 ];
 
 // Mapeo pilar del blog -> landing de servicio (caja "Servicio relacionado" en cada articulo ES).
+export const SERVICIOS = aplicarGeo(SERVICIOS_BASE);
+
 export const PILLAR_TO_SERVICE = {
   'meta-ads': 'agencia-meta-ads',
   automatizacion: 'agencia-ecommerce',

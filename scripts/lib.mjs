@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CONTENT = path.join(ROOT, 'content', 'blog');
-export const PUBLIC = path.join(ROOT, 'public');
+// WEB_OUT: carpeta de salida de la vista previa (scripts/preview.mjs); sin la variable, public/.
+export const PUBLIC = process.env.WEB_OUT || path.join(ROOT, 'public');
 
 export const HOSTS = { es: 'https://worker.ar', en: 'https://workermkt.com' };
 export const LANGS = ['es', 'en'];
@@ -301,7 +302,7 @@ export function loadAll() {
   return items;
 }
 
-export const isDraft = (it) => !!(it.fm && it.fm.draft === true);
+export const isDraft = (it) => !!(it.fm && it.fm.draft === true && !(process.env.GEO_PREVIEW === '1' && it.fm.slug !== 'ejemplo-plantilla-blog'));
 
 // Errores de frontmatter de un articulo (lista de strings; vacia si esta bien)
 export function frontmatterErrors(it) {

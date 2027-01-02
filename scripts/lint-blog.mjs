@@ -71,7 +71,7 @@ let htmlCount = 0, blocks = 0;
 const audit = [];
 for (const file of walk(PUBLIC, '.html')) {
   htmlCount++;
-  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+  const rel = path.relative(path.dirname(PUBLIC), file).replace(/\\/g, '/');
   const html = fs.readFileSync(file, 'utf8');
   // JS inline de las paginas del blog: solo compila (no ejecuta) para detectar errores de sintaxis
   if (/^public\/((en\/)?blog|recursos|herramientas)\//.test(rel)) {

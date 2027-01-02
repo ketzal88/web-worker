@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
     "lint": "node scripts/lint-blog.mjs",
     "check": "node scripts/lint-blog.mjs",
     "test": "node --test"

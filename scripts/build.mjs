@@ -10,6 +10,7 @@ import zlib from 'node:zlib';
 import { INV_OPTIONS } from '../src/lead-utils.js';
 import { RECURSOS_PAGES, HERRAMIENTAS } from './recursos-data.mjs';
 import { SERVICIOS, SERVICIOS_LASTMOD, PILLAR_TO_SERVICE, CASOS } from './servicios-data.mjs';
+import { GEO_ACTIVO } from './geo-2027.mjs';
 import { SERVICES_EN, SERVICES_EN_LASTMOD, CASES_EN } from './services-en-data.mjs';
 import {
   ROOT, PUBLIC, HOSTS, LANGS, PILLARS, PILLAR_KEYS, TOOLS, escapeHtml, loadAll, isDraft, frontmatterErrors, toArticle,
@@ -613,7 +614,8 @@ ${crumbs(lang, trail)}
 
 // ---------- landings de servicio y casos (solo ES) ----------
 
-const ORG = { '@type': 'Organization', name: 'Worker', url: HOSTS.es + '/', logo: { '@type': 'ImageObject', url: HOSTS.es + '/logo.svg' } };
+const ORG = { '@type': 'Organization', name: 'Worker', url: HOSTS.es + '/', logo: { '@type': 'ImageObject', url: HOSTS.es + '/logo.svg' },
+  ...(GEO_ACTIVO ? { address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' } } : {}) };
 const casoBy = (k) => { const c = CASOS.find((x) => x.k === k); if (!c) throw new Error('Caso inexistente: ' + k); return c; };
 const svcBy = (slug) => { const s = SERVICIOS.find((x) => x.slug === slug); if (!s) throw new Error('Servicio inexistente: ' + slug); return s; };
 const casoCard = (c) => `<li><a class="cd" href="/casos/${c.k}/"><span class="k">${escapeHtml(c.facts[0][1])}</span><span class="t">${escapeHtml(c.name)}</span><span class="d">${escapeHtml(c.sub)}</span><span class="m">${escapeHtml(c.stat[0])} ${escapeHtml(c.stat[1])}</span></a></li>`;
@@ -864,7 +866,7 @@ function llmsHead(lang) {
   const out = [
     '# Worker', '',
     es
-      ? '> Agencia de marketing digital argentina. Especialistas en Meta Ads, Google Ads, creatividades y email, con Worker Brain revisando tus números todos los días.'
+      ? `> Agencia de marketing digital ${GEO_ACTIVO ? 'de Buenos Aires, Argentina' : 'argentina'}. Especialistas en Meta Ads, Google Ads, creatividades y email, con Worker Brain revisando tus números todos los días.`
       : '> Argentine digital marketing agency. Specialists in Meta Ads, Google Ads, creative and email, with Worker Brain checking your numbers every day.',
     '',
     es

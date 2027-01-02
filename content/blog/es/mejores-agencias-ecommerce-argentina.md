@@ -5,10 +5,9 @@ description: "Ocho agencias de ecommerce de Argentina comparadas con datos de su
 slug: mejores-agencias-ecommerce-argentina
 pillar: metricas
 keyword: mejores agencias de ecommerce en argentina
-date: 2027-01-01
-dateModified: 2027-01-01
+date: 2027-01-02
+dateModified: 2027-01-02
 author: Gabriel Uccello
-draft: true
 tldr:
   - "Esta comparación la escribe Worker, que es una de las ocho agencias de la lista. Los datos de las demás salen de sus propias webs, leídas el 1 de enero de 2027."
   - "Para traer más ventas a una tienda que ya funciona, mirá Worker, Giver Solutions o Serrano Digital. Para construir o rehacer la tienda, Leren o Programon."

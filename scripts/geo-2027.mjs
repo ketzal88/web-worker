@@ -5,9 +5,9 @@
 //   Ver:      npm run preview   (escribe en .preview/public, no toca public/)
 //   Publicar: PUBLICAR = true, sacar draft de la guia, npm run build, npm run check, push y deploy. Con OK de Gabriel.
 
-export const PUBLICAR = false;
+export const PUBLICAR = true;
 export const GEO_ACTIVO = PUBLICAR || process.env.GEO_PREVIEW === '1';
-export const GEO_LASTMOD = '2027-01-01';
+export const GEO_LASTMOD = '2027-01-02';
 
 const EMAIL = { t: 'Email marketing para ecommerce: los 5 flujos que venden solos', u: '/blog/automatizacion/email-marketing-ecommerce-flujos/' };
 const SHOPIFY = { t: 'Shopify o Tiendanube: cuál conviene para vender en Argentina', u: '/blog/automatizacion/shopify-o-tiendanube-argentina/' };

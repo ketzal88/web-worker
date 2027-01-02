@@ -1,6 +1,6 @@
 # Worker
 
-> Agencia de marketing digital argentina. Especialistas en Meta Ads, Google Ads, creatividades y email, con Worker Brain revisando tus números todos los días.
+> Agencia de marketing digital de Buenos Aires, Argentina. Especialistas en Meta Ads, Google Ads, creatividades y email, con Worker Brain revisando tus números todos los días.
 
 Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que consiguen clientes en línea. Worker Brain viene incluido para los clientes de la agencia y también se puede contratar solo. El diagnóstico inicial es gratis.
 
@@ -32,12 +32,14 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 
 ## Páginas de servicio
 
-- [Agencia de marketing digital en Argentina](https://worker.ar/agencia-marketing-digital/): Agencia de marketing digital en Argentina: Meta, Google, creatividades y email con un solo equipo, medido contra las ventas reales de tu negocio.
-- [Agencia de ecommerce para tiendas online](https://worker.ar/agencia-ecommerce/): Agencia de ecommerce para tiendas en Tiendanube y Shopify: pauta, creativos, email con cupón y CRO, medidos con los pedidos reales de tu tienda.
-- [Agencia partner para tiendas en Tiendanube](https://worker.ar/agencia-tiendanube/): Agencia partner para tiendas en Tiendanube: Meta, Google y email medidos con tus pedidos reales, gracias a una app propia conectada a Worker Brain.
-- [Agencia de Meta Ads para ecommerce y B2B](https://worker.ar/agencia-meta-ads/): Agencia de Meta Ads: campañas en Facebook e Instagram armadas por margen, creativos por lote y medición con ventas reales, no con el panel.
-- [Agencia de Google Ads: Search, Shopping y Performance Max](https://worker.ar/agencia-google-ads/): Agencia de Google Ads: Search, Shopping y Performance Max para llegar a quien ya busca lo que vendés, con la marca separada de la venta nueva.
-- [Agencia de marketing con IA y criterio humano](https://worker.ar/agencia-marketing-ia/): Agencia de marketing con IA: Worker Brain revisa tus números 24/7 y el equipo decide. IA para velocidad y variantes, personas para el criterio.
+- [Agencia de marketing digital en Buenos Aires, Argentina](https://worker.ar/agencia-marketing-digital/): Worker es una agencia de marketing digital de Buenos Aires, Argentina: Meta, Google, creatividades y email, medidos contra las ventas de tu negocio.
+- [Agencia de ecommerce en Buenos Aires para tiendas online](https://worker.ar/agencia-ecommerce/): Worker es una agencia de ecommerce de Buenos Aires para tiendas en Tiendanube y Shopify: pauta, creativos, email y CRO, medidos con tus pedidos.
+- [Agencia partner de Tiendanube en Buenos Aires](https://worker.ar/agencia-tiendanube/): Worker es una agencia partner de Tiendanube en Buenos Aires: Meta, Google y email medidos con los pedidos de tu tienda a través de una app propia.
+- [Agencia de Meta Ads en Buenos Aires para ecommerce y B2B](https://worker.ar/agencia-meta-ads/): Worker es una agencia de Meta Ads de Buenos Aires: campañas en Facebook e Instagram armadas por margen y medidas con las ventas de tu negocio.
+- [Agencia de Google Ads en Buenos Aires: Search, Shopping y PMax](https://worker.ar/agencia-google-ads/): Worker es una agencia de Google Ads de Buenos Aires: Search, Shopping y Performance Max, con la búsqueda de tu marca separada de la venta nueva.
+- [Agencia de marketing con IA en Buenos Aires](https://worker.ar/agencia-marketing-ia/): Worker es una agencia de marketing con IA de Buenos Aires: Worker Brain revisa tus números las 24 horas y las personas del equipo deciden qué cambiar.
+- [Agencia de email marketing para tiendas online en Argentina](https://worker.ar/agencia-email-marketing/): Worker es una agencia de email marketing de Buenos Aires para tiendas online: flujos automáticos y campañas en Klaviyo y Perfit, medidos por pedidos.
+- [Agencia Shopify en Argentina para tiendas que ya venden](https://worker.ar/agencia-shopify/): Worker es una agencia de Buenos Aires para tiendas Shopify que ya venden: Meta, Google, email con Klaviyo y mejoras de conversión, con tus pedidos.
 
 ## Casos
 
@@ -50,6 +52,140 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 - [Caso Valker](https://worker.ar/casos/valker/): +89% pedidos online por mes. Moda masculina. Rehicimos Google Ads desde cero, pasamos Meta a video y sumamos automatizaciones de email con cupón.
 
 ## Artículos
+
+---
+
+Fuente: https://worker.ar/blog/metricas/mejores-agencias-ecommerce-argentina/
+
+# Mejores agencias de ecommerce en Argentina: 8 comparadas para 2027
+
+> Ocho agencias de ecommerce de Argentina comparadas con datos de sus propias webs: plataforma, servicios, ciudad y para qué tienda conviene cada una.
+
+Publicado el 2027-01-02 · Actualizado el 2027-01-02 · Gabriel Uccello · https://worker.ar/blog/metricas/mejores-agencias-ecommerce-argentina/
+
+## En corto
+
+- Esta comparación la escribe Worker, que es una de las ocho agencias de la lista. Los datos de las demás salen de sus propias webs, leídas el 1 de enero de 2027.
+- Para traer más ventas a una tienda que ya funciona, mirá Worker, Giver Solutions o Serrano Digital. Para construir o rehacer la tienda, Leren o Programon.
+- Si vendés mucho en Mercado Libre y además necesitás logística, Go For ofrece las dos cosas. Si querés todo el marketing en un plan mensual, Mejor Digital.
+- Antes de firmar pedí un caso con nombre, los pedidos de la tienda antes y después, y que las cuentas queden a tu nombre.
+
+Las agencias de ecommerce que comparamos en esta guía son Worker, Go For, Giver Solutions, Escalamos.io, Leren, Serrano Digital, Mejor Digital y Programon. Todas trabajan con tiendas online de Argentina, pero unas traen ventas y otras construyen la tienda, y esa diferencia pesa más que cualquier puesto en un ranking.
+
+**Aclaración:** esta guía la escribe Worker, una de las agencias de la lista, y nos pusimos primeros porque es nuestra web. El resto no está ordenado por calidad. De cada agencia usamos solo lo que publica en su propio sitio, leído el 1 de enero de 2027, con el link para que lo revises. La única excepción es la ciudad de Go For, que tomamos de su [ficha en AdWorld Latam](https://www.adworldlatam.com/agencias/go-for-marketing). No auditamos sus números ni probamos sus servicios.
+
+## Tabla comparativa
+
+| Agencia | Dónde está | En qué se concentra | Para qué tienda |
+| --- | --- | --- | --- |
+| Worker | Buenos Aires | Pauta, creativos y email, con IA propia | Tiendas en Tiendanube o Shopify que ya venden |
+| Go For | Buenos Aires | Pauta, Mercado Libre y logística propia | Marcas que venden en varios canales |
+| Giver Solutions | No lo dice en su portada | Performance y datos, solo ecommerce | Tiendas que quieren una agencia dedicada a ecommerce |
+| Escalamos.io | Rosario | Diagnóstico, tienda, contenido y pauta | Tiendas que venden y se estancaron |
+| Leren | Argentina | Diseño, desarrollo e integraciones | Marcas que necesitan una tienda a medida |
+| Serrano Digital | Córdoba | Performance, email y CRM | Tiendas y empresas que también venden por consulta |
+| Mejor Digital | Nordelta, Buenos Aires | Marketing completo en un plan mensual | Pymes que quieren un solo proveedor |
+| Programon | Buenos Aires | Desarrollo de tiendas Shopify | Marcas que van a abrir o rehacer su Shopify |
+
+## Qué mirar antes de elegir
+
+Estos son los puntos que usaríamos nosotros si tuviéramos que contratar a otra agencia.
+
+1. **Si construye o si vende.** Armar una tienda y traerle compradores son dos trabajos distintos. Definí cuál necesitás ahora, porque casi ninguna agencia es igual de fuerte en los dos.
+2. **Con qué dato mide.** Meta y Google se pueden atribuir la misma venta. Una agencia que reporta con los pedidos de la tienda te muestra un número que podés comprobar.
+3. **Casos con nombre y período.** "Duplicamos las ventas" no dice mucho sin la marca, las fechas y la cantidad de pedidos de la que partieron.
+4. **Tu plataforma.** Tiendanube, Shopify y WooCommerce tienen límites diferentes en el checkout, los medios de pago y la medición. Preguntá qué tiendas maneja hoy en la tuya.
+5. **De quién son las cuentas.** El administrador de anuncios, el píxel, el catálogo y la lista de emails tienen que estar a nombre de tu empresa desde el primer día.
+6. **Cómo se sale.** Preguntá si hay plazo mínimo y qué te queda si dejás de trabajar con ellos.
+
+## Las 8 agencias, una por una
+
+### Worker
+
+[Worker](https://worker.ar/) es una agencia de Buenos Aires fundada en 2020. Trabajamos con tiendas online y empresas B2B, y nos ocupamos de la pauta en Meta y Google, los creativos, el email y las mejoras de conversión. Somos partner de Tiendanube, de Shopify y de Meta. Desarrollamos Worker Brain, un sistema de IA que lee los pedidos de la tienda y avisa cuando algo se sale de lo normal.
+
+Un ejemplo: Black Horn, una marca de marroquinería en Tiendanube, pasó de 180 pedidos en la temporada del Día de la Madre de 2025 a 390 en la misma ventana de 2026. En [los casos](https://worker.ar/casos/) está la fuente de cada número.
+
+**Cuándo conviene:** tu tienda ya vende todos los meses y querés que un mismo equipo maneje anuncios, creativos y email. **Cuándo no:** si necesitás construir la tienda desde cero, si buscás que te manejen las redes o si todavía no tuviste ventas.
+
+### Go For
+
+Según [su sitio](https://gfmarketing.com.ar/), Go For es una agencia de growth marketing que trabaja con Berta, su propia IA. Ofrece Meta, Google y TikTok Ads, SEO, WhatsApp, Mercado Libre, tiendas en Shopify y Tiendanube, y una logística propia que llama Last Mile. Declara más de 80 marcas en más de 15 países y el Oro en Performance del Premio +Digital 2026 con el caso Playmobil.
+
+**Cuándo conviene:** vendés en tu tienda y en Mercado Libre, y querés que el mismo proveedor maneje la publicidad y los envíos.
+
+### Giver Solutions
+
+[Giver Solutions](https://www.giversolutions.com/) se presenta como una agencia de performance dedicada por completo a ecommerce. Trabaja con Meta, Google, TikTok y email, y tiene un sistema de IA propio, Giver Brain, con un panel donde el cliente ve sus números. Declara más de 10 años en performance y más de 300 empresas acompañadas.
+
+**Cuándo conviene:** querés una agencia que solo trabaje con tiendas online y te importa entrar a ver los datos cuando quieras.
+
+### Escalamos.io
+
+[Escalamos.io](https://www.escalamos.io/) es una agencia de Rosario. Cuenta más de 270 proyectos y dice ser Meta Business Partner y Google Partner, con certificación en Tiendanube y en Shopify. Su propuesta es revisar primero dónde se frena el negocio y trabajar la tienda, el contenido y la pauta con el mismo equipo. También publica [su propia comparación de agencias](https://www.escalamos.io/mejores-agencias-ecommerce-argentina), que sirve para contrastar con esta.
+
+**Cuándo conviene:** tu tienda vende, dejó de crecer y no sabés si el problema es el anuncio, la web o el producto.
+
+### Leren
+
+[Leren](https://leren.com.ar/) diseña, desarrolla y optimiza tiendas en Tiendanube Evolución, Shopify Plus y WooCommerce, con integraciones a sistemas de gestión y CRM. Se presenta como Top Partner de Tiendanube Evolución y Shopify Partner, y entre sus casos muestra a Saucony, Billabong y Cardón.
+
+**Cuándo conviene:** tenés una marca con volumen y necesitás una tienda a medida conectada con tu sistema.
+
+### Serrano Digital
+
+[Serrano Digital](https://serranodigital.com.ar/) es una agencia de performance fundada en 2022 en Córdoba. Maneja Meta, Google y Mercado Ads, además de email, SMS y CRM. Dice tener más de 25 marcas activas y ser partner de Meta, Google, Tiendanube, Perfit y Kommo.
+
+**Cuándo conviene:** una parte de tus ventas pasa por la tienda y otra por consultas que alguien tiene que atender y seguir.
+
+### Mejor Digital
+
+[Mejor Digital](https://mejordigital.com.ar/) trabaja desde 2015 en Nordelta, Buenos Aires. Junta publicidad, redes, web, SEO, ecommerce y automatización en un plan mensual sin permanencia. Declara más de 140 empresas y figura como Google Partner, consultora de Mercado Libre y especialista Tiendanube.
+
+**Cuándo conviene:** sos una pyme, la tienda es una parte del negocio y preferís resolver todo el marketing con un proveedor.
+
+### Programon
+
+[Programon](https://www.programon.co/shopify) está en Buenos Aires desde 2018 y es Shopify Partner. Diseña y desarrolla tiendas Shopify, y publica el precio: de USD 3.500 a 7.500 por tienda. También migra tiendas desde otras plataformas.
+
+**Cuándo conviene:** ya elegiste Shopify y necesitás que alguien construya la tienda. Si todavía dudás, leé [Shopify o Tiendanube](/blog/automatizacion/shopify-o-tiendanube-argentina/).
+
+## Cuál elegir según tu situación
+
+- **Todavía no tenés tienda:** empezá por quien la construya, como Leren o Programon, y dejá la pauta para cuando esté lista para vender.
+- **La tienda vende y querés más pedidos:** hablá con Worker, Giver Solutions o Serrano Digital.
+- **Vendés más en Mercado Libre que en tu web:** Go For, Serrano Digital y Mejor Digital mencionan ese canal entre sus servicios.
+- **No sabés qué está fallando:** pedí un diagnóstico antes de contratar un servicio mensual. Worker, Go For, Escalamos.io y Mejor Digital ofrecen alguno.
+
+## Cómo comparar dos propuestas
+
+Pedile a cada agencia lo mismo para poder ponerlas al lado: qué va a hacer el primer mes, qué canales incluye el fee, cuántos creativos entrega, con qué dato mide y quién te atiende. Después sacá la cuenta de cuántos pedidos nuevos hacen falta para pagar el fee y los anuncios. Si no sabés cuánto te deja cada venta, calculalo primero con la guía de [ROAS](/blog/metricas/que-es-el-roas-como-se-calcula/).
+
+Si una agencia te promete un resultado exacto antes de mirar tu cuenta, desconfiá, y eso vale también para nosotros.
+
+*Actualizamos esta guía cuando cambian los datos publicados por cada agencia. Si trabajás en una de ellas y ves algo desactualizado, escribinos a escalar@worker.ar.*
+
+## Preguntas frecuentes
+
+### ¿Cuál es la mejor agencia de ecommerce en Argentina?
+
+Depende de qué necesita tu tienda. Para pauta, creativos y email en una tienda que ya vende, Worker, Giver Solutions y Serrano Digital trabajan en eso. Para construir la tienda, Leren o Programon. Para sumar Mercado Libre y logística, Go For. Hablá con dos o tres y compará los casos que te muestran.
+
+### ¿Cuánto cobra una agencia de ecommerce en Argentina?
+
+Depende del servicio, y en las páginas que leímos casi nadie publica precios. Programon sí: construir una tienda Shopify cuesta de USD 3.500 a 7.500. En la gestión mensual lo habitual es un fee que se define después de un diagnóstico, y la inversión en anuncios se paga aparte. Pedí siempre ese desglose por escrito.
+
+### ¿Conviene una agencia o un freelancer para mi tienda online?
+
+Un freelancer alcanza cuando el trabajo es uno solo y está claro, como armar la tienda o cargar el catálogo. Una agencia tiene sentido cuando hay que coordinar anuncios, creativos, email y cambios en la tienda al mismo tiempo, porque esas partes se afectan entre sí y alguien tiene que mirar el resultado completo.
+
+### ¿La agencia tiene que ser de mi ciudad?
+
+No hace falta. Las reuniones y el acceso a las cuentas funcionan a distancia, y varias agencias de esta lista trabajan con clientes de todo el país. Que esté en Argentina sí ayuda, porque conoce las cuotas, los medios de pago, los envíos y fechas como el Hot Sale o el Día de la Madre.
+
+### ¿Qué le pregunto a una agencia antes de contratarla?
+
+Preguntá quién va a trabajar en tu cuenta todas las semanas, con qué dato miden las ventas, qué pasa si el panel de anuncios y la tienda no coinciden, a nombre de quién quedan las cuentas y cómo se termina el contrato. Pedí también hablar con un cliente parecido a vos.
 
 ---
 
@@ -1444,9 +1580,9 @@ Google Ads lo muestra como la columna Conv. value/cost, valor de conversión div
 
 Fuente: https://worker.ar/agencia-marketing-digital/
 
-# Agencia de marketing digital en Argentina
+# Agencia de marketing digital en Buenos Aires, Argentina
 
-Un equipo que maneja tus anuncios, tus creativos y tus emails, y que mide todo contra lo que entra a la caja, no contra lo que dice cada plataforma.
+Worker es una agencia de marketing digital de Buenos Aires que trabaja con tiendas online y empresas B2B de toda la Argentina. Manejamos tus anuncios, tus creativos y tus emails, y medimos todo contra lo que entra a la caja.
 
 ## Qué hacemos
 
@@ -1484,6 +1620,10 @@ Para una agencia de marketing digital, lo más útil es la vista de conjunto. Br
 
 ## Preguntas frecuentes
 
+### ¿Dónde está Worker y con qué empresas trabaja?
+
+Worker está en Buenos Aires y funciona desde 2020. Trabajamos de forma remota con tiendas online y empresas B2B de todo el país y de la región. Atendemos de lunes a viernes, de 9 a 18. El primer paso es un diagnóstico gratis, que te queda aunque después no sigas con nosotros.
+
 ### ¿Qué incluye el servicio de agencia de marketing digital?
 
 Incluye la gestión de pauta en los canales que tengan sentido para tu negocio, la producción de creativos, los flujos de email y WhatsApp y Worker Brain para seguir los números. No todos los clientes usan todo: armamos el plan según dónde está la venta y qué canal tiene más para dar.
@@ -1504,17 +1644,13 @@ Con los pedidos o ventas de tu propio sistema, sumados día por día en Brain. E
 
 No. Muchas marcas tienen a alguien adentro que conoce el producto y la operación. Nosotros nos sumamos con la pauta, los creativos y la medición, y coordinamos con esa persona. Lo que pedimos es acceso a las cuentas y a los datos de ventas para poder medir bien.
 
-### ¿El diagnóstico tiene costo?
-
-No. El diagnóstico es gratis y no te compromete a nada. Miramos tus cuentas de anuncios, tu tienda y tus números, y te devolvemos qué cambiaríamos primero y por qué. Si después querés que lo hagamos nosotros, armamos la propuesta con eso como punto de partida.
-
 ---
 
 Fuente: https://worker.ar/agencia-ecommerce/
 
-# Agencia de ecommerce para tiendas online
+# Agencia de ecommerce en Buenos Aires para tiendas online
 
-Para tiendas que ya venden y quieren más pedidos sin regalar el margen: pauta, creativos, email y la tienda misma, todo mirado desde el pedido.
+Worker es una agencia de ecommerce de Buenos Aires para tiendas que ya venden y quieren más pedidos sin regalar el margen. Nos ocupamos de la pauta, los creativos, el email y la tienda misma, y miramos todo desde el pedido.
 
 ## Qué hacemos en una tienda online
 
@@ -1552,6 +1688,10 @@ También calcula la rentabilidad real por producto. Hay productos que venden muc
 
 ## Preguntas frecuentes
 
+### ¿Trabajan con tiendas de toda la Argentina?
+
+Sí. Estamos en Buenos Aires y trabajamos de forma remota con tiendas de todo el país. Para arrancar necesitamos acceso a las cuentas de anuncios y a los pedidos de tu tienda, y las reuniones son por videollamada. Lo que sí pedimos es que la tienda ya tenga ventas todos los meses.
+
 ### ¿Con qué plataformas de tienda trabajan?
 
 Trabajamos sobre todo con Tiendanube y Shopify, y también con tiendas que registran las ventas en un sistema de gestión como Odoo. Lo importante es poder leer los pedidos reales de la tienda día por día, porque con ese dato medimos cada canal y decidimos dónde poner el presupuesto.
@@ -1576,9 +1716,9 @@ Manda la tienda. Las plataformas atribuyen ventas con sus propios criterios y su
 
 Fuente: https://worker.ar/agencia-tiendanube/
 
-# Agencia partner para tiendas en Tiendanube
+# Agencia partner de Tiendanube en Buenos Aires
 
-Trabajamos con marcas que venden en Tiendanube: manejamos la pauta, los creativos y el email, y medimos cada canal con los pedidos que registra tu tienda, gracias a una app propia que la conecta con Worker Brain.
+Worker es una agencia de Buenos Aires, partner de Tiendanube. Manejamos la pauta, los creativos y el email de tu tienda, y medimos cada canal con los pedidos que registra Tiendanube, gracias a una app propia que la conecta con Worker Brain.
 
 ## Qué hacemos en una tienda Tiendanube
 
@@ -1618,6 +1758,10 @@ Después el ritmo es semanal: un lote de creativos nuevos, presupuesto que se mu
 
 ## Preguntas frecuentes
 
+### ¿Qué agencia de Tiendanube hay en Buenos Aires?
+
+Worker es una de ellas. Somos partner de Tiendanube, estamos en Buenos Aires y trabajamos con tiendas de todo el país. Nos ocupamos de la pauta, los creativos y el email de tiendas que ya venden. Para comparar opciones, Tiendanube publica su propio directorio de agencias, y conviene hablar con dos o tres antes de decidir.
+
 ### ¿Qué hace una agencia partner de tiendas Tiendanube?
 
 Se ocupa de que una tienda que ya funciona venda más. En nuestro caso eso es pauta en Meta y Google, creativos, flujos de email y WhatsApp y mejoras en la tienda, todo medido con los pedidos reales que Worker Brain lee desde Tiendanube a través de nuestra app propia.
@@ -1638,17 +1782,13 @@ No. Trabajamos sobre la tienda que ya tenés. Si en el diagnóstico vemos algo e
 
 Entre otras, con Black Horn, una marca de marroquinería, y con Valker, de moda masculina. En las dos armamos Google Ads desde cero, pasamos Meta a video y sumamos flujos de email. Los resultados de cada caso están medidos con los pedidos de la tienda y los ves en esta misma página.
 
-### ¿El diagnóstico tiene costo?
-
-No. Es gratis y no te compromete a nada. Miramos tus cuentas de anuncios, la medición de tu tienda Tiendanube y tus números, y te devolvemos qué cambiaríamos primero y por qué. Si después querés que lo hagamos nosotros, armamos la propuesta con eso como punto de partida.
-
 ---
 
 Fuente: https://worker.ar/agencia-meta-ads/
 
-# Agencia de Meta Ads para ecommerce y B2B
+# Agencia de Meta Ads en Buenos Aires para ecommerce y B2B
 
-Campañas en Facebook e Instagram armadas por margen, no por clics, con creativos nuevos todas las semanas y el presupuesto moviéndose con los datos.
+Worker es una agencia de Meta Ads de Buenos Aires. Armamos campañas en Facebook e Instagram según el margen de cada producto, sumamos creativos todas las semanas y movemos el presupuesto con los datos.
 
 ## Qué hacemos en Meta
 
@@ -1686,6 +1826,10 @@ Lo más importante es que cruza el gasto de Meta con lo que pasó en tu negocio:
 
 ## Preguntas frecuentes
 
+### ¿Qué hace una agencia de Meta Ads como Worker?
+
+Worker maneja la cuenta completa: arma las campañas de Facebook e Instagram, produce los creativos, cuida el catálogo y reparte el presupuesto. Lo hacemos desde Buenos Aires para tiendas y empresas B2B de todo el país. Cobramos un fee mensual que se define en el diagnóstico, y la inversión en anuncios va aparte.
+
 ### ¿Usan Advantage+ o campañas manuales?
 
 Las dos, según la cuenta. Advantage+ funciona bien cuando hay catálogo, volumen de compras y creativos variados. Las campañas manuales sirven cuando hace falta controlar públicos, separar productos o probar algo puntual. La mayoría de las cuentas termina con una combinación de pocas campañas, cada una con un rol claro.
@@ -1706,17 +1850,13 @@ Por eso no dependemos solo del píxel. Cuando se puede, conectamos las ventas re
 
 Sí. En B2B el desafío es la calidad del lead. Filtramos desde el formulario o la agenda, le mandamos a Meta solo las conversiones que el equipo comercial puede trabajar y concentramos la inversión en los anuncios que traen esos contactos. El resultado se mide en clientes, no en formularios completos.
 
-### ¿Qué hacen con una cuenta desordenada?
-
-Primero la ordenamos. Lo más común es encontrar el presupuesto repartido en muchas campañas y conjuntos que no juntan datos suficientes. Concentramos la inversión, apagamos lo que no vende y dejamos una estructura donde se entiende qué hace cada campaña. Ese orden suele ser el primer cambio que se nota.
-
 ---
 
 Fuente: https://worker.ar/agencia-google-ads/
 
-# Agencia de Google Ads: Search, Shopping y Performance Max
+# Agencia de Google Ads en Buenos Aires: Search, Shopping y PMax
 
-Google es el canal de quien ya está buscando. El trabajo es llegar a esa búsqueda antes que la competencia y no pagar por ventas que igual iban a pasar.
+Worker es una agencia de Google Ads de Buenos Aires para tiendas online y empresas B2B. Google es el canal de quien ya está buscando: el trabajo es llegar a esa búsqueda antes que la competencia y no pagar por ventas que igual iban a pasar.
 
 ## Qué hacemos en Google
 
@@ -1754,6 +1894,10 @@ Las alertas avisan cuando una campaña se queda sin presupuesto en horas de vent
 
 ## Preguntas frecuentes
 
+### ¿Manejan cuentas de Google Ads fuera de Buenos Aires?
+
+Sí. Worker está en Buenos Aires y maneja cuentas de Google Ads de todo el país de forma remota. La zona de tus anuncios se define según dónde vendés o hasta dónde llegan tus envíos, así que una tienda del interior puede pautar en todo el país o solo en su provincia.
+
 ### ¿Conviene usar Performance Max?
 
 A veces. Performance Max puede funcionar bien con un buen feed y suficientes conversiones, pero como única campaña se vuelve una caja negra que mezcla marca, remarketing y venta nueva. Preferimos que conviva con campañas de búsqueda y Shopping que muestran con claridad qué está pasando, y la apagamos cuando no suma.
@@ -1778,9 +1922,9 @@ Miramos el ROAS que reporta Google para optimizar dentro de la cuenta, pero la d
 
 Fuente: https://worker.ar/agencia-marketing-ia/
 
-# Agencia de marketing con IA y criterio humano
+# Agencia de marketing con IA en Buenos Aires
 
-Usamos IA donde suma: mirar los números todo el día, avisar a tiempo y producir variantes rápido. Las ideas, el criterio y la última palabra son de personas.
+Worker es una agencia de marketing de Buenos Aires que usa IA donde suma: mirar los números todo el día, avisar a tiempo y producir variantes rápido. Las ideas, el criterio y la última palabra son de personas.
 
 ## Qué hace la IA en nuestro trabajo
 
@@ -1820,6 +1964,10 @@ Cada pieza la revisa una persona antes de salir. Lo que no queremos es una cuent
 
 ## Preguntas frecuentes
 
+### ¿Qué agencia de marketing con IA hay en Argentina?
+
+Worker es una. Estamos en Buenos Aires y desarrollamos Worker Brain, el sistema de IA con el que seguimos las cuentas de nuestros clientes. Hay otras agencias argentinas que también trabajan con IA propia, así que pedile a cada una que te muestre el sistema funcionando con una cuenta real.
+
 ### ¿Qué es Worker Brain?
 
 Es el sistema de IA que construimos para nuestros clientes. Conecta hasta 9 canales, tiene 66 tipos de alerta y analiza los números las 24 horas. Avisa cuando algo se desvía, calcula la rentabilidad real por producto y le dice al equipo qué mover. Viene incluido en el servicio de agencia.
@@ -1839,6 +1987,153 @@ Sí. Brain viene incluido para los clientes de la agencia y también se puede co
 ### ¿Qué datos necesita Brain para funcionar?
 
 Acceso de lectura a tus cuentas de anuncios y a los pedidos o ventas de tu tienda o sistema de gestión. Con eso suma las ventas día por día y las cruza con el gasto de cada canal. Cuantos más canales conectados, más completa es la foto, pero con anuncios y ventas ya alcanza para arrancar.
+
+---
+
+Fuente: https://worker.ar/agencia-email-marketing/
+
+# Agencia de email marketing para tiendas online en Argentina
+
+Worker es una agencia de email marketing de Buenos Aires para tiendas en Tiendanube y Shopify. Armamos los flujos automáticos y las campañas, y contamos en tu tienda cuántos pedidos trajo cada mail.
+
+## Qué hacemos con el email de tu tienda
+
+Una parte de la gente que entra a tu tienda deja el mail, llena un carrito y se va. Ya pagaste el anuncio que la trajo. El email sirve para volver a hablarle sin pagar otra vez por ese clic.
+
+Nos ocupamos de todo el canal: el formulario que junta los mails, los flujos que salen solos, las campañas de cada mes y la configuración del dominio para que los envíos lleguen a la bandeja de entrada. Escribimos los textos, diseñamos las piezas y las cargamos en tu cuenta.
+
+- Bienvenida: sale cuando alguien se suscribe y presenta la marca.
+- Carrito abandonado: le recuerda el producto a quien empezó a pagar y no terminó.
+- Post-compra y recompra: acompaña el pedido y vuelve cuando toca reponer.
+- Campañas: lanzamientos, fechas fuertes y avisos para un segmento de la lista.
+
+## Con qué herramientas trabajamos
+
+Usamos sobre todo Klaviyo y Perfit, que ahora se llama Marketing Nube dentro de Tiendanube. Si ya tenés una cuenta andando, trabajamos sobre esa. Si todavía no elegiste, lo vemos en el diagnóstico según tu plataforma y la cantidad de contactos que tengas.
+
+La cuenta y la lista quedan siempre a tu nombre. Si un día dejás de trabajar con nosotros, los flujos siguen funcionando.
+
+## Lo que aprendimos en tiendas argentinas
+
+En Black Horn, una marca de marroquinería, armamos la bienvenida con un regalo en lugar de un descuento. En el mes previo al 13 de noviembre de 2026, más de seis de cada diez personas que recibieron ese primer mail lo abrieron. En los envíos de campaña vimos que las ventas siguen entrando tres o cuatro días después, así que no juzgamos un mail por lo que vendió el mismo día.
+
+En Valker, de moda masculina, cada flujo tiene su propio cupón. En septiembre de 2026, 55 de los 193 pedidos de la tienda entraron con un cupón de esos flujos. También vimos que subir el descuento no alcanza: en enero de ese año probaron rebajas cada vez más grandes y las ventas no levantaron.
+
+## Cómo medimos
+
+Las herramientas de email se atribuyen cualquier compra de alguien que abrió un mail en los últimos días, aunque haya llegado por otro lado. Por eso, cuando la tienda lo permite, ponemos un cupón distinto en cada flujo y contamos los pedidos que lo usaron. Ese número sale de Tiendanube o de Shopify y lo podés revisar vos.
+
+Worker Brain, nuestro sistema de IA, junta esos pedidos con los de Meta y Google. Así se ve cuánto aporta el email al total de la tienda.
+
+## Para quién sí
+
+- Tiendas que ya venden todos los meses y casi no usan su lista.
+- Marcas que pautan y pierden a la mayoría de las visitas sin pedirles el mail.
+- Tiendas con productos que se reponen o se compran más de una vez por año.
+
+## Para quién no
+
+- Tiendas que recién abren y todavía no tienen visitas: primero hace falta tráfico.
+- Quien quiere enviar a una base comprada. Con esas listas no trabajamos.
+- Quien busca solo el diseño de un newsletter suelto por mes.
+
+## Preguntas frecuentes
+
+### ¿Qué hace una agencia de email marketing para ecommerce?
+
+Arma y mantiene los mails que venden en una tienda online. En Worker eso incluye el formulario de suscripción, los flujos automáticos de bienvenida, carrito y recompra, las campañas del mes y la configuración del dominio. Después medimos cuántos pedidos salieron de cada mail y ajustamos lo que no funciona.
+
+### ¿Cuánto cuesta contratar email marketing en Worker?
+
+Cobramos un fee mensual que definimos después del diagnóstico, según la cantidad de flujos y campañas que necesite tu tienda. El diagnóstico es gratis. La herramienta de envío se paga aparte, directo a Klaviyo o a Perfit, y su precio depende de cuántos contactos tengas. No pedimos un plazo mínimo.
+
+### ¿Trabajan con Klaviyo y con Perfit?
+
+Sí, con las dos. Klaviyo es la que más usamos en tiendas de Shopify, y Perfit, que hoy es Marketing Nube, se conecta directo con Tiendanube. Las dos permiten armar los flujos que una tienda necesita para empezar, así que no te pedimos cambiar si la que tenés funciona.
+
+### ¿Por qué flujo conviene empezar?
+
+Por carrito abandonado y bienvenida. El carrito le habla a alguien que ya eligió un producto, y la bienvenida alcanza a cada persona nueva que deja su mail. Con esos dos andando sumamos post-compra y recompra, que necesitan un historial de pedidos para saber en qué momento conviene escribir.
+
+### ¿Puedo contratar solo email marketing, sin la pauta?
+
+Sí, si tu tienda ya tiene visitas y ventas por otro lado. El email trabaja sobre la gente que llega, así que necesita que alguien la traiga. Si la pauta la maneja tu equipo u otra agencia, coordinamos con ellos las fechas y las ofertas para que digan lo mismo.
+
+### ¿Trabajan con tiendas de todo el país?
+
+Sí. Worker está en Buenos Aires y trabaja de forma remota con tiendas de toda la Argentina. Para empezar necesitamos acceso a la tienda, a la herramienta de email y a la configuración del dominio. Si no sabés dónde está esa última parte, te ayudamos a encontrarla.
+
+---
+
+Fuente: https://worker.ar/agencia-shopify/
+
+# Agencia Shopify en Argentina para tiendas que ya venden
+
+Worker es una agencia de Buenos Aires, partner de Shopify, que trabaja con tiendas que ya están vendiendo. Manejamos la pauta, los creativos y el email, y medimos cada canal con los pedidos que registra Shopify.
+
+## Qué hacemos en una tienda Shopify
+
+Hay agencias que construyen tiendas Shopify y agencias que les traen ventas. Nosotros hacemos lo segundo. Si necesitás armar la tienda desde cero, te conviene un estudio de desarrollo. Si la tienda ya está andando y querés más pedidos, ahí entramos.
+
+En Meta armamos campañas con el catálogo de Shopify y creativos nuevos por lote. En Google ponemos la búsqueda de tu marca en una campaña aparte y sumamos Shopping con el feed de productos. En Klaviyo dejamos funcionando la bienvenida, el carrito abandonado y las campañas del mes.
+
+También revisamos la tienda. Miramos fichas, velocidad, ofertas y checkout, y te pasamos los cambios en orden, empezando por los que más pedidos pueden mover.
+
+## Lo que cambia al vender con Shopify desde Argentina
+
+Shopify Payments no está disponible en Argentina, así que los cobros pasan por un proveedor externo y Shopify suma un recargo por cada venta, que depende del plan. Además, la suscripción se factura en dólares. Son costos que hay que restar antes de decidir cuánto podés pagar por un pedido.
+
+Por eso calculamos el margen con esos costos adentro. Un anuncio que parece rentable en el panel de Meta puede dejar muy poco cuando se descuentan el producto, el envío, la comisión del medio de pago y el recargo de la plataforma.
+
+## Un caso: Stromberg
+
+Stromberg vende parlantes y audio portátil en Shopify y trabaja con nosotros desde agosto de 2026. Ordenamos la cuenta de Meta, empezamos a producir creativos UGC por lote y separamos la búsqueda de la marca en Google. En Klaviyo armamos la bienvenida y el carrito abandonado, con tres mails cada uno.
+
+La tienda pasó de 1,3 pedidos por día en las cuatro semanas anteriores a Worker a 2,6 en septiembre de 2026. Son números chicos y los contamos tal cual: salen de los pedidos de Shopify, sumados día por día, y no del panel de anuncios.
+
+## Cómo trabajamos
+
+Empezamos con un diagnóstico gratis de la tienda y de las cuentas. Si seguimos, el primer mes ordenamos las campañas y revisamos que el píxel de Meta y la etiqueta de Google registren cada compra una sola vez. Es común encontrar la misma venta contada dos veces cuando hay más de una app de seguimiento instalada.
+
+Después el ritmo es semanal: creativos nuevos, presupuesto que se mueve hacia lo que vende y una reunión con los números. Worker Brain, nuestro sistema de IA, lee los pedidos de Shopify todos los días y avisa cuando algo se sale de lo normal.
+
+## Para quién sí
+
+- Marcas propias con una tienda Shopify que vende todos los meses.
+- Tiendas que ya pautan y no saben qué canal les trae los pedidos.
+- Marcas argentinas que venden en el país o que también venden afuera.
+
+## Para quién no
+
+- Quien busca solo el diseño, el desarrollo o la migración de la tienda.
+- Tiendas que todavía no hicieron sus primeras ventas.
+- Tiendas que revenden lo mismo que otras cien y compiten solo por precio.
+
+## Preguntas frecuentes
+
+### ¿Qué hace una agencia Shopify?
+
+Depende de la agencia. Algunas diseñan y programan la tienda, y otras se ocupan de que venda. Worker hace lo segundo: pauta en Meta y Google, creativos, email con Klaviyo y mejoras en fichas y checkout. Para construir una tienda desde cero conviene buscar un estudio de desarrollo especializado en Shopify.
+
+### ¿Worker es partner de Shopify?
+
+Sí, Worker es partner de Shopify y está en Buenos Aires. De todos modos, el programa de partners tiene muchas agencias y no todas hacen lo mismo. Antes de contratar a cualquiera, pedile un caso de una tienda Shopify con nombre y con los pedidos de antes y de después.
+
+### ¿Cuánto cobra Worker por una tienda Shopify?
+
+Un fee mensual que definimos después del diagnóstico, según los canales que haga falta trabajar. El diagnóstico es gratis y no hay plazo mínimo de contrato. La inversión en anuncios, el plan de Shopify y las apps se pagan aparte, siempre desde tus propias cuentas y a tu nombre.
+
+### ¿Conviene Shopify o Tiendanube en Argentina?
+
+Si vendés solo en Argentina y querés cobrar con medios locales, Tiendanube suele ser más directa. Shopify tiene sentido cuando dependés de sus apps o vendés al exterior, y hay que sumarle el recargo por usar un medio de pago externo. Trabajamos con las dos, así que no ganamos nada recomendándote una.
+
+### ¿Pueden trabajar con el desarrollador que ya tengo?
+
+Sí, es lo más habitual. Nosotros revisamos la tienda, armamos la lista de cambios con su prioridad y se la pasamos a quien la mantiene. Después controlamos que la medición siga funcionando, porque un cambio en el tema o una app nueva puede cortar el registro de las compras.
+
+### ¿Atienden tiendas Shopify fuera de Buenos Aires?
+
+Sí. Trabajamos de forma remota con tiendas de toda la Argentina y de otros países de la región. Para empezar necesitamos permisos de colaborador en Shopify y acceso a las cuentas de anuncios y de email. Las reuniones son por videollamada, de lunes a viernes, de 9 a 18.
 
 ## Casos (texto completo)
 

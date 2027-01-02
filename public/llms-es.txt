@@ -1,6 +1,6 @@
 # Worker
 
-> Agencia de marketing digital argentina. Especialistas en Meta Ads, Google Ads, creatividades y email, con Worker Brain revisando tus números todos los días.
+> Agencia de marketing digital de Buenos Aires, Argentina. Especialistas en Meta Ads, Google Ads, creatividades y email, con Worker Brain revisando tus números todos los días.
 
 Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que consiguen clientes en línea. Worker Brain viene incluido para los clientes de la agencia y también se puede contratar solo. El diagnóstico inicial es gratis.
 
@@ -32,12 +32,14 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 
 ## Páginas de servicio
 
-- [Agencia de marketing digital en Argentina](https://worker.ar/agencia-marketing-digital/): Agencia de marketing digital en Argentina: Meta, Google, creatividades y email con un solo equipo, medido contra las ventas reales de tu negocio.
-- [Agencia de ecommerce para tiendas online](https://worker.ar/agencia-ecommerce/): Agencia de ecommerce para tiendas en Tiendanube y Shopify: pauta, creativos, email con cupón y CRO, medidos con los pedidos reales de tu tienda.
-- [Agencia partner para tiendas en Tiendanube](https://worker.ar/agencia-tiendanube/): Agencia partner para tiendas en Tiendanube: Meta, Google y email medidos con tus pedidos reales, gracias a una app propia conectada a Worker Brain.
-- [Agencia de Meta Ads para ecommerce y B2B](https://worker.ar/agencia-meta-ads/): Agencia de Meta Ads: campañas en Facebook e Instagram armadas por margen, creativos por lote y medición con ventas reales, no con el panel.
-- [Agencia de Google Ads: Search, Shopping y Performance Max](https://worker.ar/agencia-google-ads/): Agencia de Google Ads: Search, Shopping y Performance Max para llegar a quien ya busca lo que vendés, con la marca separada de la venta nueva.
-- [Agencia de marketing con IA y criterio humano](https://worker.ar/agencia-marketing-ia/): Agencia de marketing con IA: Worker Brain revisa tus números 24/7 y el equipo decide. IA para velocidad y variantes, personas para el criterio.
+- [Agencia de marketing digital en Buenos Aires, Argentina](https://worker.ar/agencia-marketing-digital/): Worker es una agencia de marketing digital de Buenos Aires, Argentina: Meta, Google, creatividades y email, medidos contra las ventas de tu negocio.
+- [Agencia de ecommerce en Buenos Aires para tiendas online](https://worker.ar/agencia-ecommerce/): Worker es una agencia de ecommerce de Buenos Aires para tiendas en Tiendanube y Shopify: pauta, creativos, email y CRO, medidos con tus pedidos.
+- [Agencia partner de Tiendanube en Buenos Aires](https://worker.ar/agencia-tiendanube/): Worker es una agencia partner de Tiendanube en Buenos Aires: Meta, Google y email medidos con los pedidos de tu tienda a través de una app propia.
+- [Agencia de Meta Ads en Buenos Aires para ecommerce y B2B](https://worker.ar/agencia-meta-ads/): Worker es una agencia de Meta Ads de Buenos Aires: campañas en Facebook e Instagram armadas por margen y medidas con las ventas de tu negocio.
+- [Agencia de Google Ads en Buenos Aires: Search, Shopping y PMax](https://worker.ar/agencia-google-ads/): Worker es una agencia de Google Ads de Buenos Aires: Search, Shopping y Performance Max, con la búsqueda de tu marca separada de la venta nueva.
+- [Agencia de marketing con IA en Buenos Aires](https://worker.ar/agencia-marketing-ia/): Worker es una agencia de marketing con IA de Buenos Aires: Worker Brain revisa tus números las 24 horas y las personas del equipo deciden qué cambiar.
+- [Agencia de email marketing para tiendas online en Argentina](https://worker.ar/agencia-email-marketing/): Worker es una agencia de email marketing de Buenos Aires para tiendas online: flujos automáticos y campañas en Klaviyo y Perfit, medidos por pedidos.
+- [Agencia Shopify en Argentina para tiendas que ya venden](https://worker.ar/agencia-shopify/): Worker es una agencia de Buenos Aires para tiendas Shopify que ya venden: Meta, Google, email con Klaviyo y mejoras de conversión, con tus pedidos.
 
 ## Casos
 
@@ -51,6 +53,7 @@ Trabajamos con ecommerce que ya venden y quieren crecer, y con empresas B2B que 
 
 ## Artículos
 
+- [Mejores agencias de ecommerce en Argentina: 8 comparadas para 2027](https://worker.ar/blog/metricas/mejores-agencias-ecommerce-argentina.md): Ocho agencias de ecommerce de Argentina comparadas con datos de sus propias webs: plataforma, servicios, ciudad y para qué tienda conviene cada una.
 - [KPIs de marketing para ecommerce: los 8 que mirarías si fueras dueño](https://worker.ar/blog/metricas/kpis-de-marketing-para-ecommerce.md): Los 8 KPIs de marketing que te dicen si tu tienda gana plata: fórmula de cada uno, ejemplo en números, cada cuánto mirarlos y qué hacer si caen.
 - [Email marketing para ecommerce: los 5 flujos que venden solos](https://worker.ar/blog/automatizacion/email-marketing-ecommerce-flujos.md): Los 5 flujos de email marketing para tu tienda: bienvenida, carrito, navegación, post-compra y recompra, con disparador, tiempos y contenido.
 - [UTM: cómo armarlas para saber de dónde viene cada venta](https://worker.ar/blog/metricas/utm-como-armarlas.md): Qué son las UTM, qué poner en cada parámetro, ejemplos para Meta Ads, email y WhatsApp, y cómo ver en GA4 de dónde vino cada venta.
